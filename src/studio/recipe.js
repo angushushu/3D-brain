@@ -233,7 +233,7 @@ export const BRAIN_STYLES = Object.freeze({
   porcelain_block: Object.freeze({
     id: 'porcelain_block',
     name: '主站瓷感脑',
-    desc: '3D_brain 柔块哑光风格',
+    desc: 'CereLocus Studio 柔块哑光风格',
     defaultInflation: 0,
     defaultMaterial: 'porcelain',
     defaultConcavity: 0.24,

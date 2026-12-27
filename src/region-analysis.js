@@ -142,6 +142,7 @@ export function createRegionAnalysisUI({
     ? (model.spaceLabelEn || (model.surface ? 'Template Center (mm)' : model.builtin || model.custom ? 'MNI Center (mm)' : 'Atlas Center (mm)'))
     : (model.spaceLabelZh || model.centerLabel);
   function functionsMessage(model) {
+    if (!model.functional && model.analysisStatus === 'deferred-functional') return en() ? 'Expand to load' : '展开加载';
     if (!model.functional && model.analysisStatus === 'loading-functional') return en() ? 'Loading functional associations…' : '正在载入文献功能关联…';
     if (!model.functional && ['preparing', 'queued', 'running'].includes(model.analysisStatus)) return en() ? 'Computing functional associations…' : '正在计算功能关联…';
     if (!model.functional && model.analysisStatus === 'space-required') return en() ? 'Declare MNI152 space to run analysis' : '声明MNI152空间后可自动分析';
@@ -154,19 +155,56 @@ export function createRegionAnalysisUI({
     if (model.functional.status && !['ok', 'complete', 'computed'].includes(model.functional.status)) return en() ? 'Insufficient evidence' : '证据不足，无法估计';
     return en() ? 'No FDR-significant positive associations' : '暂无通过校正的正向关联';
   }
-  function renderFunctions(parent, model) {
-    const items = positiveAssociations(model.functional?.rankings, { alpha: alphaFor(model) });
+  function renderFunctions(parent, model, items = positiveAssociations(
+    model.functional?.rankings, { alpha: alphaFor(model) },
+  )) {
     if (!items.length) { parent.append(make('p', 'analysis-empty', functionsMessage(model))); return; }
     const list = make('ul', 'analysis-functions');
     for (const term of items) list.append(make('li', '', termName(term, getLanguage())));
     parent.append(list);
   }
-  function renderNetworks(parent, model, useFilter) {
+  function renderNetworks(parent, model, useFilter, meta) {
     const currentScheme = scheme();
-    const rows = coveredNetworks(model.network, reference(), currentScheme, useFilter ? getSelectedFilter(currentScheme) : null);
+    const ref = reference();
+    const schemeMeta = getNetworkSchemeMeta(currentScheme);
+    const schemeScope = ref.scope || schemeMeta?.scope || 'cortical';
+    const distribution = model.network?.networks?.[currentScheme] || null;
+    const uncovered = distribution?.uncovered_fraction;
+    const mostlyUncoveredCortical = Boolean(
+      distribution &&
+      schemeScope === 'cortical' &&
+      Number.isFinite(uncovered) &&
+      uncovered > 0.5,
+    );
+    const canSwitchToWholeBrain = Boolean(
+      mostlyUncoveredCortical &&
+      currentScheme !== 'shen8' &&
+      model.network?.networks?.shen8,
+    );
+
+    if (mostlyUncoveredCortical) {
+      const notice = make('div', 'analysis-scope-callout');
+      const noteText = en()
+        ? `${ref.name} covers cortex only (${formatCoverage(uncovered)} of this region is uncovered).`
+        : `${ref.name} 仅覆盖大脑皮层（本脑区 ${formatCoverage(uncovered)} 未被覆盖）。`;
+      notice.append(make('p', 'control-note', noteText));
+      if (canSwitchToWholeBrain) {
+        const switchBtn = make(
+          'button',
+          'quiet analysis-scope-switch',
+          en() ? 'Switch to Shen 8 (Whole-Brain)' : '切换至 Shen 8（全脑参照）',
+        );
+        switchBtn.type = 'button';
+        switchBtn.onclick = () => selectScheme('shen8', { restoreFocus: false });
+        notice.append(switchBtn);
+      }
+      parent.append(notice);
+    }
+
+    const rows = coveredNetworks(model.network, ref, currentScheme, useFilter ? getSelectedFilter(currentScheme) : null);
     if (!rows.length) {
-      const unfiltered = coveredNetworks(model.network, reference(), currentScheme);
-      const hasSchemeData = Boolean(model.network?.networks?.[currentScheme]);
+      const unfiltered = coveredNetworks(model.network, ref, currentScheme);
+      const hasSchemeData = Boolean(distribution);
       const pending = ['preparing', 'queued', 'running'].includes(model.analysisStatus);
       let emptyMsg;
       if (!model.network) {
@@ -175,15 +213,34 @@ export function createRegionAnalysisUI({
           : (en() ? 'Not computed yet' : '尚未计算');
       } else if (!hasSchemeData) {
         emptyMsg = en()
-          ? `${reference().name} is not included in this saved analysis snapshot.`
-          : `当前已保存的分析快照不含 ${reference().name} 参照（重新计算后即可查看）。`;
+          ? `${ref.name} is not included in this saved analysis snapshot.`
+          : `当前已保存的分析快照不含 ${ref.name} 参照（重新计算后即可查看）。`;
       } else if (unfiltered.length) {
         emptyMsg = en() ? 'No matching networks in current filter' : '当前筛选没有覆盖网络';
       } else {
         emptyMsg = en() ? 'No overlap with this network atlas' : '与此网络图谱无重叠';
       }
       parent.append(make('p', 'analysis-empty', emptyMsg));
+      if (meta) {
+        meta.textContent = mostlyUncoveredCortical
+          ? (en()
+            ? `Cortical only · ${formatCoverage(uncovered)} uncovered`
+            : `${ref.name} 仅覆盖皮层 · 未覆盖 ${formatCoverage(uncovered)}`)
+          : emptyMsg;
+      }
       return;
+    }
+    if (meta) {
+      if (mostlyUncoveredCortical) {
+        meta.textContent = en()
+          ? `Cortical only · ${formatCoverage(uncovered)} uncovered`
+          : `${ref.name} 仅覆盖皮层 · 未覆盖 ${formatCoverage(uncovered)}`;
+      } else {
+        const lead = rows[0];
+        const name = networkName(lead, getLanguage());
+        const label = name.length <= 8 ? name : networkShortName(lead, getLanguage());
+        meta.textContent = `${label} ${formatCoverage(lead.fraction)}`;
+      }
     }
     const list = make('ul', 'analysis-networks');
     for (const row of rows) {
@@ -199,20 +256,24 @@ export function createRegionAnalysisUI({
     }
     parent.append(list);
   }
-  function renderEvidence(parent, terms, { grouped = true } = {}) {
-    if (!terms.some(term => term.supporting_examples?.length)) return;
-    const evidence = make('details', 'analysis-evidence');
-    const studyCount = terms.reduce(
+  function exampleCount(terms) {
+    return terms.reduce(
       (sum, term) => sum + Math.min(3, (term.supporting_examples || []).length),
       0,
     );
+  }
+
+  function renderEvidence(parent, terms, { grouped = true } = {}) {
+    const studyCount = exampleCount(terms);
+    if (!studyCount) return;
+    const evidence = make('details', 'analysis-evidence');
     const summaryEl = make('summary');
     summaryEl.append(
-      make('span', '', en() ? 'Supporting Studies' : '支持文献示例'),
+      make('span', '', en() ? 'Example Studies (≤3/term)' : '示例文献（每项 ≤3）'),
       make(
         'span',
         'disclosure-meta',
-        en() ? `NeuroStore · ${studyCount}` : `NeuroStore · ${studyCount} 篇`,
+        en() ? `NeuroStore · ${studyCount} shown` : `NeuroStore · 展示 ${studyCount} 篇`,
       ),
     );
     evidence.append(summaryEl);
@@ -526,6 +587,45 @@ export function createRegionAnalysisUI({
     detail.append(methods);
   }
 
+  function createDrawer(module, title) {
+    const drawer = make('details', 'profile-drawer');
+    drawer.dataset.module = module;
+    const header = make('summary');
+    const meta = make('span', 'profile-drawer-meta');
+    header.append(make('span', '', title), meta);
+    const body = make('div', 'profile-drawer-body analysis-section');
+    drawer.append(header, body);
+    summary.append(drawer);
+    return { body, meta };
+  }
+
+  function renderCognition(model) {
+    const { body, meta } = createDrawer('cognition', en() ? 'Cognitive Functions' : '认知功能');
+    if (isProbeMode()) {
+      body.append(make('p', 'control-note', en()
+        ? 'Containing region only, not point decoding.'
+        : '所属脑区功能参考（非单点局部解码）'));
+    } else if (model.surface) {
+      body.append(make('p', 'control-note', en() ? 'Paired volume ROI' : '配套体积 ROI'));
+    }
+    const focus = getActiveConcept();
+    if (focus) {
+      meta.textContent = en() ? focus.name : focus.nameZh || focus.name;
+      renderFocusedTerm(body, body, model, focus);
+      return;
+    }
+    const items = positiveAssociations(model.functional?.rankings, { alpha: alphaFor(model) });
+    if (items.length) {
+      meta.textContent = en()
+        ? `${items.length} significant (dual FDR)`
+        : `${items.length} 项显著（双 FDR）`;
+    } else {
+      meta.textContent = functionsMessage(model);
+    }
+    renderFunctions(body, model, items);
+    renderEvidence(body, items);
+  }
+
   function renderSummary(overrideId) {
     const id = overrideId !== undefined ? overrideId : getSelected();
     const evidenceOpen = summary.querySelector('.analysis-evidence')?.open;
@@ -553,28 +653,19 @@ export function createRegionAnalysisUI({
       center.append(make('span', 'analysis-center-value', coordinateText(model.center)));
     }
     summary.append(center);
-    const more = make('div', 'profile-extra');
     if (model.anatomyOnly) {
+      const more = make('div', 'profile-extra');
       renderWhiteMatterSummary(model, more);
       const evidence = more.querySelector('.analysis-evidence');
       if (evidence && previousId === String(id)) evidence.open = Boolean(evidenceOpen);
       summary.append(more);
       return;
     }
-    const focus = getActiveConcept();
-    if (focus) renderFocusedTerm(summary, more, model, focus);
-    else {
-      const heading = isProbeMode()
-        ? (en() ? 'Containing Region Functions (not point decoding)' : '所属脑区功能参考（非单点局部解码）')
-        : model.surface
-          ? (en() ? 'Associated Functions · Paired Volume ROI' : '关联功能 · 配套体积ROI')
-          : (en() ? 'Associated Functions' : '关联功能');
-      const functions = section(summary, heading);
-      renderFunctions(functions, model);
-    }
-    const networks = make('section', 'analysis-section');
+    renderCognition(model);
+    const { body: networks, meta } = createDrawer('network',
+      en() ? 'Functional Networks' : '功能网络覆盖');
     const netHead = make('div', 'analysis-section-head');
-    netHead.append(make('h3', '', en() ? 'Network Overlap' : '网络覆盖'));
+    netHead.append(make('h3', '', en() ? 'Network scheme' : '网络参照体系'));
     const schemeChip = make('button', 'analysis-scheme-chip');
     schemeChip.type = 'button';
     schemeChip.dataset.action = 'open-network-scheme';
@@ -588,12 +679,9 @@ export function createRegionAnalysisUI({
     schemeChip.append(chipLabel, chipCaret);
     netHead.append(schemeChip);
     networks.append(netHead);
-    more.append(networks);
-    renderNetworks(networks, model, true);
-    if (!focus) renderEvidence(more, positiveAssociations(model.functional?.rankings, { alpha: alphaFor(model) }));
-    const evidence = more.querySelector('.analysis-evidence');
+    renderNetworks(networks, model, true, meta);
+    const evidence = summary.querySelector('.analysis-evidence');
     if (evidence && previousId === String(id)) evidence.open = Boolean(evidenceOpen);
-    summary.append(more);
   }
 
   function renderDetails(id = getSelected()) {
@@ -962,13 +1050,13 @@ export function createRegionAnalysisUI({
     schemeMenu.style.top = `${Math.round(clampedTop)}px`;
   }
 
-  function selectScheme(nextId) {
+  function selectScheme(nextId, { restoreFocus = true } = {}) {
     if (!nextId || schemeSelect.value === nextId) {
-      closeSchemeMenu({ restoreFocus: true });
+      closeSchemeMenu({ restoreFocus });
       return;
     }
     schemeSelect.value = nextId;
-    closeSchemeMenu({ restoreFocus: true });
+    closeSchemeMenu({ restoreFocus });
     onSchemeChange(nextId);
     schemeSelect.dispatchEvent(new Event('change', { bubbles: true }));
   }

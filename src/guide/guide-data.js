@@ -1006,8 +1006,8 @@ export const MANUAL_ADVANCED_TOOLS = [
   {
     title: pair('Zotero 7+ 伴侣插件', 'Zotero 7+ companion'),
     story: pair(
-      '在 Zotero 插件管理器中从文件安装 XPI，阅读论文时选取 MNI 坐标，在 3D_brain 中定位。',
-      'Install the XPI from file in Zotero’s plugin manager. Select MNI coordinates while reading a paper and locate them in 3D_brain.',
+      '在 Zotero 插件管理器中从文件安装 XPI，阅读论文时选取 MNI 坐标，在 CereLocus 中定位。',
+      'Install the XPI from file in Zotero’s plugin manager. Select MNI coordinates while reading a paper and locate them in CereLocus.',
     ),
   },
   {

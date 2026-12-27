@@ -68,6 +68,7 @@ export function createRegionInspector(document, {
   let panelOpenBeforeFunction = false;
   let panelOpenBeforeCoordTable = false;
   let cardOpen = false;
+  let suppressed = false;
   let expanded = false;
   let hasCoordinate = false;
   let hasResults = false;
@@ -132,16 +133,16 @@ export function createRegionInspector(document, {
       underlayToggle.hidden = !(supported && tab === 0 && available(0));
     }
 
-    const previewOnly = isPreviewOnly();
+    const previewOnly = !suppressed && isPreviewOnly();
     const pinnedReady = hasPinnedContent();
-    const showCard = previewOnly || (pinnedReady && cardOpen);
+    const showCard = !suppressed && (previewOnly || (pinnedReady && cardOpen));
     const activeRegionId = selected !== null ? selected : hoverPreview;
     floatingCard.hidden = !showCard;
     floatingCard.dataset.expanded = String(expanded && !previewOnly);
     floatingCard.dataset.preview = String(previewOnly);
     if (previewBadge) previewBadge.hidden = !previewOnly;
     if (closeCard) closeCard.hidden = previewOnly;
-    reopenChip.hidden = !pinnedReady || showCard;
+    reopenChip.hidden = suppressed || !pinnedReady || showCard;
 
     profile.hidden = activeRegionId === null;
     if (actionsFooter) actionsFooter.hidden = activeRegionId === null || previewOnly;
@@ -387,6 +388,12 @@ export function createRegionInspector(document, {
       if (!hasPinnedContent()) return;
       cardOpen = false;
       expanded = false;
+      render();
+    },
+    setSuppressed(next) {
+      const value = Boolean(next);
+      if (suppressed === value) return;
+      suppressed = value;
       render();
     },
     dismiss,

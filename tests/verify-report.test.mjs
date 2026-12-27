@@ -62,6 +62,13 @@ test('the two sections link every volume to its panel and exclude tracts from sa
   assert.deepEqual(matches(page, /<option value="([^"]+)"/g), volumes);
   assert.equal(matches(page, /<details(.*?)>/g).length, 1);
   assert.doesNotMatch(page, /<details[^>]*\bopen\b/);
+  for (const report of [page, offline]) {
+    assert.ok(report.includes('<title>图谱来源与渲染对照 · CereLocus</title>'));
+    assert.ok(report.includes('Seed: ' + spec.sampling.seed));
+    assert.ok(report.includes('CereLocus · 四视角立体'));
+  }
+  assert.ok(page.includes('href="./icons/favicon-64.png?v=3"'));
+  assert.ok(offline.includes('href="data:image/png;base64,'));
   assert.ok(page.includes('href="./downloads/3D_brain-verification-report.html"'));
   assert.ok(page.includes('href="./downloads/verify-sampling-manifest.json"'));
 });

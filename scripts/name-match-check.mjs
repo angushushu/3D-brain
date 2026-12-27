@@ -122,7 +122,7 @@ try {
     assert.equal(originalVolume.data[x + nx * (y + ny * z)], expectedId,
       'The linked slice world point must sample the confirmed label.');
     const mesh = await exported('exportMesh');
-    assert.match(mesh.bytes.toString('utf8'), new RegExp(`^# 3D_brain region ${expectedId};`));
+    assert.match(mesh.bytes.toString('utf8'), new RegExp(`^# CereLocus region ${expectedId};`));
     return snapshot;
   };
 

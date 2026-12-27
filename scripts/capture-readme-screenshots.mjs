@@ -154,16 +154,16 @@ async function checkLightbox(page) {
   const dialog = page.getByRole('dialog');
   const viewer = dialog.locator('#viewer');
   await page.locator('.zoom:visible').first().click();
-  assert.equal(await viewer.innerText(), '3D_brain · 四视角立体');
+  assert.equal(await viewer.innerText(), 'CereLocus · 四视角立体');
   assert.equal(await dialog.locator('li').count(), 3);
   await page.keyboard.press('Space');
   assert.equal(await viewer.innerText(), 'MRIcroGL · 3D 多视角');
   await page.keyboard.press('ArrowLeft');
-  assert.equal(await viewer.innerText(), '3D_brain · 四视角立体');
+  assert.equal(await viewer.innerText(), 'CereLocus · 四视角立体');
   await page.keyboard.press('ArrowRight');
   assert.equal(await viewer.innerText(), 'MRIcroGL · 3D 多视角');
   await dialog.locator('.blink').click();
-  assert.equal(await viewer.innerText(), '3D_brain · 四视角立体');
+  assert.equal(await viewer.innerText(), 'CereLocus · 四视角立体');
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
 }

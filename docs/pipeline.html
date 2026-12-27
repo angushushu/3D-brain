@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>实现原理 · 3D_brain</title>
-  <meta name="description" content="点击关键词了解 3D_brain 如何由原始体素重建三维脑区、联动三向切片、查询坐标与 Yeo 网络，并在浏览器本地完成文献解码。">
+  <title>实现原理 · CereLocus</title>
+  <meta name="description" content="点击关键词了解 CereLocus 如何由原始体素重建三维脑区、联动三向切片、查询坐标与 Yeo 网络，并在浏览器本地完成文献解码。">
   <link rel="canonical" href="https://3d-brain.pages.dev/pipeline">
-  <meta property="og:title" content="实现原理 · 3D_brain">
+  <meta property="og:title" content="实现原理 · CereLocus">
   <meta property="og:url" content="https://3d-brain.pages.dev/pipeline">
   <meta property="og:image" content="https://3d-brain.pages.dev/og-preview.png">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" href="./icons/favicon-64.png?v=3">
   <style>
     :root {
       --bg: #f6f6f3;
@@ -82,13 +82,6 @@
       font-size: 15px;
       font-weight: 650;
       color: var(--ink);
-    }
-
-    .brand svg {
-      color: var(--accent);
-      padding: 3px;
-      border-radius: 8px;
-      background: #e6f3f2;
     }
 
     main {
@@ -319,21 +312,17 @@
   <header>
     <nav aria-label="站点导航">
       <a class="brand" href="#top">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true"
-          stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <path d="M11 5.5C7.5 2 3 6.5 5 9.5C1.5 13 4.8 18.5 8.5 17.2C9.2 21 12 20 12 17V7
-            M13 5.5C16.5 2 21 6.5 19 9.5C22.5 13 19.2 18.5 15.5 17.2C14.8 21 12 20 12 17"/>
-        </svg>
-        3D_brain · 实现原理
+        <img src="./icons/brand-mark-96.png?v=3" width="28" height="28" alt="">
+        CereLocus · 实现原理
       </a>
       <div class="links">
-        <a href="./">返回 3D_brain</a>
+        <a href="./">返回 CereLocus</a>
         <a href="./verify.html">图谱来源与对照</a>
       </div>
     </nav>
   </header>
   <main>
-    <h1>3D_brain 如何工作</h1>
+    <h1>CereLocus 如何工作</h1>
     <p class="cue">点击感兴趣的关键词，查看基本逻辑；展示美化不改变原始体素数据。</p>
 
     <section>
@@ -589,7 +578,7 @@
   </main>
   <footer>
     <span>供科研探索与教学参考，非临床诊断工具。</span>
-    <div><a href="./verify.html">图谱来源与对照</a> · <a href="./">返回 3D_brain</a></div>
+    <div><a href="./verify.html">图谱来源与对照</a> · <a href="./">返回 CereLocus</a></div>
   </footer>
   <script>
     const triggers = [...document.querySelectorAll('h2 button')];

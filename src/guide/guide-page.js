@@ -85,7 +85,7 @@ export function mountGuide({
     const focused = document.activeElement.id;
     document.documentElement.lang = text('zh-CN', 'en');
     document.documentElement.dataset.theme = theme;
-    document.title = text(originalTitle, englishTitle + ' — 3D_brain');
+    document.title = text(originalTitle, englishTitle + ' — CereLocus');
     try {
       localStorage.setItem(languageKey, lang);
       localStorage.setItem(themeStorageKey, theme);
@@ -97,7 +97,7 @@ export function mountGuide({
     const alternate = theme === 'porcelain' ? darkLabel : text('瓷白', 'Light');
     const badge = manual ? text('交互使用手册', 'User manual') : text('测试预览', 'Beta');
     header.innerHTML = `
-      <div class="brand">3D_brain <span>${badge}</span></div>
+      <div class="brand">CereLocus <span>${badge}</span></div>
       <nav class="rooms" aria-label="${text('展厅', 'Sections')}">
         ${rooms
           .map(

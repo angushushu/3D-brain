@@ -397,7 +397,7 @@ test('TractStreamlineLayer pseudotube shader handles hover spotlight, fading, ra
 
   // OBJ export generates genuine 3D cylindrical tube vertices and faces.
   const obj = layer.exportSelected();
-  assert.match(obj, /^# 3D_brain white-matter tract bundle 1/m);
+  assert.match(obj, /^# CereLocus white-matter tract bundle 1/m);
   assert.match(obj, /^v /m);
   assert.match(obj, /^f /m);
 

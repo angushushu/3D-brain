@@ -1,0 +1,4903 @@
+{
+  "schemaVersion": 1,
+  "space": "fsLR 32k",
+  "coordinateSpace": "MNI152",
+  "shapes": [
+    "pial",
+    "inflated",
+    "flat"
+  ],
+  "vertexCount": 64984,
+  "hemisphereVertexCount": 32492,
+  "validCount": 59412,
+  "geometry": "cortex-fslr32k.bin.gz",
+  "lookup": "lookup.bin.gz",
+  "structureCount": 43,
+  "structures": [
+    {
+      "id": 104,
+      "nameZh": "左侧丘脑",
+      "nameEn": "Left Thalamus",
+      "group": "subcortex",
+      "dkId": 35,
+      "voxelCount": 1321
+    },
+    {
+      "id": 105,
+      "nameZh": "左侧尾状核",
+      "nameEn": "Left Caudate",
+      "group": "subcortex",
+      "dkId": 36,
+      "voxelCount": 487
+    },
+    {
+      "id": 106,
+      "nameZh": "左侧壳核",
+      "nameEn": "Left Putamen",
+      "group": "subcortex",
+      "dkId": 37,
+      "voxelCount": 799
+    },
+    {
+      "id": 107,
+      "nameZh": "左侧苍白球",
+      "nameEn": "Left Pallidum",
+      "group": "subcortex",
+      "dkId": 38,
+      "voxelCount": 267
+    },
+    {
+      "id": 108,
+      "nameZh": "脑干",
+      "nameEn": "Brainstem",
+      "group": "brainstem",
+      "dkId": null,
+      "voxelCount": 4890
+    },
+    {
+      "id": 109,
+      "nameZh": "左侧海马",
+      "nameEn": "Left Hippocampus",
+      "group": "subcortex",
+      "dkId": 40,
+      "voxelCount": 691
+    },
+    {
+      "id": 110,
+      "nameZh": "左侧杏仁核",
+      "nameEn": "Left Amygdala",
+      "group": "subcortex",
+      "dkId": 41,
+      "voxelCount": 306
+    },
+    {
+      "id": 111,
+      "nameZh": "左侧伏隔核",
+      "nameEn": "Left Nucleus Accumbens",
+      "group": "subcortex",
+      "dkId": 39,
+      "voxelCount": 89
+    },
+    {
+      "id": 115,
+      "nameZh": "右侧丘脑",
+      "nameEn": "Right Thalamus",
+      "group": "subcortex",
+      "dkId": 76,
+      "voxelCount": 1283
+    },
+    {
+      "id": 116,
+      "nameZh": "右侧尾状核",
+      "nameEn": "Right Caudate",
+      "group": "subcortex",
+      "dkId": 77,
+      "voxelCount": 511
+    },
+    {
+      "id": 117,
+      "nameZh": "右侧壳核",
+      "nameEn": "Right Putamen",
+      "group": "subcortex",
+      "dkId": 78,
+      "voxelCount": 796
+    },
+    {
+      "id": 118,
+      "nameZh": "右侧苍白球",
+      "nameEn": "Right Pallidum",
+      "group": "subcortex",
+      "dkId": 79,
+      "voxelCount": 260
+    },
+    {
+      "id": 119,
+      "nameZh": "右侧海马",
+      "nameEn": "Right Hippocampus",
+      "group": "subcortex",
+      "dkId": 81,
+      "voxelCount": 700
+    },
+    {
+      "id": 120,
+      "nameZh": "右侧杏仁核",
+      "nameEn": "Right Amygdala",
+      "group": "subcortex",
+      "dkId": 82,
+      "voxelCount": 366
+    },
+    {
+      "id": 121,
+      "nameZh": "右侧伏隔核",
+      "nameEn": "Right Nucleus Accumbens",
+      "group": "subcortex",
+      "dkId": 80,
+      "voxelCount": 84
+    },
+    {
+      "id": 201,
+      "nameZh": "小脑左侧 I-IV 小叶",
+      "nameEn": "Left Cerebellar Lobule I-IV",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 622
+    },
+    {
+      "id": 202,
+      "nameZh": "小脑右侧 I-IV 小叶",
+      "nameEn": "Right Cerebellar Lobule I-IV",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 652
+    },
+    {
+      "id": 203,
+      "nameZh": "小脑左侧 V 小叶",
+      "nameEn": "Left Cerebellar Lobule V",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 724
+    },
+    {
+      "id": 204,
+      "nameZh": "小脑右侧 V 小叶",
+      "nameEn": "Right Cerebellar Lobule V",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 676
+    },
+    {
+      "id": 205,
+      "nameZh": "小脑左侧 VI 小叶",
+      "nameEn": "Left Cerebellar Lobule VI",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 1582
+    },
+    {
+      "id": 206,
+      "nameZh": "小脑蚓部 VI 小叶",
+      "nameEn": "Cerebellar Vermis Lobule VI",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 380
+    },
+    {
+      "id": 207,
+      "nameZh": "小脑右侧 VI 小叶",
+      "nameEn": "Right Cerebellar Lobule VI",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 1498
+    },
+    {
+      "id": 208,
+      "nameZh": "小脑左侧 第一脚（Crus I）",
+      "nameEn": "Left Cerebellar Crus I",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 2392
+    },
+    {
+      "id": 209,
+      "nameZh": "小脑蚓部 第一脚（Crus I）",
+      "nameEn": "Cerebellar Vermis Crus I",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 1
+    },
+    {
+      "id": 210,
+      "nameZh": "小脑右侧 第一脚（Crus I）",
+      "nameEn": "Right Cerebellar Crus I",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 2501
+    },
+    {
+      "id": 211,
+      "nameZh": "小脑左侧 第二脚（Crus II）",
+      "nameEn": "Left Cerebellar Crus II",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 1866
+    },
+    {
+      "id": 212,
+      "nameZh": "小脑蚓部 第二脚（Crus II）",
+      "nameEn": "Cerebellar Vermis Crus II",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 81
+    },
+    {
+      "id": 213,
+      "nameZh": "小脑右侧 第二脚（Crus II）",
+      "nameEn": "Right Cerebellar Crus II",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 1765
+    },
+    {
+      "id": 214,
+      "nameZh": "小脑左侧 VIIb 小叶",
+      "nameEn": "Left Cerebellar Lobule VIIb",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 848
+    },
+    {
+      "id": 215,
+      "nameZh": "小脑蚓部 VIIb 小叶",
+      "nameEn": "Cerebellar Vermis Lobule VIIb",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 27
+    },
+    {
+      "id": 216,
+      "nameZh": "小脑右侧 VIIb 小叶",
+      "nameEn": "Right Cerebellar Lobule VIIb",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 878
+    },
+    {
+      "id": 217,
+      "nameZh": "小脑左侧 VIIIa 小叶",
+      "nameEn": "Left Cerebellar Lobule VIIIa",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 812
+    },
+    {
+      "id": 218,
+      "nameZh": "小脑蚓部 VIIIa 小叶",
+      "nameEn": "Cerebellar Vermis Lobule VIIIa",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 221
+    },
+    {
+      "id": 219,
+      "nameZh": "小脑右侧 VIIIa 小叶",
+      "nameEn": "Right Cerebellar Lobule VIIIa",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 853
+    },
+    {
+      "id": 220,
+      "nameZh": "小脑左侧 VIIIb 小叶",
+      "nameEn": "Left Cerebellar Lobule VIIIb",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 657
+    },
+    {
+      "id": 221,
+      "nameZh": "小脑蚓部 VIIIb 小叶",
+      "nameEn": "Cerebellar Vermis Lobule VIIIb",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 110
+    },
+    {
+      "id": 222,
+      "nameZh": "小脑右侧 VIIIb 小叶",
+      "nameEn": "Right Cerebellar Lobule VIIIb",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 719
+    },
+    {
+      "id": 223,
+      "nameZh": "小脑左侧 IX 小叶",
+      "nameEn": "Left Cerebellar Lobule IX",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 555
+    },
+    {
+      "id": 224,
+      "nameZh": "小脑蚓部 IX 小叶",
+      "nameEn": "Cerebellar Vermis Lobule IX",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 130
+    },
+    {
+      "id": 225,
+      "nameZh": "小脑右侧 IX 小叶",
+      "nameEn": "Right Cerebellar Lobule IX",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 652
+    },
+    {
+      "id": 226,
+      "nameZh": "小脑左侧 X 小叶",
+      "nameEn": "Left Cerebellar Lobule X",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 133
+    },
+    {
+      "id": 227,
+      "nameZh": "小脑蚓部 X 小叶",
+      "nameEn": "Cerebellar Vermis Lobule X",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 47
+    },
+    {
+      "id": 228,
+      "nameZh": "小脑右侧 X 小叶",
+      "nameEn": "Right Cerebellar Lobule X",
+      "group": "cerebellum",
+      "dkId": null,
+      "voxelCount": 140
+    }
+  ],
+  "dkCorticalIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+  ],
+  "categories": [
+    {
+      "id": "networks",
+      "nameZh": "功能网络",
+      "nameEn": "Functional Networks"
+    },
+    {
+      "id": "cognition",
+      "nameZh": "认知功能",
+      "nameEn": "Cognitive Function"
+    },
+    {
+      "id": "receptors",
+      "nameZh": "神经递质与受体",
+      "nameEn": "Neurotransmitters & Receptors"
+    },
+    {
+      "id": "metabolism",
+      "nameZh": "脑能量代谢",
+      "nameEn": "Brain Metabolism"
+    },
+    {
+      "id": "electrophysiology",
+      "nameZh": "电生理节律",
+      "nameEn": "Electrophysiology (MEG)"
+    },
+    {
+      "id": "organization",
+      "nameZh": "微结构与皮层梯度",
+      "nameEn": "Microstructure & Gradients"
+    },
+    {
+      "id": "genes",
+      "nameZh": "基因表达",
+      "nameEn": "Gene Expression (AHBA)"
+    },
+    {
+      "id": "clinical",
+      "nameZh": "临床疾病影像",
+      "nameEn": "Clinical Disorder Maps (ENIGMA)"
+    }
+  ],
+  "maps": [
+    {
+      "id": "yeo7",
+      "category": "networks",
+      "resolutionKind": "vertex-label",
+      "nameZh": "Yeo 7",
+      "nameEn": "Yeo 7",
+      "file": "networks/yeo7.bin.gz",
+      "networks": [
+        {
+          "id": 1,
+          "name_en": "Visual",
+          "name_zh": "视觉网络",
+          "color": "#781286",
+          "source_label": "7Networks_1",
+          "short_en": "Vis",
+          "short_zh": "视觉"
+        },
+        {
+          "id": 2,
+          "name_en": "Somatomotor",
+          "name_zh": "躯体运动网络",
+          "color": "#4682b4",
+          "source_label": "7Networks_2",
+          "short_en": "SM",
+          "short_zh": "躯体运动"
+        },
+        {
+          "id": 3,
+          "name_en": "Dorsal Attention",
+          "name_zh": "背侧注意网络",
+          "color": "#00760e",
+          "source_label": "7Networks_3",
+          "short_en": "DAN",
+          "short_zh": "背侧注意"
+        },
+        {
+          "id": 4,
+          "name_en": "Salience / Ventral Attention",
+          "name_zh": "显著性 / 腹侧注意网络",
+          "color": "#c43afa",
+          "source_label": "7Networks_4",
+          "short_en": "SVAN",
+          "short_zh": "显著/腹侧"
+        },
+        {
+          "id": 5,
+          "name_en": "Limbic",
+          "name_zh": "边缘网络",
+          "color": "#dcf8a4",
+          "source_label": "7Networks_5",
+          "short_en": "Limbic",
+          "short_zh": "边缘"
+        },
+        {
+          "id": 6,
+          "name_en": "Control",
+          "name_zh": "控制网络",
+          "color": "#e69422",
+          "source_label": "7Networks_6",
+          "short_en": "Control",
+          "short_zh": "控制"
+        },
+        {
+          "id": 7,
+          "name_en": "Default",
+          "name_zh": "默认网络",
+          "color": "#cd3e4e",
+          "source_label": "7Networks_7",
+          "short_en": "Default",
+          "short_zh": "默认"
+        }
+      ],
+      "citation": "Yeo et al. (2011), Journal of Neurophysiology (CBIG 1 mm LiberalMask)",
+      "sourceUrl": "https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Yeo2011_fcMRI_clustering",
+      "hasSubcortex": false,
+      "source": "yeo7-1mm.nii.gz",
+      "coverageThreshold": 0.5
+    },
+    {
+      "id": "yeo17",
+      "category": "networks",
+      "resolutionKind": "vertex-label",
+      "nameZh": "Yeo 17",
+      "nameEn": "Yeo 17",
+      "file": "networks/yeo17.bin.gz",
+      "networks": [
+        {
+          "id": 1,
+          "name_en": "Visual Central (Visual A)",
+          "name_zh": "中央视觉网络 A",
+          "color": "#781286",
+          "source_label": "17Networks_1",
+          "short_en": "Vis A",
+          "short_zh": "视觉 A"
+        },
+        {
+          "id": 2,
+          "name_en": "Visual Peripheral (Visual B)",
+          "name_zh": "周边视觉网络 B",
+          "color": "#ff0000",
+          "source_label": "17Networks_2",
+          "short_en": "Vis B",
+          "short_zh": "视觉 B"
+        },
+        {
+          "id": 3,
+          "name_en": "Somatomotor A",
+          "name_zh": "躯体运动网络 A",
+          "color": "#4682b4",
+          "source_label": "17Networks_3",
+          "short_en": "SM A",
+          "short_zh": "躯体运动 A"
+        },
+        {
+          "id": 4,
+          "name_en": "Somatomotor B",
+          "name_zh": "躯体运动网络 B",
+          "color": "#2acca4",
+          "source_label": "17Networks_4",
+          "short_en": "SM B",
+          "short_zh": "躯体运动 B"
+        },
+        {
+          "id": 5,
+          "name_en": "Dorsal Attention A",
+          "name_zh": "背侧注意网络 A",
+          "color": "#4a9b3c",
+          "source_label": "17Networks_5",
+          "short_en": "DAN A",
+          "short_zh": "背侧注意 A"
+        },
+        {
+          "id": 6,
+          "name_en": "Dorsal Attention B",
+          "name_zh": "背侧注意网络 B",
+          "color": "#00760e",
+          "source_label": "17Networks_6",
+          "short_en": "DAN B",
+          "short_zh": "背侧注意 B"
+        },
+        {
+          "id": 7,
+          "name_en": "Salience / Ventral Attention A",
+          "name_zh": "显著性 / 腹侧注意网络 A",
+          "color": "#c43afa",
+          "source_label": "17Networks_7",
+          "short_en": "SVAN A",
+          "short_zh": "显著/腹侧 A"
+        },
+        {
+          "id": 8,
+          "name_en": "Salience / Ventral Attention B",
+          "name_zh": "显著性 / 腹侧注意网络 B",
+          "color": "#ff98d5",
+          "source_label": "17Networks_8",
+          "short_en": "SVAN B",
+          "short_zh": "显著/腹侧 B"
+        },
+        {
+          "id": 9,
+          "name_en": "Limbic A",
+          "name_zh": "边缘网络 A",
+          "color": "#dcf8a4",
+          "source_label": "17Networks_9",
+          "short_en": "Limbic A",
+          "short_zh": "边缘 A"
+        },
+        {
+          "id": 10,
+          "name_en": "Limbic B",
+          "name_zh": "边缘网络 B",
+          "color": "#7a8732",
+          "source_label": "17Networks_10",
+          "short_en": "Limbic B",
+          "short_zh": "边缘 B"
+        },
+        {
+          "id": 11,
+          "name_en": "Control C",
+          "name_zh": "控制网络 C",
+          "color": "#778cb0",
+          "source_label": "17Networks_11",
+          "short_en": "Ctrl C",
+          "short_zh": "控制 C"
+        },
+        {
+          "id": 12,
+          "name_en": "Control A",
+          "name_zh": "控制网络 A",
+          "color": "#e69422",
+          "source_label": "17Networks_12",
+          "short_en": "Ctrl A",
+          "short_zh": "控制 A"
+        },
+        {
+          "id": 13,
+          "name_en": "Control B",
+          "name_zh": "控制网络 B",
+          "color": "#87324a",
+          "source_label": "17Networks_13",
+          "short_en": "Ctrl B",
+          "short_zh": "控制 B"
+        },
+        {
+          "id": 14,
+          "name_en": "Temporal Parietal",
+          "name_zh": "颞顶网络",
+          "color": "#0c30ff",
+          "source_label": "17Networks_14",
+          "short_en": "TempPar",
+          "short_zh": "颞顶"
+        },
+        {
+          "id": 15,
+          "name_en": "Default C",
+          "name_zh": "默认网络 C",
+          "color": "#000082",
+          "source_label": "17Networks_15",
+          "short_en": "DMN C",
+          "short_zh": "默认 C"
+        },
+        {
+          "id": 16,
+          "name_en": "Default A",
+          "name_zh": "默认网络 A",
+          "color": "#ffff00",
+          "source_label": "17Networks_16",
+          "short_en": "DMN A",
+          "short_zh": "默认 A"
+        },
+        {
+          "id": 17,
+          "name_en": "Default B",
+          "name_zh": "默认网络 B",
+          "color": "#cd3e4e",
+          "source_label": "17Networks_17",
+          "short_en": "DMN B",
+          "short_zh": "默认 B"
+        }
+      ],
+      "citation": "Yeo et al. (2011), Journal of Neurophysiology (CBIG 1 mm LiberalMask)",
+      "sourceUrl": "https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Yeo2011_fcMRI_clustering",
+      "hasSubcortex": false,
+      "source": "yeo17-1mm.nii.gz",
+      "coverageThreshold": 0.5
+    },
+    {
+      "id": "du15",
+      "category": "networks",
+      "resolutionKind": "vertex-label",
+      "nameZh": "DU15NET",
+      "nameEn": "DU15NET",
+      "file": "networks/du15.bin.gz",
+      "networks": [
+        {
+          "id": 1,
+          "name_en": "Visual Peripheral (VIS-P)",
+          "name_zh": "周边视觉 (VIS-P)",
+          "short_en": "VIS-P",
+          "short_zh": "周边视觉",
+          "color": "#aa467d",
+          "source_label": "VIS-P"
+        },
+        {
+          "id": 2,
+          "name_en": "Cingulo-Opercular (CG-OP)",
+          "name_zh": "扣带-岛盖 (CG-OP)",
+          "short_en": "CG-OP",
+          "short_zh": "扣带-岛盖",
+          "color": "#b859fb",
+          "source_label": "CG-OP"
+        },
+        {
+          "id": 3,
+          "name_en": "Default Network B (DN-B)",
+          "name_zh": "默认网络 B (DN-B)",
+          "short_en": "DN-B",
+          "short_zh": "默认 B",
+          "color": "#cd3d4d",
+          "source_label": "DN-B"
+        },
+        {
+          "id": 4,
+          "name_en": "Somatomotor B (SMOT-B)",
+          "name_zh": "躯体运动 B (SMOT-B)",
+          "short_en": "SMOT-B",
+          "short_zh": "运动 B",
+          "color": "#1bb3f2",
+          "source_label": "SMOT-B"
+        },
+        {
+          "id": 5,
+          "name_en": "Auditory (AUD)",
+          "name_zh": "听觉网络 (AUD)",
+          "short_en": "AUD",
+          "short_zh": "听觉",
+          "color": "#d2b86f",
+          "source_label": "AUD"
+        },
+        {
+          "id": 6,
+          "name_en": "Premotor-Posterior Parietal Rostral (PM-PPr)",
+          "name_zh": "前运动-后顶叶吻侧 (PM-PPr)",
+          "short_en": "PM-PPr",
+          "short_zh": "前运动-顶",
+          "color": "#42e7ce",
+          "source_label": "PM-PPr"
+        },
+        {
+          "id": 7,
+          "name_en": "Dorsal Attention B (dATN-B)",
+          "name_zh": "背侧注意 B (dATN-B)",
+          "short_en": "dATN-B",
+          "short_zh": "背注意 B",
+          "color": "#62ce3d",
+          "source_label": "dATN-B"
+        },
+        {
+          "id": 8,
+          "name_en": "Somatomotor A (SMOT-A)",
+          "name_zh": "躯体运动 A (SMOT-A)",
+          "short_en": "SMOT-A",
+          "short_zh": "运动 A",
+          "color": "#4991af",
+          "source_label": "SMOT-A"
+        },
+        {
+          "id": 9,
+          "name_en": "Language (LANG)",
+          "name_zh": "语言网络 (LANG)",
+          "short_en": "LANG",
+          "short_zh": "语言",
+          "color": "#0b2fff",
+          "source_label": "LANG"
+        },
+        {
+          "id": 10,
+          "name_en": "Frontoparietal B (FPN-B)",
+          "name_zh": "额顶控制 B (FPN-B)",
+          "short_en": "FPN-B",
+          "short_zh": "额顶 B",
+          "color": "#d6cc00",
+          "source_label": "FPN-B"
+        },
+        {
+          "id": 11,
+          "name_en": "Frontoparietal A (FPN-A)",
+          "name_zh": "额顶控制 A (FPN-A)",
+          "short_en": "FPN-A",
+          "short_zh": "额顶 A",
+          "color": "#f09321",
+          "source_label": "FPN-A"
+        },
+        {
+          "id": 12,
+          "name_en": "Dorsal Attention A (dATN-A)",
+          "name_zh": "背侧注意 A (dATN-A)",
+          "short_en": "dATN-A",
+          "short_zh": "背注意 A",
+          "color": "#0a7021",
+          "source_label": "dATN-A"
+        },
+        {
+          "id": 13,
+          "name_en": "Visual Central (VIS-C)",
+          "name_zh": "中央视觉 (VIS-C)",
+          "short_en": "VIS-C",
+          "short_zh": "中央视觉",
+          "color": "#771185",
+          "source_label": "VIS-C"
+        },
+        {
+          "id": 14,
+          "name_en": "Salience / Parietal Memory (SAL/PMN)",
+          "name_zh": "显著/顶叶记忆 (SAL/PMN)",
+          "short_en": "SAL/PMN",
+          "short_zh": "显著/记忆",
+          "color": "#eb8fd1",
+          "source_label": "SAL/PMN"
+        },
+        {
+          "id": 15,
+          "name_en": "Default Network A (DN-A)",
+          "name_zh": "默认网络 A (DN-A)",
+          "short_en": "DN-A",
+          "short_zh": "默认 A",
+          "color": "#643149",
+          "source_label": "DN-A"
+        }
+      ],
+      "citation": "Du et al. (2024), Journal of Neurophysiology (Buckner Lab)",
+      "sourceUrl": "https://github.com/Buckner-Lab/PrecisionNetworkMapping",
+      "hasSubcortex": false,
+      "source": "du15-2mm.nii.gz",
+      "coverageThreshold": 0.5
+    },
+    {
+      "id": "cabnp12",
+      "category": "networks",
+      "resolutionKind": "vertex-label",
+      "nameZh": "CAB-NP 12",
+      "nameEn": "CAB-NP 12",
+      "file": "networks/cabnp12.bin.gz",
+      "networks": [
+        {
+          "id": 1,
+          "name_en": "Primary Visual (Visual1)",
+          "name_zh": "初级视觉 (Visual1)",
+          "short_en": "Vis1",
+          "short_zh": "视觉 1",
+          "color": "#0000ff",
+          "source_label": "Visual1"
+        },
+        {
+          "id": 2,
+          "name_en": "Secondary Visual (Visual2)",
+          "name_zh": "次级视觉 (Visual2)",
+          "short_en": "Vis2",
+          "short_zh": "视觉 2",
+          "color": "#6400ff",
+          "source_label": "Visual2"
+        },
+        {
+          "id": 3,
+          "name_en": "Somatomotor",
+          "name_zh": "躯体运动网络",
+          "short_en": "SM",
+          "short_zh": "躯体运动",
+          "color": "#00b8c8",
+          "source_label": "Somatomotor"
+        },
+        {
+          "id": 4,
+          "name_en": "Cingulo-Opercular",
+          "name_zh": "扣带-岛盖网络",
+          "short_en": "CO",
+          "short_zh": "扣带-岛盖",
+          "color": "#990099",
+          "source_label": "CingOperc"
+        },
+        {
+          "id": 5,
+          "name_en": "Dorsal Attention",
+          "name_zh": "背侧注意网络",
+          "short_en": "DAN",
+          "short_zh": "背侧注意",
+          "color": "#18b830",
+          "source_label": "DorsAttn"
+        },
+        {
+          "id": 6,
+          "name_en": "Language",
+          "name_zh": "语言网络",
+          "short_en": "Lang",
+          "short_zh": "语言",
+          "color": "#009b9b",
+          "source_label": "Language"
+        },
+        {
+          "id": 7,
+          "name_en": "Frontoparietal",
+          "name_zh": "额顶控制网络",
+          "short_en": "FPN",
+          "short_zh": "额顶控制",
+          "color": "#d9c300",
+          "source_label": "FrontPar"
+        },
+        {
+          "id": 8,
+          "name_en": "Auditory",
+          "name_zh": "听觉网络",
+          "short_en": "Aud",
+          "short_zh": "听觉",
+          "color": "#e03ce0",
+          "source_label": "Auditory"
+        },
+        {
+          "id": 9,
+          "name_en": "Default",
+          "name_zh": "默认网络",
+          "short_en": "DMN",
+          "short_zh": "默认",
+          "color": "#e62424",
+          "source_label": "Default"
+        },
+        {
+          "id": 10,
+          "name_en": "Posterior Multimodal",
+          "name_zh": "后部多模态网络",
+          "short_en": "PostMulti",
+          "short_zh": "后多模态",
+          "color": "#b15928",
+          "source_label": "PostMulti"
+        },
+        {
+          "id": 11,
+          "name_en": "Ventral Multimodal",
+          "name_zh": "腹侧多模态网络",
+          "short_en": "VentMulti",
+          "short_zh": "腹多模态",
+          "color": "#ff9d00",
+          "source_label": "VentMulti"
+        },
+        {
+          "id": 12,
+          "name_en": "Orbito-Affective",
+          "name_zh": "眶额情感网络",
+          "short_en": "OrbAff",
+          "short_zh": "眶额情感",
+          "color": "#417d00",
+          "source_label": "OrbitAffective"
+        }
+      ],
+      "citation": "Ji et al. (2019), NeuroImage (Cole–Anticevic on Glasser 360)",
+      "sourceUrl": "https://github.com/ColeLab/ColeAnticevicNetPartition",
+      "hasSubcortex": false,
+      "source": "cabnp12-2mm.nii.gz",
+      "coverageThreshold": 0.5
+    },
+    {
+      "id": "kong17",
+      "category": "networks",
+      "resolutionKind": "vertex-label",
+      "nameZh": "Kong 17",
+      "nameEn": "Kong 17",
+      "file": "networks/kong17.bin.gz",
+      "networks": [
+        {
+          "id": 1,
+          "name_en": "Default A",
+          "name_zh": "默认网络 A",
+          "short_en": "DMN A",
+          "short_zh": "默认 A",
+          "color": "#d9b800",
+          "source_label": "DefaultA"
+        },
+        {
+          "id": 2,
+          "name_en": "Default B",
+          "name_zh": "默认网络 B",
+          "short_en": "DMN B",
+          "short_zh": "默认 B",
+          "color": "#cd3e4e",
+          "source_label": "DefaultB"
+        },
+        {
+          "id": 3,
+          "name_en": "Default C",
+          "name_zh": "默认网络 C",
+          "short_en": "DMN C",
+          "short_zh": "默认 C",
+          "color": "#1c2899",
+          "source_label": "DefaultC"
+        },
+        {
+          "id": 4,
+          "name_en": "Language",
+          "name_zh": "语言网络",
+          "short_en": "Lang",
+          "short_zh": "语言",
+          "color": "#0c42ff",
+          "source_label": "Language"
+        },
+        {
+          "id": 5,
+          "name_en": "Control A",
+          "name_zh": "控制网络 A",
+          "short_en": "Ctrl A",
+          "short_zh": "控制 A",
+          "color": "#e69422",
+          "source_label": "ControlA"
+        },
+        {
+          "id": 6,
+          "name_en": "Control B",
+          "name_zh": "控制网络 B",
+          "short_en": "Ctrl B",
+          "short_zh": "控制 B",
+          "color": "#87324a",
+          "source_label": "ControlB"
+        },
+        {
+          "id": 7,
+          "name_en": "Control C",
+          "name_zh": "控制网络 C",
+          "short_en": "Ctrl C",
+          "short_zh": "控制 C",
+          "color": "#778cb0",
+          "source_label": "ControlC"
+        },
+        {
+          "id": 8,
+          "name_en": "Salience / Ventral Attention A",
+          "name_zh": "显著 / 腹侧注意 A",
+          "short_en": "SVAN A",
+          "short_zh": "显著 A",
+          "color": "#c43afa",
+          "source_label": "Sal/VenAttnA"
+        },
+        {
+          "id": 9,
+          "name_en": "Salience / Ventral Attention B",
+          "name_zh": "显著 / 腹侧注意 B",
+          "short_en": "SVAN B",
+          "short_zh": "显著 B",
+          "color": "#f27cc8",
+          "source_label": "Sal/VenAttnB"
+        },
+        {
+          "id": 10,
+          "name_en": "Dorsal Attention A",
+          "name_zh": "背侧注意网络 A",
+          "short_en": "DAN A",
+          "short_zh": "背注意 A",
+          "color": "#4a9b3c",
+          "source_label": "DorsAttnA"
+        },
+        {
+          "id": 11,
+          "name_en": "Dorsal Attention B",
+          "name_zh": "背侧注意网络 B",
+          "short_en": "DAN B",
+          "short_zh": "背注意 B",
+          "color": "#00760e",
+          "source_label": "DorsAttnB"
+        },
+        {
+          "id": 12,
+          "name_en": "Auditory",
+          "name_zh": "听觉网络",
+          "short_en": "Aud",
+          "short_zh": "听觉",
+          "color": "#c79e4a",
+          "source_label": "Auditory"
+        },
+        {
+          "id": 13,
+          "name_en": "Somatomotor A",
+          "name_zh": "躯体运动网络 A",
+          "short_en": "SM A",
+          "short_zh": "运动 A",
+          "color": "#4682b4",
+          "source_label": "SomatomotorA"
+        },
+        {
+          "id": 14,
+          "name_en": "Somatomotor B",
+          "name_zh": "躯体运动网络 B",
+          "short_en": "SM B",
+          "short_zh": "运动 B",
+          "color": "#2acca4",
+          "source_label": "SomatomotorB"
+        },
+        {
+          "id": 15,
+          "name_en": "Visual A",
+          "name_zh": "视觉网络 A",
+          "short_en": "Vis A",
+          "short_zh": "视觉 A",
+          "color": "#781286",
+          "source_label": "VisualA"
+        },
+        {
+          "id": 16,
+          "name_en": "Visual B",
+          "name_zh": "视觉网络 B",
+          "short_en": "Vis B",
+          "short_zh": "视觉 B",
+          "color": "#e02b2b",
+          "source_label": "VisualB"
+        },
+        {
+          "id": 17,
+          "name_en": "Visual C",
+          "name_zh": "视觉网络 C",
+          "short_en": "Vis C",
+          "short_zh": "视觉 C",
+          "color": "#9b56a8",
+          "source_label": "VisualC"
+        }
+      ],
+      "citation": "Kong et al. (2021), Cerebral Cortex (Schaefer 400 + Kong 17)",
+      "sourceUrl": "https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Kong2022_ArealMSHBM",
+      "hasSubcortex": false,
+      "source": "kong17-2mm.nii.gz",
+      "coverageThreshold": 0.5
+    },
+    {
+      "id": "gordon17",
+      "category": "networks",
+      "resolutionKind": "vertex-label",
+      "nameZh": "Gordon 17",
+      "nameEn": "Gordon 17",
+      "file": "networks/gordon17.bin.gz",
+      "networks": [
+        {
+          "id": 1,
+          "name_en": "Default",
+          "name_zh": "默认网络",
+          "short_en": "DMN",
+          "short_zh": "默认",
+          "color": "#dc2626",
+          "source_label": "Default"
+        },
+        {
+          "id": 2,
+          "name_en": "Lateral Visual",
+          "name_zh": "外侧视觉网络",
+          "short_en": "LatVis",
+          "short_zh": "外侧视觉",
+          "color": "#2563eb",
+          "source_label": "LatVis"
+        },
+        {
+          "id": 3,
+          "name_en": "Frontoparietal",
+          "name_zh": "额顶控制网络",
+          "short_en": "FPN",
+          "short_zh": "额顶控制",
+          "color": "#eab308",
+          "source_label": "FrontPar"
+        },
+        {
+          "id": 4,
+          "name_en": "Medial Visual",
+          "name_zh": "内侧视觉网络",
+          "short_en": "MedVis",
+          "short_zh": "内侧视觉",
+          "color": "#6d28d9",
+          "source_label": "MedVis"
+        },
+        {
+          "id": 5,
+          "name_en": "Dorsal Attention",
+          "name_zh": "背侧注意网络",
+          "short_en": "DAN",
+          "short_zh": "背侧注意",
+          "color": "#16a34a",
+          "source_label": "DorsAttn"
+        },
+        {
+          "id": 6,
+          "name_en": "Premotor",
+          "name_zh": "前运动网络",
+          "short_en": "Premotor",
+          "short_zh": "前运动",
+          "color": "#ec4899",
+          "source_label": "Premotor"
+        },
+        {
+          "id": 7,
+          "name_en": "Language",
+          "name_zh": "语言网络",
+          "short_en": "Lang",
+          "short_zh": "语言",
+          "color": "#0d9488",
+          "source_label": "Language"
+        },
+        {
+          "id": 8,
+          "name_en": "Salience",
+          "name_zh": "显著性网络",
+          "short_en": "Salience",
+          "short_zh": "显著性",
+          "color": "#1f2937",
+          "source_label": "Salience"
+        },
+        {
+          "id": 9,
+          "name_en": "Cingulo-Opercular",
+          "name_zh": "扣带-岛盖网络",
+          "short_en": "CO",
+          "short_zh": "扣带-岛盖",
+          "color": "#7c3aed",
+          "source_label": "CingOperc"
+        },
+        {
+          "id": 10,
+          "name_en": "Hand Somatomotor",
+          "name_zh": "手部躯体运动",
+          "short_en": "HandSM",
+          "short_zh": "手运动",
+          "color": "#06b6d4",
+          "source_label": "HandSM"
+        },
+        {
+          "id": 11,
+          "name_en": "Face Somatomotor",
+          "name_zh": "面部躯体运动",
+          "short_en": "FaceSM",
+          "short_zh": "面运动",
+          "color": "#f97316",
+          "source_label": "FaceSM"
+        },
+        {
+          "id": 12,
+          "name_en": "Auditory",
+          "name_zh": "听觉网络",
+          "short_en": "Aud",
+          "short_zh": "听觉",
+          "color": "#a855f7",
+          "source_label": "Auditory"
+        },
+        {
+          "id": 13,
+          "name_en": "Anterior MTL",
+          "name_zh": "前内侧颞叶网络",
+          "short_en": "AntMTL",
+          "short_zh": "前颞内侧",
+          "color": "#78716c",
+          "source_label": "AntMTL"
+        },
+        {
+          "id": 14,
+          "name_en": "Posterior MTL",
+          "name_zh": "后内侧颞叶网络",
+          "short_en": "PostMTL",
+          "short_zh": "后颞内侧",
+          "color": "#92400e",
+          "source_label": "PostMTL"
+        },
+        {
+          "id": 15,
+          "name_en": "Parietal Memory",
+          "name_zh": "顶叶记忆网络",
+          "short_en": "PMN",
+          "short_zh": "顶叶记忆",
+          "color": "#0284c7",
+          "source_label": "ParMemory"
+        },
+        {
+          "id": 16,
+          "name_en": "Contextual Association",
+          "name_zh": "情景联结网络",
+          "short_en": "Context",
+          "short_zh": "情景联结",
+          "color": "#4f46e5",
+          "source_label": "Context"
+        },
+        {
+          "id": 17,
+          "name_en": "Foot Somatomotor",
+          "name_zh": "足部躯体运动",
+          "short_en": "FootSM",
+          "short_zh": "足运动",
+          "color": "#65a30d",
+          "source_label": "FootSM"
+        }
+      ],
+      "citation": "Gordon et al. (2017), Neuron (Midnight Scan Club 17 Networks)",
+      "sourceUrl": "https://github.com/rubykong/cbig_network_correspondence",
+      "hasSubcortex": false,
+      "source": "gordon17-2mm.nii.gz",
+      "coverageThreshold": 0.5
+    },
+    {
+      "id": "shen8",
+      "category": "networks",
+      "resolutionKind": "vertex-label",
+      "nameZh": "Shen 8",
+      "nameEn": "Shen 8",
+      "file": "networks/shen8.bin.gz",
+      "networks": [
+        {
+          "id": 1,
+          "name_en": "Medial Frontal",
+          "name_zh": "内侧额叶网络",
+          "short_en": "MedFront",
+          "short_zh": "内侧额叶",
+          "color": "#e11d48",
+          "source_label": "MedFront"
+        },
+        {
+          "id": 2,
+          "name_en": "Frontoparietal",
+          "name_zh": "额顶控制网络",
+          "short_en": "FPN",
+          "short_zh": "额顶控制",
+          "color": "#f59e0b",
+          "source_label": "FrontPar"
+        },
+        {
+          "id": 3,
+          "name_en": "Default Mode",
+          "name_zh": "默认模式网络",
+          "short_en": "DMN",
+          "short_zh": "默认",
+          "color": "#dc2626",
+          "source_label": "Default"
+        },
+        {
+          "id": 4,
+          "name_en": "Motor",
+          "name_zh": "运动网络",
+          "short_en": "Motor",
+          "short_zh": "运动",
+          "color": "#0284c7",
+          "source_label": "Motor"
+        },
+        {
+          "id": 5,
+          "name_en": "Visual I (Visual A)",
+          "name_zh": "视觉网络 I",
+          "short_en": "Vis A",
+          "short_zh": "视觉 I",
+          "color": "#7c3aed",
+          "source_label": "VisualA"
+        },
+        {
+          "id": 6,
+          "name_en": "Visual II (Visual B)",
+          "name_zh": "视觉网络 II",
+          "short_en": "Vis B",
+          "short_zh": "视觉 II",
+          "color": "#4f46e5",
+          "source_label": "VisualB"
+        },
+        {
+          "id": 7,
+          "name_en": "Visual Association",
+          "name_zh": "视觉联合网络",
+          "short_en": "VisAssoc",
+          "short_zh": "视觉联合",
+          "color": "#9333ea",
+          "source_label": "VisAssoc"
+        },
+        {
+          "id": 8,
+          "name_en": "Salience / Subcortical-Cerebellum (SalSubcor)",
+          "name_zh": "显著 / 皮层下-小脑网络",
+          "short_en": "Sal/Subcor",
+          "short_zh": "显著/皮层下",
+          "color": "#0d9488",
+          "source_label": "SalSubcor"
+        }
+      ],
+      "citation": "Shen et al. (2013), NeuroImage; Finn et al. (2015), Nature Neuroscience",
+      "sourceUrl": "https://github.com/rubykong/cbig_network_correspondence",
+      "hasSubcortex": true,
+      "source": "shen8-2mm.nii.gz",
+      "coverageThreshold": 0.5
+    },
+    {
+      "id": "shirer13",
+      "category": "networks",
+      "resolutionKind": "vertex-label",
+      "nameZh": "Shirer 13",
+      "nameEn": "Shirer 13",
+      "file": "networks/shirer13.bin.gz",
+      "networks": [
+        {
+          "id": 1,
+          "name_en": "Anterior Salience",
+          "name_zh": "前显著性网络",
+          "short_en": "AntSal",
+          "short_zh": "前显著",
+          "color": "#c026d3",
+          "source_label": "AntSal"
+        },
+        {
+          "id": 2,
+          "name_en": "Auditory",
+          "name_zh": "听觉网络",
+          "short_en": "Aud",
+          "short_zh": "听觉",
+          "color": "#ca8a04",
+          "source_label": "Auditory"
+        },
+        {
+          "id": 3,
+          "name_en": "Dorsal DMN",
+          "name_zh": "背侧默认网络",
+          "short_en": "dDMN",
+          "short_zh": "背默认",
+          "color": "#dc2626",
+          "source_label": "DorsalDMN"
+        },
+        {
+          "id": 4,
+          "name_en": "Higher Visual",
+          "name_zh": "高级视觉网络",
+          "short_en": "HighVis",
+          "short_zh": "高视觉",
+          "color": "#7c3aed",
+          "source_label": "HighVisual"
+        },
+        {
+          "id": 5,
+          "name_en": "Language",
+          "name_zh": "语言网络",
+          "short_en": "Lang",
+          "short_zh": "语言",
+          "color": "#2563eb",
+          "source_label": "Language"
+        },
+        {
+          "id": 6,
+          "name_en": "Left Executive Control (LECN)",
+          "name_zh": "左执行控制 (LECN)",
+          "short_en": "LECN",
+          "short_zh": "左执控",
+          "color": "#ea580c",
+          "source_label": "LECN"
+        },
+        {
+          "id": 7,
+          "name_en": "Posterior Salience",
+          "name_zh": "后显著性网络",
+          "short_en": "PostSal",
+          "short_zh": "后显著",
+          "color": "#ec4899",
+          "source_label": "PostSal"
+        },
+        {
+          "id": 8,
+          "name_en": "Precuneus",
+          "name_zh": "楔前叶网络",
+          "short_en": "Precun",
+          "short_zh": "楔前叶",
+          "color": "#b91c1c",
+          "source_label": "Precuneus"
+        },
+        {
+          "id": 9,
+          "name_en": "Primary Visual",
+          "name_zh": "初级视觉网络",
+          "short_en": "PrimVis",
+          "short_zh": "初视觉",
+          "color": "#4f46e5",
+          "source_label": "PrimVisual"
+        },
+        {
+          "id": 10,
+          "name_en": "Right Executive Control (RECN)",
+          "name_zh": "右执行控制 (RECN)",
+          "short_en": "RECN",
+          "short_zh": "右执控",
+          "color": "#d97706",
+          "source_label": "RECN"
+        },
+        {
+          "id": 11,
+          "name_en": "Sensorimotor",
+          "name_zh": "感觉运动网络",
+          "short_en": "SM",
+          "short_zh": "感觉运动",
+          "color": "#0284c7",
+          "source_label": "Sensorimotor"
+        },
+        {
+          "id": 12,
+          "name_en": "Ventral DMN",
+          "name_zh": "腹侧默认网络",
+          "short_en": "vDMN",
+          "short_zh": "腹默认",
+          "color": "#9f1239",
+          "source_label": "VentralDMN"
+        },
+        {
+          "id": 13,
+          "name_en": "Visuospatial",
+          "name_zh": "视空间注意网络",
+          "short_en": "VisSpat",
+          "short_zh": "视空间",
+          "color": "#16a34a",
+          "source_label": "Visuospatial"
+        }
+      ],
+      "citation": "Shirer et al. (2012), Cerebral Cortex (Stanford FIND Lab; 13 networks in NCT)",
+      "sourceUrl": "https://findlab.stanford.edu/functional_ROIs.html",
+      "hasSubcortex": true,
+      "source": "shirer13-2mm.nii.gz",
+      "coverageThreshold": 0.5
+    },
+    {
+      "id": "nm22",
+      "category": "networks",
+      "resolutionKind": "parcel-fine",
+      "nameZh": "NeuroMark 2.2",
+      "nameEn": "NeuroMark 2.2",
+      "file": "nm22-bundle.bin.gz",
+      "noteZh": "Glasser 360 皮层 + 43 皮下/小脑核团均值 z，ICA 成分可重叠，含脑干。",
+      "noteEn": "Overlapping ICA components, parcel-mean z, including brainstem.",
+      "components": [
+        {
+          "id": "nm22_ic001",
+          "component": 1,
+          "subdomain": "CB",
+          "nameZh": "IC 1 · 小脑",
+          "nameEn": "IC 1 · Cerebellar",
+          "peakMni": [
+            39,
+            -40,
+            -40
+          ]
+        },
+        {
+          "id": "nm22_ic002",
+          "component": 2,
+          "subdomain": "CB",
+          "nameZh": "IC 2 · 小脑",
+          "nameEn": "IC 2 · Cerebellar",
+          "peakMni": [
+            30,
+            -82,
+            -37
+          ]
+        },
+        {
+          "id": "nm22_ic003",
+          "component": 3,
+          "subdomain": "CB",
+          "nameZh": "IC 3 · 小脑",
+          "nameEn": "IC 3 · Cerebellar",
+          "peakMni": [
+            12,
+            -55,
+            -52
+          ]
+        },
+        {
+          "id": "nm22_ic004",
+          "component": 4,
+          "subdomain": "CB",
+          "nameZh": "IC 4 · 小脑",
+          "nameEn": "IC 4 · Cerebellar",
+          "peakMni": [
+            -21,
+            -55,
+            -52
+          ]
+        },
+        {
+          "id": "nm22_ic005",
+          "component": 5,
+          "subdomain": "CB",
+          "nameZh": "IC 5 · 小脑",
+          "nameEn": "IC 5 · Cerebellar",
+          "peakMni": [
+            30,
+            -55,
+            -43
+          ]
+        },
+        {
+          "id": "nm22_ic006",
+          "component": 6,
+          "subdomain": "CB",
+          "nameZh": "IC 6 · 小脑",
+          "nameEn": "IC 6 · Cerebellar",
+          "peakMni": [
+            -27,
+            -58,
+            -40
+          ]
+        },
+        {
+          "id": "nm22_ic007",
+          "component": 7,
+          "subdomain": "CB",
+          "nameZh": "IC 7 · 小脑",
+          "nameEn": "IC 7 · Cerebellar",
+          "peakMni": [
+            21,
+            -67,
+            -31
+          ]
+        },
+        {
+          "id": "nm22_ic008",
+          "component": 8,
+          "subdomain": "CB",
+          "nameZh": "IC 8 · 小脑",
+          "nameEn": "IC 8 · Cerebellar",
+          "peakMni": [
+            -3,
+            -61,
+            -31
+          ]
+        },
+        {
+          "id": "nm22_ic009",
+          "component": 9,
+          "subdomain": "CB",
+          "nameZh": "IC 9 · 小脑",
+          "nameEn": "IC 9 · Cerebellar",
+          "peakMni": [
+            0,
+            -52,
+            -19
+          ]
+        },
+        {
+          "id": "nm22_ic010",
+          "component": 10,
+          "subdomain": "CB",
+          "nameZh": "IC 10 · 小脑",
+          "nameEn": "IC 10 · Cerebellar",
+          "peakMni": [
+            -15,
+            -46,
+            -25
+          ]
+        },
+        {
+          "id": "nm22_ic011",
+          "component": 11,
+          "subdomain": "CB",
+          "nameZh": "IC 11 · 小脑",
+          "nameEn": "IC 11 · Cerebellar",
+          "peakMni": [
+            15,
+            -46,
+            -22
+          ]
+        },
+        {
+          "id": "nm22_ic012",
+          "component": 12,
+          "subdomain": "CB",
+          "nameZh": "IC 12 · 小脑",
+          "nameEn": "IC 12 · Cerebellar",
+          "peakMni": [
+            0,
+            -49,
+            -13
+          ]
+        },
+        {
+          "id": "nm22_ic013",
+          "component": 13,
+          "subdomain": "CB",
+          "nameZh": "IC 13 · 小脑",
+          "nameEn": "IC 13 · Cerebellar",
+          "peakMni": [
+            -3,
+            -64,
+            -16
+          ]
+        },
+        {
+          "id": "nm22_ic014",
+          "component": 14,
+          "subdomain": "VI-OT",
+          "nameZh": "IC 14 · 视觉 · 枕颞",
+          "nameEn": "IC 14 · Visual · Occipitotemporal",
+          "peakMni": [
+            33,
+            -46,
+            -16
+          ]
+        },
+        {
+          "id": "nm22_ic015",
+          "component": 15,
+          "subdomain": "VI-OT",
+          "nameZh": "IC 15 · 视觉 · 枕颞",
+          "nameEn": "IC 15 · Visual · Occipitotemporal",
+          "peakMni": [
+            30,
+            -49,
+            -10
+          ]
+        },
+        {
+          "id": "nm22_ic016",
+          "component": 16,
+          "subdomain": "VI-OT",
+          "nameZh": "IC 16 · 视觉 · 枕颞",
+          "nameEn": "IC 16 · Visual · Occipitotemporal",
+          "peakMni": [
+            -21,
+            -49,
+            -7
+          ]
+        },
+        {
+          "id": "nm22_ic017",
+          "component": 17,
+          "subdomain": "VI-OT",
+          "nameZh": "IC 17 · 视觉 · 枕颞",
+          "nameEn": "IC 17 · Visual · Occipitotemporal",
+          "peakMni": [
+            21,
+            -46,
+            -7
+          ]
+        },
+        {
+          "id": "nm22_ic018",
+          "component": 18,
+          "subdomain": "VI-OT",
+          "nameZh": "IC 18 · 视觉 · 枕颞",
+          "nameEn": "IC 18 · Visual · Occipitotemporal",
+          "peakMni": [
+            15,
+            -67,
+            11
+          ]
+        },
+        {
+          "id": "nm22_ic019",
+          "component": 19,
+          "subdomain": "VI-OT",
+          "nameZh": "IC 19 · 视觉 · 枕颞",
+          "nameEn": "IC 19 · Visual · Occipitotemporal",
+          "peakMni": [
+            45,
+            -61,
+            5
+          ]
+        },
+        {
+          "id": "nm22_ic020",
+          "component": 20,
+          "subdomain": "VI-OC",
+          "nameZh": "IC 20 · 视觉 · 枕叶",
+          "nameEn": "IC 20 · Visual · Occipital",
+          "peakMni": [
+            -42,
+            -73,
+            -4
+          ]
+        },
+        {
+          "id": "nm22_ic021",
+          "component": 21,
+          "subdomain": "VI-OC",
+          "nameZh": "IC 21 · 视觉 · 枕叶",
+          "nameEn": "IC 21 · Visual · Occipital",
+          "peakMni": [
+            -27,
+            -76,
+            -4
+          ]
+        },
+        {
+          "id": "nm22_ic022",
+          "component": 22,
+          "subdomain": "VI-OC",
+          "nameZh": "IC 22 · 视觉 · 枕叶",
+          "nameEn": "IC 22 · Visual · Occipital",
+          "peakMni": [
+            30,
+            -73,
+            -1
+          ]
+        },
+        {
+          "id": "nm22_ic023",
+          "component": 23,
+          "subdomain": "VI-OC",
+          "nameZh": "IC 23 · 视觉 · 枕叶",
+          "nameEn": "IC 23 · Visual · Occipital",
+          "peakMni": [
+            -6,
+            -88,
+            -4
+          ]
+        },
+        {
+          "id": "nm22_ic024",
+          "component": 24,
+          "subdomain": "VI-OC",
+          "nameZh": "IC 24 · 视觉 · 枕叶",
+          "nameEn": "IC 24 · Visual · Occipital",
+          "peakMni": [
+            -9,
+            -94,
+            26
+          ]
+        },
+        {
+          "id": "nm22_ic025",
+          "component": 25,
+          "subdomain": "VI-OC",
+          "nameZh": "IC 25 · 视觉 · 枕叶",
+          "nameEn": "IC 25 · Visual · Occipital",
+          "peakMni": [
+            27,
+            -94,
+            -4
+          ]
+        },
+        {
+          "id": "nm22_ic026",
+          "component": 26,
+          "subdomain": "PL",
+          "nameZh": "IC 26 · 旁边缘",
+          "nameEn": "IC 26 · Paralimbic",
+          "peakMni": [
+            51,
+            14,
+            -25
+          ]
+        },
+        {
+          "id": "nm22_ic027",
+          "component": 27,
+          "subdomain": "PL",
+          "nameZh": "IC 27 · 旁边缘",
+          "nameEn": "IC 27 · Paralimbic",
+          "peakMni": [
+            -30,
+            2,
+            -37
+          ]
+        },
+        {
+          "id": "nm22_ic028",
+          "component": 28,
+          "subdomain": "PL",
+          "nameZh": "IC 28 · 旁边缘",
+          "nameEn": "IC 28 · Paralimbic",
+          "peakMni": [
+            27,
+            5,
+            -37
+          ]
+        },
+        {
+          "id": "nm22_ic029",
+          "component": 29,
+          "subdomain": "PL",
+          "nameZh": "IC 29 · 旁边缘",
+          "nameEn": "IC 29 · Paralimbic",
+          "peakMni": [
+            -21,
+            -7,
+            -25
+          ]
+        },
+        {
+          "id": "nm22_ic030",
+          "component": 30,
+          "subdomain": "PL",
+          "nameZh": "IC 30 · 旁边缘",
+          "nameEn": "IC 30 · Paralimbic",
+          "peakMni": [
+            -24,
+            8,
+            -25
+          ]
+        },
+        {
+          "id": "nm22_ic031",
+          "component": 31,
+          "subdomain": "PL",
+          "nameZh": "IC 31 · 旁边缘",
+          "nameEn": "IC 31 · Paralimbic",
+          "peakMni": [
+            21,
+            -7,
+            -25
+          ]
+        },
+        {
+          "id": "nm22_ic032",
+          "component": 32,
+          "subdomain": "PL",
+          "nameZh": "IC 32 · 旁边缘",
+          "nameEn": "IC 32 · Paralimbic",
+          "peakMni": [
+            27,
+            8,
+            -25
+          ]
+        },
+        {
+          "id": "nm22_ic033",
+          "component": 33,
+          "subdomain": "PL",
+          "nameZh": "IC 33 · 旁边缘",
+          "nameEn": "IC 33 · Paralimbic",
+          "peakMni": [
+            -24,
+            5,
+            -28
+          ]
+        },
+        {
+          "id": "nm22_ic034",
+          "component": 34,
+          "subdomain": "PL",
+          "nameZh": "IC 34 · 旁边缘",
+          "nameEn": "IC 34 · Paralimbic",
+          "peakMni": [
+            27,
+            8,
+            -34
+          ]
+        },
+        {
+          "id": "nm22_ic035",
+          "component": 35,
+          "subdomain": "PL",
+          "nameZh": "IC 35 · 旁边缘",
+          "nameEn": "IC 35 · Paralimbic",
+          "peakMni": [
+            24,
+            2,
+            -34
+          ]
+        },
+        {
+          "id": "nm22_ic036",
+          "component": 36,
+          "subdomain": "PL",
+          "nameZh": "IC 36 · 旁边缘",
+          "nameEn": "IC 36 · Paralimbic",
+          "peakMni": [
+            24,
+            -13,
+            -19
+          ]
+        },
+        {
+          "id": "nm22_ic037",
+          "component": 37,
+          "subdomain": "SC-EH",
+          "nameZh": "IC 37 · 皮层下 · 扩展海马",
+          "nameEn": "IC 37 · Subcortical · Extended hippocampal",
+          "peakMni": [
+            30,
+            -31,
+            -4
+          ]
+        },
+        {
+          "id": "nm22_ic038",
+          "component": 38,
+          "subdomain": "SC-EH",
+          "nameZh": "IC 38 · 皮层下 · 扩展海马",
+          "nameEn": "IC 38 · Subcortical · Extended hippocampal",
+          "peakMni": [
+            -30,
+            -34,
+            -4
+          ]
+        },
+        {
+          "id": "nm22_ic039",
+          "component": 39,
+          "subdomain": "SC-EH",
+          "nameZh": "IC 39 · 皮层下 · 扩展海马",
+          "nameEn": "IC 39 · Subcortical · Extended hippocampal",
+          "peakMni": [
+            9,
+            -31,
+            5
+          ]
+        },
+        {
+          "id": "nm22_ic040",
+          "component": 40,
+          "subdomain": "SC-ET",
+          "nameZh": "IC 40 · 皮层下 · 扩展丘脑",
+          "nameEn": "IC 40 · Subcortical · Extended thalamic",
+          "peakMni": [
+            -3,
+            -13,
+            2
+          ]
+        },
+        {
+          "id": "nm22_ic041",
+          "component": 41,
+          "subdomain": "SC-ET",
+          "nameZh": "IC 41 · 皮层下 · 扩展丘脑",
+          "nameEn": "IC 41 · Subcortical · Extended thalamic",
+          "peakMni": [
+            9,
+            -7,
+            8
+          ]
+        },
+        {
+          "id": "nm22_ic042",
+          "component": 42,
+          "subdomain": "SC-ET",
+          "nameZh": "IC 42 · 皮层下 · 扩展丘脑",
+          "nameEn": "IC 42 · Subcortical · Extended thalamic",
+          "peakMni": [
+            6,
+            -13,
+            -4
+          ]
+        },
+        {
+          "id": "nm22_ic043",
+          "component": 43,
+          "subdomain": "SC-ET",
+          "nameZh": "IC 43 · 皮层下 · 扩展丘脑",
+          "nameEn": "IC 43 · Subcortical · Extended thalamic",
+          "peakMni": [
+            6,
+            -4,
+            -4
+          ]
+        },
+        {
+          "id": "nm22_ic044",
+          "component": 44,
+          "subdomain": "SC-ET",
+          "nameZh": "IC 44 · 皮层下 · 扩展丘脑",
+          "nameEn": "IC 44 · Subcortical · Extended thalamic",
+          "peakMni": [
+            21,
+            -13,
+            -1
+          ]
+        },
+        {
+          "id": "nm22_ic045",
+          "component": 45,
+          "subdomain": "SC-ET",
+          "nameZh": "IC 45 · 皮层下 · 扩展丘脑",
+          "nameEn": "IC 45 · Subcortical · Extended thalamic",
+          "peakMni": [
+            -21,
+            -13,
+            -1
+          ]
+        },
+        {
+          "id": "nm22_ic046",
+          "component": 46,
+          "subdomain": "SC-BG",
+          "nameZh": "IC 46 · 皮层下 · 基底节",
+          "nameEn": "IC 46 · Subcortical · Basal ganglia",
+          "peakMni": [
+            -21,
+            5,
+            5
+          ]
+        },
+        {
+          "id": "nm22_ic047",
+          "component": 47,
+          "subdomain": "SC-BG",
+          "nameZh": "IC 47 · 皮层下 · 基底节",
+          "nameEn": "IC 47 · Subcortical · Basal ganglia",
+          "peakMni": [
+            27,
+            5,
+            -4
+          ]
+        },
+        {
+          "id": "nm22_ic048",
+          "component": 48,
+          "subdomain": "SC-BG",
+          "nameZh": "IC 48 · 皮层下 · 基底节",
+          "nameEn": "IC 48 · Subcortical · Basal ganglia",
+          "peakMni": [
+            -27,
+            2,
+            -4
+          ]
+        },
+        {
+          "id": "nm22_ic049",
+          "component": 49,
+          "subdomain": "SC-BG",
+          "nameZh": "IC 49 · 皮层下 · 基底节",
+          "nameEn": "IC 49 · Subcortical · Basal ganglia",
+          "peakMni": [
+            24,
+            8,
+            -1
+          ]
+        },
+        {
+          "id": "nm22_ic050",
+          "component": 50,
+          "subdomain": "SC-BG",
+          "nameZh": "IC 50 · 皮层下 · 基底节",
+          "nameEn": "IC 50 · Subcortical · Basal ganglia",
+          "peakMni": [
+            -21,
+            17,
+            5
+          ]
+        },
+        {
+          "id": "nm22_ic051",
+          "component": 51,
+          "subdomain": "SC-BG",
+          "nameZh": "IC 51 · 皮层下 · 基底节",
+          "nameEn": "IC 51 · Subcortical · Basal ganglia",
+          "peakMni": [
+            21,
+            17,
+            5
+          ]
+        },
+        {
+          "id": "nm22_ic052",
+          "component": 52,
+          "subdomain": "SC-BG",
+          "nameZh": "IC 52 · 皮层下 · 基底节",
+          "nameEn": "IC 52 · Subcortical · Basal ganglia",
+          "peakMni": [
+            -18,
+            11,
+            -10
+          ]
+        },
+        {
+          "id": "nm22_ic053",
+          "component": 53,
+          "subdomain": "SC-BG",
+          "nameZh": "IC 53 · 皮层下 · 基底节",
+          "nameEn": "IC 53 · Subcortical · Basal ganglia",
+          "peakMni": [
+            18,
+            14,
+            -7
+          ]
+        },
+        {
+          "id": "nm22_ic054",
+          "component": 54,
+          "subdomain": "SC-BG",
+          "nameZh": "IC 54 · 皮层下 · 基底节",
+          "nameEn": "IC 54 · Subcortical · Basal ganglia",
+          "peakMni": [
+            9,
+            8,
+            -7
+          ]
+        },
+        {
+          "id": "nm22_ic055",
+          "component": 55,
+          "subdomain": "SM",
+          "nameZh": "IC 55 · 感觉运动",
+          "nameEn": "IC 55 · Sensorimotor",
+          "peakMni": [
+            0,
+            -1,
+            59
+          ]
+        },
+        {
+          "id": "nm22_ic056",
+          "component": 56,
+          "subdomain": "SM",
+          "nameZh": "IC 56 · 感觉运动",
+          "nameEn": "IC 56 · Sensorimotor",
+          "peakMni": [
+            -9,
+            2,
+            44
+          ]
+        },
+        {
+          "id": "nm22_ic057",
+          "component": 57,
+          "subdomain": "SM",
+          "nameZh": "IC 57 · 感觉运动",
+          "nameEn": "IC 57 · Sensorimotor",
+          "peakMni": [
+            -15,
+            -10,
+            62
+          ]
+        },
+        {
+          "id": "nm22_ic058",
+          "component": 58,
+          "subdomain": "SM",
+          "nameZh": "IC 58 · 感觉运动",
+          "nameEn": "IC 58 · Sensorimotor",
+          "peakMni": [
+            36,
+            -10,
+            41
+          ]
+        },
+        {
+          "id": "nm22_ic059",
+          "component": 59,
+          "subdomain": "SM",
+          "nameZh": "IC 59 · 感觉运动",
+          "nameEn": "IC 59 · Sensorimotor",
+          "peakMni": [
+            21,
+            -25,
+            59
+          ]
+        },
+        {
+          "id": "nm22_ic060",
+          "component": 60,
+          "subdomain": "SM",
+          "nameZh": "IC 60 · 感觉运动",
+          "nameEn": "IC 60 · Sensorimotor",
+          "peakMni": [
+            0,
+            -25,
+            65
+          ]
+        },
+        {
+          "id": "nm22_ic061",
+          "component": 61,
+          "subdomain": "SM",
+          "nameZh": "IC 61 · 感觉运动",
+          "nameEn": "IC 61 · Sensorimotor",
+          "peakMni": [
+            39,
+            -22,
+            59
+          ]
+        },
+        {
+          "id": "nm22_ic062",
+          "component": 62,
+          "subdomain": "SM",
+          "nameZh": "IC 62 · 感觉运动",
+          "nameEn": "IC 62 · Sensorimotor",
+          "peakMni": [
+            -39,
+            -22,
+            62
+          ]
+        },
+        {
+          "id": "nm22_ic063",
+          "component": 63,
+          "subdomain": "SM",
+          "nameZh": "IC 63 · 感觉运动",
+          "nameEn": "IC 63 · Sensorimotor",
+          "peakMni": [
+            21,
+            -52,
+            71
+          ]
+        },
+        {
+          "id": "nm22_ic064",
+          "component": 64,
+          "subdomain": "SM",
+          "nameZh": "IC 64 · 感觉运动",
+          "nameEn": "IC 64 · Sensorimotor",
+          "peakMni": [
+            -51,
+            -10,
+            32
+          ]
+        },
+        {
+          "id": "nm22_ic065",
+          "component": 65,
+          "subdomain": "SM",
+          "nameZh": "IC 65 · 感觉运动",
+          "nameEn": "IC 65 · Sensorimotor",
+          "peakMni": [
+            54,
+            -22,
+            29
+          ]
+        },
+        {
+          "id": "nm22_ic066",
+          "component": 66,
+          "subdomain": "SM",
+          "nameZh": "IC 66 · 感觉运动",
+          "nameEn": "IC 66 · Sensorimotor",
+          "peakMni": [
+            -54,
+            -25,
+            38
+          ]
+        },
+        {
+          "id": "nm22_ic067",
+          "component": 67,
+          "subdomain": "SM",
+          "nameZh": "IC 67 · 感觉运动",
+          "nameEn": "IC 67 · Sensorimotor",
+          "peakMni": [
+            60,
+            -25,
+            41
+          ]
+        },
+        {
+          "id": "nm22_ic068",
+          "component": 68,
+          "subdomain": "SM",
+          "nameZh": "IC 68 · 感觉运动",
+          "nameEn": "IC 68 · Sensorimotor",
+          "peakMni": [
+            -60,
+            -40,
+            41
+          ]
+        },
+        {
+          "id": "nm22_ic069",
+          "component": 69,
+          "subdomain": "HC-IT",
+          "nameZh": "IC 69 · 高级认知 · 岛颞",
+          "nameEn": "IC 69 · Higher cognition · Insular-temporal",
+          "peakMni": [
+            -39,
+            -7,
+            17
+          ]
+        },
+        {
+          "id": "nm22_ic070",
+          "component": 70,
+          "subdomain": "HC-IT",
+          "nameZh": "IC 70 · 高级认知 · 岛颞",
+          "nameEn": "IC 70 · Higher cognition · Insular-temporal",
+          "peakMni": [
+            36,
+            -13,
+            11
+          ]
+        },
+        {
+          "id": "nm22_ic071",
+          "component": 71,
+          "subdomain": "HC-IT",
+          "nameZh": "IC 71 · 高级认知 · 岛颞",
+          "nameEn": "IC 71 · Higher cognition · Insular-temporal",
+          "peakMni": [
+            -36,
+            5,
+            11
+          ]
+        },
+        {
+          "id": "nm22_ic072",
+          "component": 72,
+          "subdomain": "HC-IT",
+          "nameZh": "IC 72 · 高级认知 · 岛颞",
+          "nameEn": "IC 72 · Higher cognition · Insular-temporal",
+          "peakMni": [
+            -42,
+            -1,
+            -10
+          ]
+        },
+        {
+          "id": "nm22_ic073",
+          "component": 73,
+          "subdomain": "HC-IT",
+          "nameZh": "IC 73 · 高级认知 · 岛颞",
+          "nameEn": "IC 73 · Higher cognition · Insular-temporal",
+          "peakMni": [
+            42,
+            5,
+            -13
+          ]
+        },
+        {
+          "id": "nm22_ic074",
+          "component": 74,
+          "subdomain": "HC-IT",
+          "nameZh": "IC 74 · 高级认知 · 岛颞",
+          "nameEn": "IC 74 · Higher cognition · Insular-temporal",
+          "peakMni": [
+            -39,
+            -31,
+            14
+          ]
+        },
+        {
+          "id": "nm22_ic075",
+          "component": 75,
+          "subdomain": "HC-IT",
+          "nameZh": "IC 75 · 高级认知 · 岛颞",
+          "nameEn": "IC 75 · Higher cognition · Insular-temporal",
+          "peakMni": [
+            63,
+            -25,
+            5
+          ]
+        },
+        {
+          "id": "nm22_ic076",
+          "component": 76,
+          "subdomain": "HC-TP",
+          "nameZh": "IC 76 · 高级认知 · 颞顶",
+          "nameEn": "IC 76 · Higher cognition · Temporoparietal",
+          "peakMni": [
+            -48,
+            -46,
+            8
+          ]
+        },
+        {
+          "id": "nm22_ic077",
+          "component": 77,
+          "subdomain": "HC-TP",
+          "nameZh": "IC 77 · 高级认知 · 颞顶",
+          "nameEn": "IC 77 · Higher cognition · Temporoparietal",
+          "peakMni": [
+            48,
+            -43,
+            8
+          ]
+        },
+        {
+          "id": "nm22_ic078",
+          "component": 78,
+          "subdomain": "HC-TP",
+          "nameZh": "IC 78 · 高级认知 · 颞顶",
+          "nameEn": "IC 78 · Higher cognition · Temporoparietal",
+          "peakMni": [
+            57,
+            -46,
+            23
+          ]
+        },
+        {
+          "id": "nm22_ic079",
+          "component": 79,
+          "subdomain": "HC-TP",
+          "nameZh": "IC 79 · 高级认知 · 颞顶",
+          "nameEn": "IC 79 · Higher cognition · Temporoparietal",
+          "peakMni": [
+            51,
+            -46,
+            14
+          ]
+        },
+        {
+          "id": "nm22_ic080",
+          "component": 80,
+          "subdomain": "HC-TP",
+          "nameZh": "IC 80 · 高级认知 · 颞顶",
+          "nameEn": "IC 80 · Higher cognition · Temporoparietal",
+          "peakMni": [
+            -51,
+            -46,
+            -7
+          ]
+        },
+        {
+          "id": "nm22_ic081",
+          "component": 81,
+          "subdomain": "HC-FR",
+          "nameZh": "IC 81 · 高级认知 · 额叶",
+          "nameEn": "IC 81 · Higher cognition · Frontal",
+          "peakMni": [
+            51,
+            20,
+            17
+          ]
+        },
+        {
+          "id": "nm22_ic082",
+          "component": 82,
+          "subdomain": "HC-FR",
+          "nameZh": "IC 82 · 高级认知 · 额叶",
+          "nameEn": "IC 82 · Higher cognition · Frontal",
+          "peakMni": [
+            -48,
+            26,
+            5
+          ]
+        },
+        {
+          "id": "nm22_ic083",
+          "component": 83,
+          "subdomain": "HC-FR",
+          "nameZh": "IC 83 · 高级认知 · 额叶",
+          "nameEn": "IC 83 · Higher cognition · Frontal",
+          "peakMni": [
+            51,
+            23,
+            17
+          ]
+        },
+        {
+          "id": "nm22_ic084",
+          "component": 84,
+          "subdomain": "HC-FR",
+          "nameZh": "IC 84 · 高级认知 · 额叶",
+          "nameEn": "IC 84 · Higher cognition · Frontal",
+          "peakMni": [
+            -48,
+            20,
+            23
+          ]
+        },
+        {
+          "id": "nm22_ic085",
+          "component": 85,
+          "subdomain": "HC-FR",
+          "nameZh": "IC 85 · 高级认知 · 额叶",
+          "nameEn": "IC 85 · Higher cognition · Frontal",
+          "peakMni": [
+            -45,
+            20,
+            23
+          ]
+        },
+        {
+          "id": "nm22_ic086",
+          "component": 86,
+          "subdomain": "HC-FR",
+          "nameZh": "IC 86 · 高级认知 · 额叶",
+          "nameEn": "IC 86 · Higher cognition · Frontal",
+          "peakMni": [
+            -36,
+            14,
+            29
+          ]
+        },
+        {
+          "id": "nm22_ic087",
+          "component": 87,
+          "subdomain": "HC-FR",
+          "nameZh": "IC 87 · 高级认知 · 额叶",
+          "nameEn": "IC 87 · Higher cognition · Frontal",
+          "peakMni": [
+            -24,
+            50,
+            -7
+          ]
+        },
+        {
+          "id": "nm22_ic088",
+          "component": 88,
+          "subdomain": "HC-FR",
+          "nameZh": "IC 88 · 高级认知 · 额叶",
+          "nameEn": "IC 88 · Higher cognition · Frontal",
+          "peakMni": [
+            -30,
+            62,
+            8
+          ]
+        },
+        {
+          "id": "nm22_ic089",
+          "component": 89,
+          "subdomain": "HC-FR",
+          "nameZh": "IC 89 · 高级认知 · 额叶",
+          "nameEn": "IC 89 · Higher cognition · Frontal",
+          "peakMni": [
+            -15,
+            11,
+            53
+          ]
+        },
+        {
+          "id": "nm22_ic090",
+          "component": 90,
+          "subdomain": "HC-FR",
+          "nameZh": "IC 90 · 高级认知 · 额叶",
+          "nameEn": "IC 90 · Higher cognition · Frontal",
+          "peakMni": [
+            -9,
+            8,
+            62
+          ]
+        },
+        {
+          "id": "nm22_ic091",
+          "component": 91,
+          "subdomain": "TN-CE",
+          "nameZh": "IC 91 · 三重网络 · 中央执行",
+          "nameEn": "IC 91 · Triple network · Central executive",
+          "peakMni": [
+            48,
+            -58,
+            47
+          ]
+        },
+        {
+          "id": "nm22_ic092",
+          "component": 92,
+          "subdomain": "TN-CE",
+          "nameZh": "IC 92 · 三重网络 · 中央执行",
+          "nameEn": "IC 92 · Triple network · Central executive",
+          "peakMni": [
+            -45,
+            -61,
+            50
+          ]
+        },
+        {
+          "id": "nm22_ic093",
+          "component": 93,
+          "subdomain": "TN-CE",
+          "nameZh": "IC 93 · 三重网络 · 中央执行",
+          "nameEn": "IC 93 · Triple network · Central executive",
+          "peakMni": [
+            -51,
+            -58,
+            41
+          ]
+        },
+        {
+          "id": "nm22_ic094",
+          "component": 94,
+          "subdomain": "TN-DM",
+          "nameZh": "IC 94 · 三重网络 · 默认模式",
+          "nameEn": "IC 94 · Triple network · Default mode",
+          "peakMni": [
+            48,
+            -64,
+            38
+          ]
+        },
+        {
+          "id": "nm22_ic095",
+          "component": 95,
+          "subdomain": "TN-DM",
+          "nameZh": "IC 95 · 三重网络 · 默认模式",
+          "nameEn": "IC 95 · Triple network · Default mode",
+          "peakMni": [
+            -48,
+            -64,
+            35
+          ]
+        },
+        {
+          "id": "nm22_ic096",
+          "component": 96,
+          "subdomain": "TN-DM",
+          "nameZh": "IC 96 · 三重网络 · 默认模式",
+          "nameEn": "IC 96 · Triple network · Default mode",
+          "peakMni": [
+            -12,
+            -58,
+            20
+          ]
+        },
+        {
+          "id": "nm22_ic097",
+          "component": 97,
+          "subdomain": "TN-DM",
+          "nameZh": "IC 97 · 三重网络 · 默认模式",
+          "nameEn": "IC 97 · Triple network · Default mode",
+          "peakMni": [
+            -12,
+            -52,
+            11
+          ]
+        },
+        {
+          "id": "nm22_ic098",
+          "component": 98,
+          "subdomain": "TN-DM",
+          "nameZh": "IC 98 · 三重网络 · 默认模式",
+          "nameEn": "IC 98 · Triple network · Default mode",
+          "peakMni": [
+            -9,
+            -67,
+            35
+          ]
+        },
+        {
+          "id": "nm22_ic099",
+          "component": 99,
+          "subdomain": "TN-DM",
+          "nameZh": "IC 99 · 三重网络 · 默认模式",
+          "nameEn": "IC 99 · Triple network · Default mode",
+          "peakMni": [
+            -6,
+            -55,
+            50
+          ]
+        },
+        {
+          "id": "nm22_ic100",
+          "component": 100,
+          "subdomain": "TN-DM",
+          "nameZh": "IC 100 · 三重网络 · 默认模式",
+          "nameEn": "IC 100 · Triple network · Default mode",
+          "peakMni": [
+            0,
+            47,
+            35
+          ]
+        },
+        {
+          "id": "nm22_ic101",
+          "component": 101,
+          "subdomain": "TN-DM",
+          "nameZh": "IC 101 · 三重网络 · 默认模式",
+          "nameEn": "IC 101 · Triple network · Default mode",
+          "peakMni": [
+            0,
+            50,
+            20
+          ]
+        },
+        {
+          "id": "nm22_ic102",
+          "component": 102,
+          "subdomain": "TN-SA",
+          "nameZh": "IC 102 · 三重网络 · 突显",
+          "nameEn": "IC 102 · Triple network · Salience",
+          "peakMni": [
+            0,
+            41,
+            2
+          ]
+        },
+        {
+          "id": "nm22_ic103",
+          "component": 103,
+          "subdomain": "TN-SA",
+          "nameZh": "IC 103 · 三重网络 · 突显",
+          "nameEn": "IC 103 · Triple network · Salience",
+          "peakMni": [
+            0,
+            35,
+            11
+          ]
+        },
+        {
+          "id": "nm22_ic104",
+          "component": 104,
+          "subdomain": "TN-SA",
+          "nameZh": "IC 104 · 三重网络 · 突显",
+          "nameEn": "IC 104 · Triple network · Salience",
+          "peakMni": [
+            0,
+            32,
+            20
+          ]
+        },
+        {
+          "id": "nm22_ic105",
+          "component": 105,
+          "subdomain": "TN-SA",
+          "nameZh": "IC 105 · 三重网络 · 突显",
+          "nameEn": "IC 105 · Triple network · Salience",
+          "peakMni": [
+            33,
+            23,
+            -4
+          ]
+        }
+      ],
+      "subdomains": [
+        "CB",
+        "VI-OT",
+        "VI-OC",
+        "PL",
+        "SC-EH",
+        "SC-ET",
+        "SC-BG",
+        "SM",
+        "HC-IT",
+        "HC-TP",
+        "HC-FR",
+        "TN-CE",
+        "TN-DM",
+        "TN-SA"
+      ],
+      "hasSubcortex": true,
+      "unit": "z",
+      "scale": "diverging",
+      "overlapping": true
+    },
+    {
+      "id": "neurostore",
+      "category": "cognition",
+      "resolutionKind": "vertex-bundle",
+      "kernelRadiusMm": 6,
+      "nameZh": "NeuroStore 认知概念",
+      "nameEn": "NeuroStore Cognitive Concepts",
+      "file": "neurostore-41.bin.gz",
+      "concepts": [
+        {
+          "id": "trm_4aae62e4ad209",
+          "nameZh": "认知控制",
+          "nameEn": "cognitive control",
+          "studyCount": 1649
+        },
+        {
+          "id": "trm_4a3fd79d09902",
+          "nameZh": "注意",
+          "nameEn": "attention",
+          "studyCount": 1512
+        },
+        {
+          "id": "trm_4a3fd79d0b5a7",
+          "nameZh": "工作记忆",
+          "nameEn": "working memory",
+          "studyCount": 1380
+        },
+        {
+          "id": "trm_51a690a7492eb",
+          "nameZh": "情绪调节",
+          "nameEn": "emotion regulation",
+          "studyCount": 785
+        },
+        {
+          "id": "trm_4a3fd79d0b13d",
+          "nameZh": "社会认知",
+          "nameEn": "social cognition",
+          "studyCount": 655
+        },
+        {
+          "id": "trm_4b6525253c63f",
+          "nameZh": "奖赏加工",
+          "nameEn": "reward processing",
+          "studyCount": 603
+        },
+        {
+          "id": "trm_4a3fd79d0b87a",
+          "nameZh": "语义加工",
+          "nameEn": "semantic processing",
+          "studyCount": 542
+        },
+        {
+          "id": "trm_4a3fd79d0b4b5",
+          "nameZh": "视觉知觉",
+          "nameEn": "visual perception",
+          "studyCount": 477
+        },
+        {
+          "id": "trm_4a3fd79d0af66",
+          "nameZh": "反应抑制",
+          "nameEn": "response inhibition",
+          "studyCount": 487
+        },
+        {
+          "id": "trm_4a3fd79d0b392",
+          "nameZh": "心理理论",
+          "nameEn": "theory of mind",
+          "studyCount": 541
+        },
+        {
+          "id": "trm_4a3fd79d0a972",
+          "nameZh": "运动控制",
+          "nameEn": "motor control",
+          "studyCount": 453
+        },
+        {
+          "id": "trm_4a3fd79d0a1f4",
+          "nameZh": "情景记忆",
+          "nameEn": "episodic memory",
+          "studyCount": 446
+        },
+        {
+          "id": "trm_4a3fd79d0a038",
+          "nameZh": "决策",
+          "nameEn": "decision making",
+          "studyCount": 445
+        },
+        {
+          "id": "trm_4a3fd79d0b67d",
+          "nameZh": "共情",
+          "nameEn": "empathy",
+          "studyCount": 418
+        },
+        {
+          "id": "trm_52b5f1ef4f9cc",
+          "nameZh": "语音加工",
+          "nameEn": "phonological processing",
+          "studyCount": 376
+        },
+        {
+          "id": "trm_4a3fd79d0ba01",
+          "nameZh": "记忆提取",
+          "nameEn": "memory retrieval",
+          "studyCount": 337
+        },
+        {
+          "id": "trm_4a3fd79d0b665",
+          "nameZh": "情绪识别",
+          "nameEn": "emotion recognition",
+          "studyCount": 371
+        },
+        {
+          "id": "trm_4a3fd79d0b8e5",
+          "nameZh": "编码",
+          "nameEn": "encoding",
+          "studyCount": 306
+        },
+        {
+          "id": "trm_4a3fd79d0b802",
+          "nameZh": "语言加工",
+          "nameEn": "language processing",
+          "studyCount": 276
+        },
+        {
+          "id": "trm_4a3fd79d0af71",
+          "nameZh": "反应选择",
+          "nameEn": "response selection",
+          "studyCount": 184
+        },
+        {
+          "id": "trm_4a3fd79d09d64",
+          "nameZh": "认知负荷",
+          "nameEn": "cognitive load",
+          "studyCount": 191
+        },
+        {
+          "id": "trm_50070dce14554",
+          "nameZh": "冲动性",
+          "nameEn": "impulsivity",
+          "studyCount": 157
+        },
+        {
+          "id": "trm_4a3fd79d0b043",
+          "nameZh": "选择性注意",
+          "nameEn": "selective attention",
+          "studyCount": 153
+        },
+        {
+          "id": "trm_4a3fd79d0a891",
+          "nameZh": "记忆",
+          "nameEn": "memory",
+          "studyCount": 129
+        },
+        {
+          "id": "trm_4a3fd79d0b8fc",
+          "nameZh": "熟悉性",
+          "nameEn": "familiarity",
+          "studyCount": 154
+        },
+        {
+          "id": "trm_4a3fd79d0a613",
+          "nameZh": "抑制",
+          "nameEn": "inhibition",
+          "studyCount": 147
+        },
+        {
+          "id": "trm_4e31ced566649",
+          "nameZh": "多感觉整合",
+          "nameEn": "multisensory integration",
+          "studyCount": 142
+        },
+        {
+          "id": "trm_4a3fd79d0aab0",
+          "nameZh": "物体识别",
+          "nameEn": "object recognition",
+          "studyCount": 118
+        },
+        {
+          "id": "trm_4a3fd79d09849",
+          "nameZh": "预期",
+          "nameEn": "anticipation",
+          "studyCount": 153
+        },
+        {
+          "id": "trm_4a3fd79d0b46f",
+          "nameZh": "视觉注意",
+          "nameEn": "visual attention",
+          "studyCount": 134
+        },
+        {
+          "id": "trm_4a3fd79d0b1f7",
+          "nameZh": "言语知觉",
+          "nameEn": "speech perception",
+          "studyCount": 134
+        },
+        {
+          "id": "trm_4a3fd79d0a9a1",
+          "nameZh": "运动计划",
+          "nameEn": "motor planning",
+          "studyCount": 115
+        },
+        {
+          "id": "trm_557b4a81a4a17",
+          "nameZh": "奖赏预期",
+          "nameEn": "reward anticipation",
+          "studyCount": 142
+        },
+        {
+          "id": "trm_4a3fd79d0b083",
+          "nameZh": "语义记忆",
+          "nameEn": "semantic memory",
+          "studyCount": 121
+        },
+        {
+          "id": "trm_4a3fd79d0b247",
+          "nameZh": "言语产生",
+          "nameEn": "speech production",
+          "studyCount": 121
+        },
+        {
+          "id": "trm_4a3fd79d0b34b",
+          "nameZh": "句法加工",
+          "nameEn": "syntactic processing",
+          "studyCount": 117
+        },
+        {
+          "id": "trm_4a3fd79d0b1b2",
+          "nameZh": "空间注意",
+          "nameEn": "spatial attention",
+          "studyCount": 119
+        },
+        {
+          "id": "trm_4a3fd79d0b311",
+          "nameZh": "持续注意",
+          "nameEn": "sustained attention",
+          "studyCount": 105
+        },
+        {
+          "id": "trm_4a3fd79d09ab2",
+          "nameZh": "听觉知觉",
+          "nameEn": "auditory perception",
+          "studyCount": 109
+        },
+        {
+          "id": "trm_4a3fd79d0a33b",
+          "nameZh": "反馈加工",
+          "nameEn": "feedback processing",
+          "studyCount": 105
+        },
+        {
+          "id": "trm_4a3fd79d0a995",
+          "nameZh": "运动学习",
+          "nameEn": "motor learning",
+          "studyCount": 117
+        }
+      ],
+      "hasSubcortex": true,
+      "unit": "z",
+      "gate": "cortex: 6 mm MNI sphere at fsLR32k midthickness (z > 0 && q_chi2_bh < 0.05 && p_fisher < 0.01); subcortex: 43-structure ROI dual BH-FDR (q < 0.05)",
+      "databaseVersion": "2026-11"
+    },
+    {
+      "id": "pet_5ht1a",
+      "category": "receptors",
+      "nameZh": "5-HT1a 血清素受体",
+      "nameEn": "5-HT1a Serotonin Receptor",
+      "tracer": "[11C]CUMI-101 · PET",
+      "unit": "Bmax (pmol/mL)",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Beliveau et al. (2017) J Neurosci",
+      "doi": "10.1523/JNEUROSCI.2830-16.2016",
+      "file": "scalar/pet_5ht1a.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.99052617,
+      "glasserPairs": 360,
+      "subgroup": "5-HT"
+    },
+    {
+      "id": "pet_5ht1b",
+      "category": "receptors",
+      "nameZh": "5-HT1b 血清素受体",
+      "nameEn": "5-HT1b Serotonin Receptor",
+      "tracer": "[11C]AZ10419369 · PET",
+      "unit": "Bmax (pmol/mL)",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Beliveau et al. (2017) J Neurosci",
+      "doi": "10.1523/JNEUROSCI.2830-16.2016",
+      "file": "scalar/pet_5ht1b.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.98979597,
+      "glasserPairs": 360,
+      "subgroup": "5-HT"
+    },
+    {
+      "id": "pet_5ht2a",
+      "category": "receptors",
+      "nameZh": "5-HT2a 血清素受体",
+      "nameEn": "5-HT2a Serotonin Receptor",
+      "tracer": "[11C]Cimbi-36 · PET",
+      "unit": "Bmax (pmol/mL)",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Beliveau et al. (2017) J Neurosci",
+      "doi": "10.1523/JNEUROSCI.2830-16.2016",
+      "file": "scalar/pet_5ht2a.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.98316764,
+      "glasserPairs": 360,
+      "subgroup": "5-HT"
+    },
+    {
+      "id": "pet_5ht4",
+      "category": "receptors",
+      "nameZh": "5-HT4 血清素受体",
+      "nameEn": "5-HT4 Serotonin Receptor",
+      "tracer": "[11C]SB207145 · PET",
+      "unit": "Bmax (pmol/mL)",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Beliveau et al. (2017) J Neurosci",
+      "doi": "10.1523/JNEUROSCI.2830-16.2016",
+      "file": "scalar/pet_5ht4.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.9875903,
+      "glasserPairs": 360,
+      "subgroup": "5-HT"
+    },
+    {
+      "id": "pet_5ht6",
+      "category": "receptors",
+      "nameZh": "5-HT6 血清素受体",
+      "nameEn": "5-HT6 Serotonin Receptor",
+      "tracer": "[11C]GSK215083 · PET",
+      "unit": "BPnd",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Radhakrishnan et al. (2018) J Nucl Med",
+      "doi": "10.2967/jnumed.117.204107",
+      "file": "scalar/pet_5ht6.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.95382474,
+      "glasserPairs": 360,
+      "subgroup": "5-HT"
+    },
+    {
+      "id": "pet_5htt",
+      "category": "receptors",
+      "nameZh": "5-HTT 血清素转运体",
+      "nameEn": "5-HTT Serotonin Transporter",
+      "tracer": "[11C]DASB · PET",
+      "unit": "Bmax (pmol/mL)",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Beliveau et al. (2017) J Neurosci",
+      "doi": "10.1523/JNEUROSCI.2830-16.2016",
+      "file": "scalar/pet_5htt.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.98729154,
+      "glasserPairs": 360,
+      "subgroup": "5-HT"
+    },
+    {
+      "id": "pet_d1",
+      "category": "receptors",
+      "nameZh": "D1 多巴胺受体",
+      "nameEn": "D1 Dopamine Receptor",
+      "tracer": "[11C]SCH23390 · PET",
+      "unit": "BPnd",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 3mm",
+      "citation": "Kaller et al. (2017) Hum Brain Mapp",
+      "doi": "10.1002/hbm.23670",
+      "file": "scalar/pet_d1.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.97410846,
+      "glasserPairs": 360,
+      "subgroup": "DA"
+    },
+    {
+      "id": "pet_d2",
+      "category": "receptors",
+      "nameZh": "D2/D3 多巴胺受体",
+      "nameEn": "D2/D3 Dopamine Receptor",
+      "tracer": "[18F]Fallypride · PET",
+      "unit": "BPnd",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Jaworska et al. (2020) Neuropsychopharmacology",
+      "doi": "10.1038/s41386-020-0623-z",
+      "file": "scalar/pet_d2.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.98297932,
+      "glasserPairs": 360,
+      "subgroup": "DA"
+    },
+    {
+      "id": "pet_dat",
+      "category": "receptors",
+      "nameZh": "DAT 多巴胺转运体",
+      "nameEn": "DAT Dopamine Transporter",
+      "tracer": "[123I]FP-CIT · SPECT",
+      "unit": "SUVr",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 3mm",
+      "citation": "Dukart et al. (2018) Sci Rep",
+      "doi": "10.1038/s41598-018-22444-0",
+      "file": "scalar/pet_dat.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.98577162,
+      "glasserPairs": 360,
+      "subgroup": "DA"
+    },
+    {
+      "id": "pet_gabaa",
+      "category": "receptors",
+      "nameZh": "GABAa 抑制性受体",
+      "nameEn": "GABAa Receptor",
+      "tracer": "[11C]Flumazenil · PET",
+      "unit": "Bmax (pmol/mL)",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Norgaard et al. (2021) NeuroImage",
+      "doi": "10.1016/j.neuroimage.2021.117878",
+      "file": "scalar/pet_gabaa.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.9614975,
+      "glasserPairs": 360,
+      "subgroup": "GABA·Glu"
+    },
+    {
+      "id": "pet_mglur5",
+      "category": "receptors",
+      "nameZh": "mGluR5 代谢型谷氨酸受体",
+      "nameEn": "mGluR5 Glutamate Receptor",
+      "tracer": "[11C]ABP688 · PET",
+      "unit": "BPnd",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Smart et al. (2019) NeuroImage",
+      "doi": "10.1016/j.neuroimage.2019.01.031",
+      "file": "scalar/pet_mglur5.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.96461695,
+      "glasserPairs": 360,
+      "subgroup": "GABA·Glu"
+    },
+    {
+      "id": "pet_m1",
+      "category": "receptors",
+      "nameZh": "M1 毒蕈碱型乙酰胆碱受体",
+      "nameEn": "M1 Muscarinic ACh Receptor",
+      "tracer": "[11C]LSN3172176 · PET",
+      "unit": "BPnd",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Naganawa et al. (2020) J Nucl Med",
+      "doi": "10.2967/jnumed.120.244970",
+      "file": "scalar/pet_m1.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.94297241,
+      "glasserPairs": 360,
+      "subgroup": "ACh"
+    },
+    {
+      "id": "pet_vacht",
+      "category": "receptors",
+      "nameZh": "VAChT 囊泡乙酰胆碱转运体",
+      "nameEn": "VAChT Cholinergic Transporter",
+      "tracer": "[18F]FEOBV · PET",
+      "unit": "SUVr",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Aghourian et al. (2017) Mol Psychiatry",
+      "doi": "10.1038/mp.2017.183",
+      "file": "scalar/pet_vacht.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.98311093,
+      "glasserPairs": 360,
+      "subgroup": "ACh"
+    },
+    {
+      "id": "pet_a4b2",
+      "category": "receptors",
+      "nameZh": "α4β2 烟碱型乙酰胆碱受体",
+      "nameEn": "α4β2 Nicotinic ACh Receptor",
+      "tracer": "[18F]Flubatine · PET",
+      "unit": "Vt",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Hillmer et al. (2016) J Nucl Med",
+      "doi": "10.2967/jnumed.115.166959",
+      "file": "scalar/pet_a4b2.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.97210746,
+      "glasserPairs": 360,
+      "subgroup": "ACh"
+    },
+    {
+      "id": "pet_nat",
+      "category": "receptors",
+      "nameZh": "NAT 去甲肾上腺素转运体",
+      "nameEn": "NAT Norepinephrine Transporter",
+      "tracer": "[11C]MRB · PET",
+      "unit": "BPnd",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Ding et al. (2010) Synapse",
+      "doi": "10.1002/syn.20732",
+      "file": "scalar/pet_nat.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.9765076,
+      "glasserPairs": 360,
+      "subgroup": "Opioid & Other"
+    },
+    {
+      "id": "pet_mor",
+      "category": "receptors",
+      "nameZh": "MOR μ-阿片受体",
+      "nameEn": "MOR μ-Opioid Receptor",
+      "tracer": "[11C]Carfentanil · PET",
+      "unit": "BPnd",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Turtonen et al. (2020) Eur J Nucl Med Mol Imaging",
+      "doi": "10.1007/s00259-020-04833-2",
+      "file": "scalar/pet_mor.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.98831255,
+      "glasserPairs": 360,
+      "subgroup": "Opioid & Other"
+    },
+    {
+      "id": "pet_kor",
+      "category": "receptors",
+      "nameZh": "KOR κ-阿片受体",
+      "nameEn": "KOR κ-Opioid Receptor",
+      "tracer": "[11C]LY2795050 · PET",
+      "unit": "Vt",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 2mm",
+      "citation": "Vijay et al. (2018) NeuroImage",
+      "doi": "10.1016/j.neuroimage.2018.01.028",
+      "file": "scalar/pet_kor.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.97613837,
+      "glasserPairs": 360,
+      "subgroup": "Opioid & Other"
+    },
+    {
+      "id": "pet_cb1",
+      "category": "receptors",
+      "nameZh": "CB1 大麻素受体",
+      "nameEn": "CB1 Cannabinoid Receptor",
+      "tracer": "[18F]FMPEP-d2 · PET",
+      "unit": "Vt",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Laurikainen et al. (2018) NeuroImage",
+      "doi": "10.1016/j.neuroimage.2018.10.013",
+      "file": "scalar/pet_cb1.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.97208182,
+      "glasserPairs": 360,
+      "subgroup": "Opioid & Other"
+    },
+    {
+      "id": "pet_h3",
+      "category": "receptors",
+      "nameZh": "H3 组胺受体",
+      "nameEn": "H3 Histamine Receptor",
+      "tracer": "[11C]GSK189254 · PET",
+      "unit": "Vt",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Gallezot et al. (2017) J Cereb Blood Flow Metab",
+      "doi": "10.1177/0271678X16641126",
+      "file": "scalar/pet_h3.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.98004556,
+      "glasserPairs": 360,
+      "subgroup": "Opioid & Other"
+    },
+    {
+      "id": "pet_sv2a",
+      "category": "receptors",
+      "nameZh": "SV2A 突触囊泡密度",
+      "nameEn": "SV2A Synaptic Density",
+      "tracer": "[11C]UCB-J · PET",
+      "unit": "BPnd",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Finnema et al. (2016) Sci Transl Med",
+      "doi": "10.1126/scitranslmed.aaf6667",
+      "file": "scalar/pet_sv2a.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.9416487,
+      "glasserPairs": 360,
+      "subgroup": "Synaptic density",
+      "subgroupZh": "突触囊泡密度"
+    },
+    {
+      "id": "micro_myelin",
+      "category": "organization",
+      "nameZh": "T1w/T2w 皮层髓鞘图",
+      "nameEn": "Cortical Myelin (T1w/T2w)",
+      "tracer": "HCP-S1200 · MRI",
+      "unit": "T1w/T2w ratio",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 32k",
+      "citation": "Glasser & Van Essen (2011) J Neurosci",
+      "doi": "10.1523/JNEUROSCI.2180-11.2011",
+      "file": "scalar/micro_myelin.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "native",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.98090438,
+      "glasserPairs": 360
+    },
+    {
+      "id": "micro_thickness",
+      "category": "organization",
+      "nameZh": "正常成人皮层厚度",
+      "nameEn": "Cortical Thickness (HCP)",
+      "tracer": "HCP-S1200 · MRI",
+      "unit": "mm",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 32k",
+      "citation": "Van Essen et al. (2013) NeuroImage",
+      "doi": "10.1016/j.neuroimage.2013.05.041",
+      "file": "scalar/micro_thickness.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "native",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.98974411,
+      "glasserPairs": 360
+    },
+    {
+      "id": "metab_asl_cbf",
+      "category": "metabolism",
+      "nameZh": "脑血流量 ASL-CBF",
+      "nameEn": "Cerebral Blood Flow (ASL-CBF)",
+      "tracer": "PNC · ASL MRI",
+      "unit": "mL/100g/min",
+      "scale": "sequential",
+      "nativeSpace": "MNI152 1mm",
+      "citation": "Satterthwaite et al. (2014) PNAS",
+      "doi": "10.1073/pnas.1400178111",
+      "file": "scalar/metab_asl_cbf.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.96986269,
+      "glasserPairs": 358
+    },
+    {
+      "id": "metab_cmrglc",
+      "category": "metabolism",
+      "nameZh": "皮层葡萄糖代谢 CMRGlu",
+      "nameEn": "Glucose Metabolism (CMRGlu)",
+      "tracer": "[18F]FDG · PET",
+      "unit": "Relative CMRGlu",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 164k",
+      "citation": "Vaishnavi et al. (2010) PNAS",
+      "doi": "10.1073/pnas.1010459107",
+      "file": "scalar/metab_cmrglc.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.99317607,
+      "glasserPairs": 360
+    },
+    {
+      "id": "metab_cmro2",
+      "category": "metabolism",
+      "nameZh": "皮层氧代谢率 CMRO2",
+      "nameEn": "Oxygen Metabolism (CMRO2)",
+      "tracer": "[15O]O2 · PET",
+      "unit": "Relative CMRO2",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 164k",
+      "citation": "Vaishnavi et al. (2010) PNAS",
+      "doi": "10.1073/pnas.1010459107",
+      "file": "scalar/metab_cmro2.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.9878815,
+      "glasserPairs": 360
+    },
+    {
+      "id": "metab_cbv",
+      "category": "metabolism",
+      "nameZh": "皮层脑血容量 CBV",
+      "nameEn": "Cerebral Blood Volume (CBV)",
+      "tracer": "[15O]CO · PET",
+      "unit": "Relative CBV",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 164k",
+      "citation": "Vaishnavi et al. (2010) PNAS",
+      "doi": "10.1073/pnas.1010459107",
+      "file": "scalar/metab_cbv.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.97290333,
+      "glasserPairs": 360
+    },
+    {
+      "id": "meg_delta",
+      "category": "electrophysiology",
+      "nameZh": "MEG Delta 频段功率 (2–4 Hz)",
+      "nameEn": "MEG Delta Power (2–4 Hz)",
+      "tracer": "HCP-S1200 · MEG",
+      "unit": "Relative power",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 4k",
+      "citation": "Shafiei et al. (2022) PLoS Biol",
+      "doi": "10.1371/journal.pbio.3001735",
+      "file": "scalar/meg_delta.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.89437845,
+      "glasserPairs": 360,
+      "noteZh": "原始分辨率 fsLR 4k",
+      "noteEn": "Native density fsLR 4k"
+    },
+    {
+      "id": "meg_theta",
+      "category": "electrophysiology",
+      "nameZh": "MEG Theta 频段功率 (5–7 Hz)",
+      "nameEn": "MEG Theta Power (5–7 Hz)",
+      "tracer": "HCP-S1200 · MEG",
+      "unit": "Relative power",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 4k",
+      "citation": "Shafiei et al. (2022) PLoS Biol",
+      "doi": "10.1371/journal.pbio.3001735",
+      "file": "scalar/meg_theta.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.90042029,
+      "glasserPairs": 360,
+      "noteZh": "原始分辨率 fsLR 4k",
+      "noteEn": "Native density fsLR 4k"
+    },
+    {
+      "id": "meg_alpha",
+      "category": "electrophysiology",
+      "nameZh": "MEG Alpha 频段功率 (8–12 Hz)",
+      "nameEn": "MEG Alpha Power (8–12 Hz)",
+      "tracer": "HCP-S1200 · MEG",
+      "unit": "Relative power",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 4k",
+      "citation": "Shafiei et al. (2022) PLoS Biol",
+      "doi": "10.1371/journal.pbio.3001735",
+      "file": "scalar/meg_alpha.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.97851189,
+      "glasserPairs": 360,
+      "noteZh": "原始分辨率 fsLR 4k",
+      "noteEn": "Native density fsLR 4k"
+    },
+    {
+      "id": "meg_beta",
+      "category": "electrophysiology",
+      "nameZh": "MEG Beta 频段功率 (15–29 Hz)",
+      "nameEn": "MEG Beta Power (15–29 Hz)",
+      "tracer": "HCP-S1200 · MEG",
+      "unit": "Relative power",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 4k",
+      "citation": "Shafiei et al. (2022) PLoS Biol",
+      "doi": "10.1371/journal.pbio.3001735",
+      "file": "scalar/meg_beta.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.94397251,
+      "glasserPairs": 360,
+      "noteZh": "原始分辨率 fsLR 4k",
+      "noteEn": "Native density fsLR 4k"
+    },
+    {
+      "id": "meg_gamma1",
+      "category": "electrophysiology",
+      "nameZh": "MEG 低 Gamma 功率 (30–59 Hz)",
+      "nameEn": "MEG Low-Gamma Power (30–59 Hz)",
+      "tracer": "HCP-S1200 · MEG",
+      "unit": "Relative power",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 4k",
+      "citation": "Shafiei et al. (2022) PLoS Biol",
+      "doi": "10.1371/journal.pbio.3001735",
+      "file": "scalar/meg_gamma1.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.95889105,
+      "glasserPairs": 360,
+      "noteZh": "原始分辨率 fsLR 4k",
+      "noteEn": "Native density fsLR 4k"
+    },
+    {
+      "id": "meg_gamma2",
+      "category": "electrophysiology",
+      "nameZh": "MEG 高 Gamma 功率 (60–90 Hz)",
+      "nameEn": "MEG High-Gamma Power (60–90 Hz)",
+      "tracer": "HCP-S1200 · MEG",
+      "unit": "Relative power",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 4k",
+      "citation": "Shafiei et al. (2022) PLoS Biol",
+      "doi": "10.1371/journal.pbio.3001735",
+      "file": "scalar/meg_gamma2.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.96943241,
+      "glasserPairs": 360,
+      "noteZh": "原始分辨率 fsLR 4k",
+      "noteEn": "Native density fsLR 4k"
+    },
+    {
+      "id": "meg_timescale",
+      "category": "electrophysiology",
+      "nameZh": "内在神经时间尺度 (MEG Timescale)",
+      "nameEn": "Intrinsic Neural Timescale (MEG)",
+      "tracer": "HCP-S1200 · MEG",
+      "unit": "ms / tau",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 4k",
+      "citation": "Shafiei et al. (2022) PLoS Biol",
+      "doi": "10.1371/journal.pbio.3001735",
+      "file": "scalar/meg_timescale.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.97963155,
+      "glasserPairs": 360,
+      "noteZh": "原始分辨率 fsLR 4k",
+      "noteEn": "Native density fsLR 4k"
+    },
+    {
+      "id": "org_sa_axis",
+      "category": "organization",
+      "nameZh": "感觉运动–联合皮层主轴 (S-A Axis)",
+      "nameEn": "Sensorimotor–Association (S-A) Axis",
+      "tracer": "Multimodal · Sydnor 2021",
+      "unit": "Axis rank",
+      "scale": "diverging",
+      "nativeSpace": "fsLR 32k",
+      "citation": "Sydnor et al. (2021) Neuron",
+      "doi": "10.1016/j.neuron.2021.06.016",
+      "file": "scalar/org_sa_axis.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "native",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.99185778,
+      "glasserPairs": 360
+    },
+    {
+      "id": "org_fc_grad1",
+      "category": "organization",
+      "nameZh": "功能连接第一主梯度 (FC Gradient 1)",
+      "nameEn": "Principal Functional Gradient (G1)",
+      "tracer": "HCP · rs-fMRI",
+      "unit": "Gradient score",
+      "scale": "diverging",
+      "nativeSpace": "fsLR 32k",
+      "citation": "Margulies et al. (2016) PNAS",
+      "doi": "10.1073/pnas.1608282113",
+      "file": "scalar/org_fc_grad1.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "native",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.98688428,
+      "glasserPairs": 360
+    },
+    {
+      "id": "org_fc_grad2",
+      "category": "organization",
+      "nameZh": "功能连接第二梯度 (FC Gradient 2)",
+      "nameEn": "Second Functional Gradient (G2)",
+      "tracer": "HCP · rs-fMRI",
+      "unit": "Gradient score",
+      "scale": "diverging",
+      "nativeSpace": "fsLR 32k",
+      "citation": "Margulies et al. (2016) PNAS",
+      "doi": "10.1073/pnas.1608282113",
+      "file": "scalar/org_fc_grad2.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "native",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.99053778,
+      "glasserPairs": 360
+    },
+    {
+      "id": "org_neurosynth_pc1",
+      "category": "cognition",
+      "nameZh": "Neurosynth 认知第一主成分",
+      "nameEn": "Neurosynth Cognitive PC1",
+      "tracer": "Neurosynth · Meta-analysis",
+      "unit": "PC1 score",
+      "scale": "diverging",
+      "nativeSpace": "MNI152 2mm",
+      "citation": "Yarkoni et al. (2011) Nat Methods",
+      "doi": "10.1038/nmeth.1635",
+      "file": "scalar/org_neurosynth_pc1.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ribbon-linear-16",
+      "hasSubcortex": true,
+      "hemisphere": "both",
+      "glasserPearson": 0.98549648,
+      "glasserPairs": 360
+    },
+    {
+      "id": "org_gene_pc1",
+      "category": "organization",
+      "nameZh": "全脑基因表达第一主成分 (Gene PC1)",
+      "nameEn": "Transcriptomic PC1 (AHBA)",
+      "tracer": "AHBA · abagen",
+      "unit": "PC1 score",
+      "scale": "diverging",
+      "nativeSpace": "fsaverage 10k",
+      "citation": "Burt et al. (2018) Nat Neurosci / Markello (2021)",
+      "doi": "10.1038/s41593-018-0195-0",
+      "file": "scalar/org_gene_pc1.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "both",
+      "glasserPearson": 0.98948763,
+      "glasserPairs": 360
+    },
+    {
+      "id": "org_evoexp",
+      "category": "organization",
+      "nameZh": "人-猕猴进化皮层扩张图（右半球）",
+      "nameEn": "Evolutionary Expansion (Right Hemi)",
+      "tracer": "Human vs Macaque · Hill 2010",
+      "unit": "Expansion ratio",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 164k",
+      "citation": "Hill et al. (2010) PNAS",
+      "doi": "10.1073/pnas.1001229107",
+      "file": "scalar/org_evoexp.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "R",
+      "glasserPearson": 0.99555531,
+      "glasserPairs": 180
+    },
+    {
+      "id": "org_devexp",
+      "category": "organization",
+      "nameZh": "产后发育皮层扩张图（右半球）",
+      "nameEn": "Postnatal Expansion (Right Hemi)",
+      "tracer": "Infant to Adult · Hill 2010",
+      "unit": "Expansion ratio",
+      "scale": "sequential",
+      "nativeSpace": "fsLR 164k",
+      "citation": "Hill et al. (2010) PNAS",
+      "doi": "10.1073/pnas.1001229107",
+      "file": "scalar/org_devexp.bin.gz",
+      "resolutionKind": "vertex",
+      "projection": "ADAP_BARY_AREA",
+      "hasSubcortex": false,
+      "hemisphere": "R",
+      "glasserPearson": 0.9851119,
+      "glasserPairs": 180
+    },
+    {
+      "id": "ahba",
+      "category": "genes",
+      "resolutionKind": "ahba-sparse",
+      "nameZh": "人脑基因表达",
+      "nameEn": "Allen Human Brain Atlas",
+      "file": "../multimodal/genes-index.json",
+      "matrices": {
+        "glasser360": "../multimodal/genes/glasser360.bin.gz",
+        "anatomical-mni152": "../multimodal/genes/anatomical-mni152.bin.gz"
+      },
+      "nGenes": 15633,
+      "searchEnabled": true,
+      "geneSets": [
+        {
+          "id": "set_dopamine",
+          "group": "neurotransmitter",
+          "nameZh": "多巴胺通路核心基因",
+          "nameEn": "Dopamine Signaling Core",
+          "genes": [
+            "DRD1",
+            "DRD2",
+            "DRD4",
+            "SLC6A3",
+            "TH",
+            "DDC",
+            "COMT",
+            "MAOA",
+            "MAOB"
+          ],
+          "noteZh": "多巴胺受体 (D1–D5)、转运体 (DAT/SLC6A3) 与合成代谢酶。",
+          "noteEn": "Dopamine receptors (D1–D5), transporter (SLC6A3), and synthesis/metabolism enzymes.",
+          "totalDeclared": 11
+        },
+        {
+          "id": "set_serotonin",
+          "group": "neurotransmitter",
+          "nameZh": "血清素系统核心基因",
+          "nameEn": "Serotonin System Core",
+          "genes": [
+            "HTR1A",
+            "HTR2A",
+            "HTR2C",
+            "HTR4",
+            "HTR7"
+          ],
+          "noteZh": "血清素主要受体家族与转运体 (5-HTT/SLC6A4)。",
+          "noteEn": "Major serotonin receptor family and serotonin transporter (SLC6A4).",
+          "totalDeclared": 9
+        },
+        {
+          "id": "set_interneurons",
+          "group": "celltype",
+          "nameZh": "GABA 抑制性中间神经元标志",
+          "nameEn": "GABAergic Interneuron Markers",
+          "genes": [
+            "PVALB",
+            "SST",
+            "VIP",
+            "GAD1",
+            "GAD2",
+            "SLC32A1",
+            "GABRA1",
+            "GABRB2",
+            "GABRG2"
+          ],
+          "noteZh": "经典皮层抑制性中间神经元亚型标志物 (PVALB/SST/VIP) 与 GABA 受体。",
+          "noteEn": "Canonical cortical interneuron markers (PVALB, SST, VIP) and GABA-A subunits.",
+          "totalDeclared": 9
+        },
+        {
+          "id": "set_glutamate",
+          "group": "neurotransmitter",
+          "nameZh": "谷氨酸突触与可塑性",
+          "nameEn": "Glutamate & Synaptic Plasticity",
+          "genes": [
+            "GRIN1",
+            "GRIN2A",
+            "GRIN2B",
+            "GRIA1",
+            "GRIA2",
+            "GRM5",
+            "SLC17A7",
+            "BDNF",
+            "NTRK2"
+          ],
+          "noteZh": "NMDA/AMPA/mGluR5 谷氨酸受体、VGLUT1 与 BDNF 突触可塑性通路。",
+          "noteEn": "NMDA, AMPA, mGluR5 glutamate receptors, VGLUT1, and BDNF plasticity pathway.",
+          "totalDeclared": 9
+        },
+        {
+          "id": "set_cholinergic",
+          "group": "neurotransmitter",
+          "nameZh": "乙酰胆碱神经调质系统",
+          "nameEn": "Cholinergic Neuromodulation",
+          "genes": [
+            "CHRM1",
+            "CHRM2",
+            "CHRNA4",
+            "CHRNB2",
+            "CHRNA7",
+            "CHAT",
+            "ACHE"
+          ],
+          "noteZh": "毒蕈碱/烟碱型乙酰胆碱受体与胆碱能合成转运基因。",
+          "noteEn": "Muscarinic and nicotinic acetylcholine receptors plus cholinergic synthesis/transport.",
+          "totalDeclared": 8
+        },
+        {
+          "id": "set_neurodegen",
+          "group": "clinical",
+          "nameZh": "阿尔茨海默与神经退行核心基因",
+          "nameEn": "Alzheimer & Neurodegeneration",
+          "genes": [
+            "APOE",
+            "APP",
+            "MAPT",
+            "PSEN1",
+            "PSEN2",
+            "TREM2",
+            "CLU",
+            "SNCA",
+            "LRRK2"
+          ],
+          "noteZh": "淀粉样前体、Tau (MAPT)、APOE、TREM2 及帕金森相关核心基因。",
+          "noteEn": "Amyloid precursor, Tau (MAPT), APOE, TREM2, and alpha-synuclein (SNCA).",
+          "totalDeclared": 9
+        },
+        {
+          "id": "set_language_plasticity",
+          "group": "cognition",
+          "nameZh": "语言与人脑演化相关基因",
+          "nameEn": "Language & Human Brain Evolution",
+          "genes": [
+            "FOXP2",
+            "CNTNAP2",
+            "ROBO1",
+            "KIAA0319",
+            "SRGAP2",
+            "NOTCH2NL"
+          ],
+          "noteZh": "经典言语语言发育相关基因 (FOXP2/CNTNAP2) 与皮层演化线索。",
+          "noteEn": "Speech/language development genes (FOXP2, CNTNAP2) and cortical evolution markers.",
+          "totalDeclared": 8
+        },
+        {
+          "id": "enigma_risk_schizophrenia",
+          "group": "enigma_gwas",
+          "disorder": "schizophrenia",
+          "nameZh": "精神分裂症 GWAS 风险基因集",
+          "nameEn": "Schizophrenia GWAS Risk Genes",
+          "genes": [
+            "ABCB9",
+            "ACTR5",
+            "ADAMTSL3",
+            "ALDOA",
+            "AMBRA1",
+            "ANKRD44",
+            "ANP32E",
+            "APH1A",
+            "APOPT1",
+            "ARHGAP1",
+            "ARL3",
+            "ARL6IP4",
+            "ASPHD1",
+            "ATG13",
+            "ATP2A2",
+            "BAG5",
+            "C12orf65",
+            "C16orf92",
+            "C1orf54",
+            "C2orf69",
+            "CA14",
+            "CACNA1C",
+            "CACNA1I",
+            "CACNB2",
+            "CCDC39",
+            "CDK2AP1",
+            "CENPM",
+            "CHADL",
+            "CHRM4",
+            "CHRNA3",
+            "CILP2",
+            "CKAP5",
+            "CKB",
+            "CLCN3",
+            "CNKSR2",
+            "CNNM2",
+            "CNTN4",
+            "COQ10B",
+            "CREB3L1",
+            "CYP17A1",
+            "DGKZ",
+            "DNAJC19",
+            "DOC2A",
+            "DPYD",
+            "DRD2",
+            "EFHD1",
+            "EP300",
+            "ERCC4",
+            "ESAM",
+            "FAM57B",
+            "FANCL",
+            "FES",
+            "FURIN",
+            "FUT9",
+            "FXR1",
+            "GATAD2A",
+            "GDPD3",
+            "GIGYF2",
+            "GLT8D1",
+            "GNL3",
+            "GRIA1",
+            "GRM3",
+            "HAPLN4",
+            "HARBI1",
+            "HIRIP3",
+            "HSPD1",
+            "HSPE1",
+            "IMMP2L",
+            "INA",
+            "INO80E",
+            "IREB2",
+            "ITIH4",
+            "KCNV1",
+            "KCTD13",
+            "KDM4A",
+            "KLC1",
+            "L3MBTL2",
+            "LRP1",
+            "MAD1L1",
+            "MAN2A2",
+            "MAPK3",
+            "MAU2",
+            "MDK",
+            "MPHOSPH9",
+            "MSANTD2",
+            "MSL2",
+            "NAB2",
+            "NAGA",
+            "NCAN",
+            "NCK1",
+            "NDUFA13",
+            "NDUFA4L2",
+            "NDUFA6",
+            "NEK1",
+            "NEK4",
+            "NGEF",
+            "NISCH",
+            "NRGN",
+            "NT5C2",
+            "NT5DC2",
+            "NXPH4",
+            "OGFOD2",
+            "OTUD7B",
+            "PBRM1",
+            "PBX4",
+            "PCCB",
+            "PCGF6",
+            "PDCD11",
+            "PITPNM2",
+            "PJA1",
+            "PLCH2",
+            "PLCL1",
+            "PLEKHO1",
+            "PPP1R13B",
+            "PPP1R16B",
+            "PPP2R3A",
+            "PPP4C",
+            "PSMA4",
+            "PTPRF",
+            "PUS7",
+            "R3HDM2",
+            "RANGAP1",
+            "RERE",
+            "RFTN2",
+            "RILPL2",
+            "SBNO1",
+            "SEPT3",
+            "SEZ6L2",
+            "SF3B1",
+            "SGSM2",
+            "SHISA8",
+            "SHMT2",
+            "SLC32A1",
+            "SLC35G2",
+            "SLC39A8",
+            "SLC45A1",
+            "SMDT1",
+            "SMG6",
+            "SMIM4",
+            "SNAP91",
+            "SNX19",
+            "SPCS1",
+            "SREBF2",
+            "SRPK2",
+            "SRR",
+            "STAB1",
+            "STAG1",
+            "STAT6",
+            "SUGP1",
+            "TAC3",
+            "TAF5",
+            "TAOK2",
+            "TCF20",
+            "TCF4",
+            "TM6SF2",
+            "TMEM219",
+            "TNFRSF13C",
+            "TRANK1",
+            "TRIM8",
+            "TRMT61A",
+            "TSNARE1",
+            "TSR1",
+            "TYW5",
+            "VPS45",
+            "VRK2",
+            "WBP1L",
+            "XRCC3",
+            "YPEL3",
+            "ZFYVE21",
+            "ZSCAN2",
+            "ZSWIM6"
+          ],
+          "noteZh": "来源：ENIGMA Toolbox (ENIGMA / PGC-SCZ) 收录的 213 个 GWAS 风险基因。",
+          "noteEn": "Source: 213 GWAS risk genes curated in ENIGMA Toolbox (ENIGMA / PGC-SCZ).",
+          "totalDeclared": 213
+        },
+        {
+          "id": "enigma_risk_depression",
+          "group": "enigma_gwas",
+          "disorder": "depression",
+          "nameZh": "抑郁症 GWAS 风险基因集",
+          "nameEn": "Major Depression GWAS Risk Genes",
+          "genes": [
+            "ABT1",
+            "ACTL8",
+            "ACVR1B",
+            "ANKHD1",
+            "ANKK1",
+            "ANKS1B",
+            "AP3B1",
+            "APOPT1",
+            "AREL1",
+            "ARHGEF25",
+            "ASCC3",
+            "ASIC2",
+            "ASTN2",
+            "ASXL3",
+            "ATP1A3",
+            "BAD",
+            "BAG5",
+            "BAZ2B",
+            "BCHE",
+            "BSN",
+            "BTN2A1",
+            "BTN3A2",
+            "BTN3A3",
+            "C16orf45",
+            "CABP1",
+            "CACNA1E",
+            "CACNA2D1",
+            "CAMKK2",
+            "CCS",
+            "CDH13",
+            "CDH22",
+            "CDH9",
+            "CDK14",
+            "CELF2",
+            "CELF4",
+            "CHD6",
+            "CKB",
+            "CNTN5",
+            "CNTNAP5",
+            "CRB1",
+            "CSMD1",
+            "CTNNA3",
+            "CTTNBP2",
+            "DCC",
+            "DCDC1",
+            "DENND1A",
+            "DENND1B",
+            "DLST",
+            "DRD2",
+            "ELAVL2",
+            "EMILIN3",
+            "EP300",
+            "EPHB2",
+            "ERBB4",
+            "ESRRG",
+            "ETFDH",
+            "EXT1",
+            "FADS1",
+            "FADS2",
+            "FAM120A",
+            "FAM120AOS",
+            "FAM172A",
+            "FANCL",
+            "FCF1",
+            "FH",
+            "FHIT",
+            "FNIP2",
+            "GINM1",
+            "GPC5",
+            "GPC6",
+            "GRIK5",
+            "GRM5",
+            "GRM8",
+            "GTF2IRD1",
+            "HARS",
+            "HARS2",
+            "HIST1H2BF",
+            "HIST1H2BL",
+            "HIST1H2BN",
+            "HIST1H2BO",
+            "HIST1H3J",
+            "HIST1H4L",
+            "HLA-B",
+            "HLA-DQB1",
+            "HMGN4",
+            "HS6ST3",
+            "HSPA1A",
+            "HTT",
+            "IGSF6",
+            "IK",
+            "INPP4B",
+            "ITPR3",
+            "KDM3A",
+            "KIAA1143",
+            "KIF15",
+            "KLC1",
+            "KMT2A",
+            "KYNU",
+            "LIN28B",
+            "LPIN3",
+            "LRFN5",
+            "LRP1B",
+            "LST1",
+            "LTBP3",
+            "MANEA",
+            "MAP9",
+            "MARK3",
+            "MED19",
+            "MEF2C",
+            "MEGF11",
+            "METTL9",
+            "MGAT4C",
+            "MICB",
+            "MIER1",
+            "MR1",
+            "MYBPC3",
+            "MYRF",
+            "NEGR1",
+            "NICN1",
+            "NRG1",
+            "OLFM4",
+            "PAX6",
+            "PCDH9",
+            "PCDHA1",
+            "PCDHA5",
+            "PCLO",
+            "PCNP",
+            "PGBD1",
+            "PHF2",
+            "PLA2R1",
+            "PLCG1",
+            "PLCL1",
+            "PMFBP1",
+            "POGZ",
+            "PPID",
+            "PPP6C",
+            "PRR16",
+            "PRSS16",
+            "PSEN2",
+            "PSORS1C1",
+            "PSORS1C2",
+            "PTPRS",
+            "RAB27B",
+            "RAB3B",
+            "RABEPK",
+            "RANGAP1",
+            "RBFOX1",
+            "RBMS3",
+            "RERE",
+            "RFTN2",
+            "RHOA",
+            "RHOBTB1",
+            "RPS6KL1",
+            "RSRC1",
+            "RTN1",
+            "SAMD5",
+            "SCAI",
+            "SCYL1",
+            "SDK1",
+            "SEMA6D",
+            "SERPING1",
+            "SF3B1",
+            "SGIP1",
+            "SHISA9",
+            "SLC30A9",
+            "SLC4A9",
+            "SORBS3",
+            "SORCS3",
+            "SOX5",
+            "SOX6",
+            "SPPL3",
+            "SPRY2",
+            "STAU1",
+            "STK19",
+            "TAL1",
+            "TAOK3",
+            "TCAIM",
+            "TCF4",
+            "TCTEX1D1",
+            "TENM2",
+            "TMEM106B",
+            "TMEM161B",
+            "TMEM258",
+            "TMEM42",
+            "TMEM67",
+            "TMX2",
+            "TOP1",
+            "TRAF3",
+            "TRMT10C",
+            "TRMT61A",
+            "TTC12",
+            "UBE2M",
+            "USP3",
+            "VPS41",
+            "VRK2",
+            "XRCC3",
+            "YLPM1",
+            "ZC3H7B",
+            "ZCCHC7",
+            "ZDHHC21",
+            "ZDHHC5",
+            "ZFHX4",
+            "ZHX3",
+            "ZKSCAN3",
+            "ZKSCAN4",
+            "ZKSCAN7",
+            "ZKSCAN8",
+            "ZMAT2",
+            "ZNF165",
+            "ZNF184",
+            "ZNF322",
+            "ZNF35",
+            "ZNF445",
+            "ZNF501",
+            "ZNF536",
+            "ZNF638",
+            "ZNF660",
+            "ZSCAN16",
+            "ZSCAN26",
+            "ZSCAN31",
+            "ZSCAN9"
+          ],
+          "noteZh": "来源：ENIGMA Toolbox (ENIGMA / PGC-MDD) 收录的 269 个 GWAS 风险基因。",
+          "noteEn": "Source: 269 GWAS risk genes curated in ENIGMA Toolbox (ENIGMA / PGC-MDD).",
+          "totalDeclared": 269
+        },
+        {
+          "id": "enigma_risk_bipolar",
+          "group": "enigma_gwas",
+          "disorder": "bipolar",
+          "nameZh": "双相障碍 GWAS 风险基因集",
+          "nameEn": "Bipolar Disorder GWAS Risk Genes",
+          "genes": [
+            "ADCY2",
+            "ADD3",
+            "ANK3",
+            "CACNA1C",
+            "CD47",
+            "FADS2",
+            "FSTL5",
+            "GRIN2A",
+            "HDAC5",
+            "LMAN2L",
+            "MRPS33",
+            "NCAN",
+            "PACS1",
+            "PC",
+            "PLEKHO1",
+            "POU3F2",
+            "RIMS1",
+            "RPS6KA2",
+            "SCN2A",
+            "SHANK2",
+            "SRPK2",
+            "SSBP2",
+            "STARD9",
+            "STK4",
+            "THSD7A",
+            "TRANK1",
+            "ZCCHC2",
+            "ZNF592"
+          ],
+          "noteZh": "来源：ENIGMA Toolbox (ENIGMA / PGC-BD) 收录的 30 个 GWAS 风险基因。",
+          "noteEn": "Source: 30 GWAS risk genes curated in ENIGMA Toolbox (ENIGMA / PGC-BD).",
+          "totalDeclared": 30
+        },
+        {
+          "id": "enigma_risk_adhd",
+          "group": "enigma_gwas",
+          "disorder": "adhd",
+          "nameZh": "多动症 ADHD 风险基因集",
+          "nameEn": "ADHD GWAS Risk Genes",
+          "genes": [
+            "ARTN",
+            "ATP6V0B",
+            "B4GALT2",
+            "CCDC24",
+            "DPH2",
+            "DUSP6",
+            "FOXP2",
+            "IPO13",
+            "KDM4A",
+            "LINC00461",
+            "PCDH7",
+            "POC1B",
+            "PTPRF",
+            "SEMA6D",
+            "SORCS3",
+            "SPAG16",
+            "ST3GAL3",
+            "TMEM161B-AS1"
+          ],
+          "noteZh": "来源：ENIGMA Toolbox (ENIGMA / PGC-ADHD) 收录的 26 个 GWAS 风险基因。",
+          "noteEn": "Source: 26 GWAS risk genes curated in ENIGMA Toolbox (ENIGMA / PGC-ADHD).",
+          "totalDeclared": 26
+        },
+        {
+          "id": "enigma_risk_asd",
+          "group": "enigma_gwas",
+          "disorder": "asd",
+          "nameZh": "孤独症 ASD 风险基因集",
+          "nameEn": "Autism (ASD) GWAS Risk Genes",
+          "genes": [
+            "APOPT1",
+            "BAG5",
+            "C8orf74",
+            "CADPS",
+            "CKB",
+            "FEZF2",
+            "KCNN2",
+            "KIZ",
+            "KLC1",
+            "KMT2E",
+            "MACROD2",
+            "MARK3",
+            "MROH5",
+            "NEGR1",
+            "NKX2-2",
+            "NUDT12",
+            "PINX1",
+            "POU3F2",
+            "PTBP2",
+            "SLC30A9",
+            "SOX7",
+            "SRPK2",
+            "TMEM33",
+            "TRMT61A",
+            "XRCC3",
+            "XRN2"
+          ],
+          "noteZh": "来源：ENIGMA Toolbox (ENIGMA / PGC-ASD) 收录的 30 个 GWAS 风险基因。",
+          "noteEn": "Source: 30 GWAS risk genes curated in ENIGMA Toolbox (ENIGMA / PGC-ASD).",
+          "totalDeclared": 30
+        },
+        {
+          "id": "enigma_risk_hippocampal_volume",
+          "group": "enigma_gwas",
+          "disorder": "hippocampal_volume",
+          "nameZh": "海马体积遗传关联基因集",
+          "nameEn": "Hippocampal Volume GWAS Genes",
+          "genes": [
+            "ACVR1",
+            "MSRB3",
+            "TESC"
+          ],
+          "noteZh": "来源：ENIGMA Toolbox (ENIGMA-Hippocampus) 收录的 4 个 GWAS 风险基因。",
+          "noteEn": "Source: 4 GWAS risk genes curated in ENIGMA Toolbox (ENIGMA-Hippocampus).",
+          "totalDeclared": 4
+        },
+        {
+          "id": "enigma_risk_tourette",
+          "group": "enigma_gwas",
+          "disorder": "tourette",
+          "nameZh": "抽动障碍 GWAS 风险基因集",
+          "nameEn": "Tourette Syndrome GWAS Genes",
+          "genes": [
+            "BAZ2B",
+            "CDKN1A",
+            "CSMD3",
+            "EPB41",
+            "FLT3",
+            "FPR1",
+            "KCTD20",
+            "MARCH7",
+            "MECR",
+            "OTUD1",
+            "PLA2R1",
+            "PSMD14",
+            "PTPRU",
+            "RBMS1",
+            "RNF4",
+            "SLC4A10",
+            "SRSF3",
+            "SRSF4",
+            "STK38",
+            "TANC1",
+            "TANK",
+            "TBR1",
+            "WDSUB1",
+            "ZFYVE28",
+            "ZNF350",
+            "ZNF432",
+            "ZNF577",
+            "ZNF613",
+            "ZNF614",
+            "ZNF615",
+            "ZNF616",
+            "ZNF649",
+            "ZNF841"
+          ],
+          "noteZh": "来源：ENIGMA Toolbox (ENIGMA / TS) 收录的 58 个 GWAS 风险基因。",
+          "noteEn": "Source: 58 GWAS risk genes curated in ENIGMA Toolbox (ENIGMA / TS).",
+          "totalDeclared": 58
+        }
+      ],
+      "hasSubcortex": true,
+      "source": "Allen Human Brain Atlas (Hawrylycz et al., 2012, Nature) via abagen v0.1.3 (Markello et al., 2021, eLife)"
+    },
+    {
+      "id": "enigma_scz",
+      "category": "clinical",
+      "resolutionKind": "parcel-dk",
+      "nameZh": "精神分裂症 SCZ",
+      "nameEn": "Schizophrenia (SCZ)",
+      "file": "enigma-18.bin.gz",
+      "row": 0,
+      "modes": {
+        "ct": {
+          "id": "enigma_scz_ct",
+          "nameZh": "精神分裂症 SCZ · 皮层厚度",
+          "nameEn": "Schizophrenia (SCZ) · Cortical Thickness",
+          "citation": "van Erp et al. (2018) Biol Psychiatry (ENIGMA)",
+          "doi": "10.1016/j.biopsych.2018.04.023"
+        },
+        "sv": {
+          "id": "enigma_scz_sv",
+          "nameZh": "精神分裂症 SCZ · 皮层下体积",
+          "nameEn": "Schizophrenia (SCZ) · Subcortical Volume",
+          "citation": "van Erp et al. (2016) Mol Psychiatry (ENIGMA)",
+          "doi": "10.1038/mp.2015.63"
+        }
+      },
+      "defaultMode": "combined",
+      "unit": "Cohen's d",
+      "scale": "diverging",
+      "hasSubcortex": true
+    },
+    {
+      "id": "enigma_mdd",
+      "category": "clinical",
+      "resolutionKind": "parcel-dk",
+      "nameZh": "重度抑郁症 MDD",
+      "nameEn": "Major Depression (MDD Adult)",
+      "file": "enigma-18.bin.gz",
+      "row": 1,
+      "modes": {
+        "ct": {
+          "id": "enigma_mdd_ct",
+          "nameZh": "重度抑郁症 MDD · 成人皮层厚度",
+          "nameEn": "Major Depression (MDD Adult) · Cortical Thickness",
+          "citation": "Schmaal et al. (2017) Mol Psychiatry (ENIGMA)",
+          "doi": "10.1038/mp.2016.60"
+        },
+        "sv": {
+          "id": "enigma_mdd_sv",
+          "nameZh": "重度抑郁症 MDD · 皮层下体积",
+          "nameEn": "Major Depression (MDD) · Subcortical Volume",
+          "citation": "Schmaal et al. (2016) Mol Psychiatry (ENIGMA)",
+          "doi": "10.1038/mp.2015.69"
+        }
+      },
+      "defaultMode": "combined",
+      "unit": "Cohen's d",
+      "scale": "diverging",
+      "hasSubcortex": true
+    },
+    {
+      "id": "enigma_bd",
+      "category": "clinical",
+      "resolutionKind": "parcel-dk",
+      "nameZh": "双相障碍 BD",
+      "nameEn": "Bipolar Disorder (BD Adult)",
+      "file": "enigma-18.bin.gz",
+      "row": 2,
+      "modes": {
+        "ct": {
+          "id": "enigma_bd_ct",
+          "nameZh": "双相障碍 BD · 成人皮层厚度",
+          "nameEn": "Bipolar Disorder (BD Adult) · Cortical Thickness",
+          "citation": "Hibar et al. (2018) Mol Psychiatry (ENIGMA)",
+          "doi": "10.1038/mp.2017.73"
+        },
+        "sv": {
+          "id": "enigma_bd_sv",
+          "nameZh": "双相障碍 BD-I · 皮层下体积",
+          "nameEn": "Bipolar Disorder (Type I) · Subcortical Volume",
+          "citation": "Hibar et al. (2016) Mol Psychiatry (ENIGMA)",
+          "doi": "10.1038/mp.2015.227"
+        }
+      },
+      "defaultMode": "combined",
+      "unit": "Cohen's d",
+      "scale": "diverging",
+      "hasSubcortex": true
+    },
+    {
+      "id": "enigma_adhd",
+      "category": "clinical",
+      "resolutionKind": "parcel-dk",
+      "nameZh": "多动症 ADHD",
+      "nameEn": "ADHD (All Ages)",
+      "file": "enigma-18.bin.gz",
+      "row": 3,
+      "modes": {
+        "ct": {
+          "id": "enigma_adhd_ct",
+          "nameZh": "多动症 ADHD · 皮层厚度",
+          "nameEn": "ADHD (All Ages) · Cortical Thickness",
+          "citation": "Hoogman et al. (2019) Am J Psychiatry (ENIGMA)",
+          "doi": "10.1176/appi.ajp.2019.18091033"
+        },
+        "sv": {
+          "id": "enigma_adhd_sv",
+          "nameZh": "多动症 ADHD · 皮层下体积",
+          "nameEn": "ADHD (All Ages) · Subcortical Volume",
+          "citation": "Hoogman et al. (2017) Lancet Psychiatry (ENIGMA)",
+          "doi": "10.1016/S2215-0366(17)30049-4"
+        }
+      },
+      "defaultMode": "combined",
+      "unit": "Cohen's d",
+      "scale": "diverging",
+      "hasSubcortex": true
+    },
+    {
+      "id": "enigma_asd",
+      "category": "clinical",
+      "resolutionKind": "parcel-dk",
+      "nameZh": "孤独症 ASD",
+      "nameEn": "Autism (ASD)",
+      "file": "enigma-18.bin.gz",
+      "row": 4,
+      "modes": {
+        "ct": {
+          "id": "enigma_asd_ct",
+          "nameZh": "孤独症 ASD · 皮层厚度",
+          "nameEn": "Autism (ASD) · Cortical Thickness",
+          "citation": "van Rooij et al. (2018) Am J Psychiatry (ENIGMA)",
+          "doi": "10.1176/appi.ajp.2017.17010100"
+        },
+        "sv": {
+          "id": "enigma_asd_sv",
+          "nameZh": "孤独症 ASD · 皮层下体积",
+          "nameEn": "Autism (ASD) · Subcortical Volume",
+          "citation": "van Rooij et al. (2018) Am J Psychiatry (ENIGMA)",
+          "doi": "10.1176/appi.ajp.2017.17010100"
+        }
+      },
+      "defaultMode": "combined",
+      "unit": "Cohen's d",
+      "scale": "diverging",
+      "hasSubcortex": true
+    },
+    {
+      "id": "enigma_ocd",
+      "category": "clinical",
+      "resolutionKind": "parcel-dk",
+      "nameZh": "强迫症 OCD",
+      "nameEn": "OCD (Adults)",
+      "file": "enigma-18.bin.gz",
+      "row": 5,
+      "modes": {
+        "ct": {
+          "id": "enigma_ocd_ct",
+          "nameZh": "强迫症 OCD · 成人皮层厚度",
+          "nameEn": "OCD (Adults) · Cortical Thickness",
+          "citation": "Boedhoe et al. (2018) Am J Psychiatry (ENIGMA)",
+          "doi": "10.1176/appi.ajp.2017.17050485"
+        },
+        "sv": {
+          "id": "enigma_ocd_sv",
+          "nameZh": "强迫症 OCD · 成人皮层下体积",
+          "nameEn": "OCD (Adults) · Subcortical Volume",
+          "citation": "Boedhoe et al. (2017) Am J Psychiatry (ENIGMA)",
+          "doi": "10.1176/appi.ajp.2016.16020201"
+        }
+      },
+      "defaultMode": "combined",
+      "unit": "Cohen's d",
+      "scale": "diverging",
+      "hasSubcortex": true
+    },
+    {
+      "id": "enigma_epi",
+      "category": "clinical",
+      "resolutionKind": "parcel-dk",
+      "nameZh": "癫痫 All Epilepsies",
+      "nameEn": "All Epilepsies",
+      "file": "enigma-18.bin.gz",
+      "row": 6,
+      "modes": {
+        "ct": {
+          "id": "enigma_epi_ct",
+          "nameZh": "癫痫 All Epilepsies · 皮层厚度",
+          "nameEn": "All Epilepsies · Cortical Thickness",
+          "citation": "Whelan et al. (2018) Brain (ENIGMA)",
+          "doi": "10.1093/brain/awx341"
+        },
+        "sv": {
+          "id": "enigma_epi_sv",
+          "nameZh": "癫痫 All Epilepsies · 皮层下体积",
+          "nameEn": "All Epilepsies · Subcortical Volume",
+          "citation": "Whelan et al. (2018) Brain (ENIGMA)",
+          "doi": "10.1093/brain/awx341"
+        }
+      },
+      "defaultMode": "combined",
+      "unit": "Cohen's d",
+      "scale": "diverging",
+      "hasSubcortex": true
+    },
+    {
+      "id": "enigma_tlel",
+      "category": "clinical",
+      "resolutionKind": "parcel-dk",
+      "nameZh": "左侧颞叶癫痫 TLE-MTS",
+      "nameEn": "Left Temporal Lobe Epilepsy",
+      "file": "enigma-18.bin.gz",
+      "row": 7,
+      "modes": {
+        "ct": {
+          "id": "enigma_tlel_ct",
+          "nameZh": "左侧颞叶癫痫 TLE-MTS · 皮层厚度",
+          "nameEn": "Left Temporal Lobe Epilepsy · Cortical Thickness",
+          "citation": "Whelan et al. (2018) Brain (ENIGMA)",
+          "doi": "10.1093/brain/awx341"
+        },
+        "sv": {
+          "id": "enigma_tlel_sv",
+          "nameZh": "左侧颞叶癫痫 TLE-MTS · 皮层下体积",
+          "nameEn": "Left Temporal Lobe Epilepsy · Subcortical Volume",
+          "citation": "Whelan et al. (2018) Brain (ENIGMA)",
+          "doi": "10.1093/brain/awx341"
+        }
+      },
+      "defaultMode": "combined",
+      "unit": "Cohen's d",
+      "scale": "diverging",
+      "hasSubcortex": true
+    },
+    {
+      "id": "enigma_22q",
+      "category": "clinical",
+      "resolutionKind": "parcel-dk",
+      "nameZh": "22q11.2 缺失综合征",
+      "nameEn": "22q11.2 Deletion",
+      "file": "enigma-18.bin.gz",
+      "row": 8,
+      "modes": {
+        "ct": {
+          "id": "enigma_22q_ct",
+          "nameZh": "22q11.2 缺失综合征 · 皮层厚度",
+          "nameEn": "22q11.2 Deletion · Cortical Thickness",
+          "citation": "Sun et al. (2020) Mol Psychiatry (ENIGMA)",
+          "doi": "10.1038/s41380-018-0078-5"
+        },
+        "sv": {
+          "id": "enigma_22q_sv",
+          "nameZh": "22q11.2 缺失综合征 · 皮层下体积",
+          "nameEn": "22q11.2 Deletion · Subcortical Volume",
+          "citation": "Ching et al. (2020) Am J Psychiatry (ENIGMA)",
+          "doi": "10.1176/appi.ajp.2019.19060583"
+        }
+      },
+      "defaultMode": "combined",
+      "unit": "Cohen's d",
+      "scale": "diverging",
+      "hasSubcortex": true
+    }
+  ],
+  "binary": {
+    "header": "8 ASCII bytes + 4 little-endian uint32 fields; left before right",
+    "missingInt16": -32768,
+    "BMAPG002": "V,H,FL,FR + u32 FFL,FFR; i16 pial, very_inflated, flat [V,3] x0.05mm; u8 relief, validMask [V]; u16 local faces [FL+FR,3], flat faces [FFL+FFR,3]",
+    "BMAPL001": "V,S,360,68; u16 Glasser, DK [V]; i16 mid [V,3] x0.25mm; u16 anatomical IDs, DK IDs [S]; 0=unmapped",
+    "BMAPN001": "V,S,K,0; u8 labels [V+S], one pad byte; f32 coverage [S]; u32 votes [S,K+1] including background at 0",
+    "BMAPS001": "V,S,flags,0; f32 min,max,p02,p98; i16 q [V+S]; min+(q+32767)*(max-min)/65534; flags 1=noncortical,2=right only",
+    "BMAPM001": "105,360,S,14; i16 z [105,360+S] /1000; i16 [105,4] peak x,y,z and zero-based subdomain",
+    "BMAPC002": "41,V,S,radius_mm; f32 row_max [41]; u16 code [41,V+S]; 0=nonsignificant, 65535=missing, otherwise z=code*row_max/65534",
+    "BMAPE001": "9,68,S,14; i16 d [9,68+S] /1000; CT then SV; order dkCorticalIds"
+  }
+}

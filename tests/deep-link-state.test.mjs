@@ -207,3 +207,26 @@ test('untrusted fields are validated independently and invalid MNI points do not
   assert.equal(decoded.zoom, 1);
   assert.equal(decoded.points, null);
 });
+
+test('probe radius, probe scheme, map shape and map displayMode round-trip cleanly in vstate', () => {
+  const custom = encodeViewState({
+    probeRadius: 10,
+    probeScheme: 'yeo17',
+    mapShape: 'flat',
+    mapDisplayMode: 'subcortex-only',
+  });
+  assert.ok(custom.encoded);
+  const decoded = decodeViewState(custom.encoded);
+  assert.equal(decoded.probeRadius, 10);
+  assert.equal(decoded.probeScheme, 'yeo17');
+  assert.equal(decoded.mapShape, 'flat');
+  assert.equal(decoded.mapDisplayMode, 'subcortex-only');
+
+  // Defaults (radius 6, yeo7, pial) omit extra wire keys so links stay compact.
+  const defaultsOnly = encodeViewState({
+    probeRadius: 6,
+    probeScheme: 'yeo7',
+    mapShape: 'pial',
+  });
+  assert.equal(defaultsOnly.encoded, null);
+});

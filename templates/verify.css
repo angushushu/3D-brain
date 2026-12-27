@@ -114,13 +114,6 @@ footer {
   gap: 9px;
 }
 
-.brand svg {
-  color: var(--accent);
-  background: #e6f3f2;
-  border-radius: 8px;
-  padding: 3px;
-}
-
 .brand span span,
 .links a {
   font-size: 13px;

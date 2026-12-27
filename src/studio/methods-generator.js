@@ -1,5 +1,5 @@
 /**
- * Publication-ready Methods paragraph and BibTeX citation generator for 3D_brain Studio.
+ * Publication-ready Methods paragraph and BibTeX citation generator for CereLocus Studio.
  *
  * Produces honest, self-contained English and Chinese reporting text that strictly reflects
  * the active archetype, template, colormap provenance, thresholding/dual-coding state, and
@@ -114,8 +114,8 @@ const CVD_MODE_LABELS = Object.freeze({
 const BIBTEX_ENTRIES = Object.freeze({
   threeDBrainStudio: [
     '@software{threeDBrainStudio,',
-    '  title = {3D\\_brain Studio: Client-Side Publication Neuroimaging Figure Workbench},',
-    '  author = {{3D\\_brain Contributors}},',
+    '  title = {CereLocus Studio: Client-Side Publication Neuroimaging Figure Workbench},',
+    '  author = {{CereLocus Contributors}},',
     '  year = {2026},',
     '  note = {Local browser-based figure rendering with embedded .brainfig.json recipes}',
     '}',
@@ -804,14 +804,14 @@ function buildVolumeProjectionDisclosure(recipe, archetype, context, isZh) {
 
   if (isZh) {
     return (
-      `需特别说明的是，三维 NIfTI 体素统计图到模板皮层表面的映射采用了 3D_brain Studio ` +
+      `需特别说明的是，三维 NIfTI 体素统计图到模板皮层表面的映射采用了 CereLocus Studio ` +
       `的实验性${modeLabel.zh}近似方法；该方法适用于客户端快速可视化展示，不等同于基于` +
       '个体解剖皮层带的 FreeSurfer 或 Connectome Workbench（wb_command）精确体素-表面配准。'
     );
   }
   return (
     'Note that volumetric NIfTI maps were projected onto the template cortical surface using ' +
-    `3D_brain Studio's experimental ${modeLabel.en} approximation; this browser-side ` +
+    `CereLocus Studio's experimental ${modeLabel.en} approximation; this browser-side ` +
     'projection is intended for rapid visualization and is not equivalent to subject-specific ' +
     'anatomical ribbon mapping performed in FreeSurfer or Connectome Workbench.'
   );
@@ -832,7 +832,7 @@ function buildSoftwareAndExportSentence(recipe, archetype, dimensions, context, 
       ? `纯矢量 SVG（并可按 ${dpi} DPI 栅格化导出 PNG）`
       : `混合矢量/位图 SVG（嵌入式栅格渲染分辨率 ${rasterDpiZh}）与 ${dpi} DPI PNG`;
     return (
-      `所有神经影像可视化图表均在本地浏览器端使用 3D_brain Studio（无原始数据上传至外部服务器）生成，` +
+      `所有神经影像可视化图表均在本地浏览器端使用 CereLocus Studio（无原始数据上传至外部服务器）生成，` +
       `按期刊物理版面尺寸 ${widthText} mm × ${heightText} mm 排版并导出为${formatText}，` +
       '同时在导出文件元数据中无损嵌入 .brainfig.json 配方以确保图表完全可复现。'
     );
@@ -843,7 +843,7 @@ function buildSoftwareAndExportSentence(recipe, archetype, dimensions, context, 
     ? `pure scalable vector graphics (SVG; optionally rasterized to PNG at ${dpi} DPI)`
     : `hybrid vector-annotated SVG (with ${rasterDpiEn} embedded raster layers) and ${dpi} DPI PNG`;
   return (
-    'Neuroimaging figures were generated locally on the client side using 3D_brain Studio ' +
+    'Neuroimaging figures were generated locally on the client side using CereLocus Studio ' +
     '(with all processing performed in-browser and no raw data transmitted to external servers), ' +
     `typeset to exact physical publication dimensions of ${widthText} mm × ${heightText} mm, ` +
     `and exported as ${formatText} with lossless embedded .brainfig.json recipe metadata for ` +

@@ -78,7 +78,7 @@ NEUROMAPS_SPECS: list[dict[str, Any]] = [
      "noteZh": "纹状体与前额叶核心多巴胺受体，驱动工作记忆维持与动机行为。", "noteEn": "Key striatal and prefrontal dopamine receptor supporting working memory and motivation."},
     {"id": "pet_d2", "category": "receptors", "source": "jaworska2020", "desc": "fallypride", "space": "MNI152", "res": "1mm",
      "nameZh": "D2/D3 多巴胺受体", "nameEn": "D2/D3 Dopamine Receptor", "tracer": "[18F]Fallypride · PET", "unit": "BPnd",
-     "scale": "sequential", "citation": "Jaworska et al. (2020) Neuropsychopharmacology", "doi": "10.1038/s41386-020-0623-z",
+     "scale": "sequential", "citation": "Jaworska et al. (2020) Neuropsychopharmacology", "doi": "10.1038/s41386-020-0662-7",
      "noteZh": "同时覆盖纹状体与皮层外 D2/D3 受体，与奖赏学习及抗精神病药效密切相关。", "noteEn": "Captures both striatal and extrastriatal D2/D3 binding; central to reward learning and psychosis."},
     {"id": "pet_dat", "category": "receptors", "source": "dukart2018", "desc": "fpcit", "space": "MNI152", "res": "3mm",
      "nameZh": "DAT 多巴胺转运体", "nameEn": "DAT Dopamine Transporter", "tracer": "[123I]FP-CIT · SPECT", "unit": "SUVr",

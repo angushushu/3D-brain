@@ -328,11 +328,11 @@ test('both Beta menu entries render, translate and launch independently', () => 
   const find = (id) => list.children.find((child) => child.id === id);
   const title = (id) => find(id).children[0].children[0].textContent;
   assert.equal(title('betaTryBrainPrimer'), '认识大脑与明星脑区（测试）');
-  assert.equal(title('betaTryManual'), '3D_brain 交互使用手册（测试）');
+  assert.equal(title('betaTryManual'), 'CereLocus 交互使用手册（测试）');
   language = 'en';
   menu.setLanguage();
   assert.equal(title('betaTryBrainPrimer'), 'Interactive Brain Primer & Landmarks (Beta)');
-  assert.equal(title('betaTryManual'), '3D_brain Interactive User Manual (Beta)');
+  assert.equal(title('betaTryManual'), 'CereLocus Interactive User Manual (Beta)');
   find('betaTryBrainPrimer').onclick();
   find('betaTryManual').onclick();
   assert.deepEqual(calls, ['primer', 'manual']);

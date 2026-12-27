@@ -1,0 +1,225 @@
+{
+  "budgetBytes": 8388608,
+  "files": {
+    "LICENSES.txt": {
+      "bytes": 3524,
+      "sha256": "5c782b99a4fb48a40e9cd6219aecf088ef95f90d070f008c4b4a0b9d83f24991"
+    },
+    "catalog.json": {
+      "bytes": 135642,
+      "sha256": "1e365ea067138b9499af12dd3a2eed09f14117980e8110a6f325f89f064aaadc"
+    },
+    "cortex-fslr32k.bin.gz": {
+      "bytes": 1534294,
+      "sha256": "f6369bd5269c04ab65d863e3fddb8a4e83b25e5364f1dd4b1756b89adcd987e9"
+    },
+    "enigma-18.bin.gz": {
+      "bytes": 1104,
+      "sha256": "95d78fb0b96aca3069525f8e832bfb6f144332fa34d26bf596a75e10537ff9d5"
+    },
+    "lookup.bin.gz": {
+      "bytes": 270520,
+      "sha256": "e4ba8d515c271e0e1b579c8247d8ed999e19e8f2cc1ba5931fb3a94b72b30c1f"
+    },
+    "networks/cabnp12.bin.gz": {
+      "bytes": 5929,
+      "sha256": "289f09a53ae0d14cb11c9ccc74db31e7131992817be361d53e24e345af9c78df"
+    },
+    "networks/du15.bin.gz": {
+      "bytes": 7847,
+      "sha256": "2bc6677d0196f5f98b14b41b310c404370534ee875db755e3368d459099cfb1c"
+    },
+    "networks/gordon17.bin.gz": {
+      "bytes": 6931,
+      "sha256": "6270d09fbb12d9ef329246d63d4025c003deed001ffd639233d74261208ac301"
+    },
+    "networks/kong17.bin.gz": {
+      "bytes": 7926,
+      "sha256": "63b1e73805d60cfa6f8228e8d892b88e592e1561b756d480edc502632953aada"
+    },
+    "networks/shen8.bin.gz": {
+      "bytes": 5080,
+      "sha256": "1226549905f0eb5aafcb8b4de356593317a2df1e39bc49a4ffdb9aa073ec653a"
+    },
+    "networks/shirer13.bin.gz": {
+      "bytes": 5678,
+      "sha256": "43858b00ad98df7c95b1eaabbab464d8a988954f5e7881a3a9b405939b677200"
+    },
+    "networks/yeo17.bin.gz": {
+      "bytes": 6773,
+      "sha256": "2b0cb623791513369d23580b0a7355e5d6c682d3851e139e392f87a22d3f4a80"
+    },
+    "networks/yeo7.bin.gz": {
+      "bytes": 5110,
+      "sha256": "e94b0b5fd37af9e396dd35aa416491ab44eeb83b749e977df029635b9090789d"
+    },
+    "neurostore-41.bin.gz": {
+      "bytes": 341827,
+      "sha256": "c5d62af17dd368949670b5097d11dc17be220f2b77fe68c6910e05d2ef898bfe"
+    },
+    "nm22-bundle.bin.gz": {
+      "bytes": 67748,
+      "sha256": "7a167484ed01d5683ed011aea6e49325fe019f6d066639f5b934d6b91e2663a3"
+    },
+    "scalar/meg_alpha.bin.gz": {
+      "bytes": 113938,
+      "sha256": "ec785bf8c42697099afc63525eddcd83b7f9feb00540e30e65c2c7f5850bc9ae"
+    },
+    "scalar/meg_beta.bin.gz": {
+      "bytes": 111415,
+      "sha256": "b8a7c6f0156e10dc09cc73b440fe464c509d4350f28e86084cb3a37ddf4f3379"
+    },
+    "scalar/meg_delta.bin.gz": {
+      "bytes": 111112,
+      "sha256": "c024e21464792be986e5e511a06c348a37ad88a5ad5b21862330f01f9b4b31e2"
+    },
+    "scalar/meg_gamma1.bin.gz": {
+      "bytes": 114034,
+      "sha256": "4bf7db74bfa936c0b50329de63f06a307d26d02dcfec7040194c46a5786d71c3"
+    },
+    "scalar/meg_gamma2.bin.gz": {
+      "bytes": 114698,
+      "sha256": "b048cc53e88e7da6226400a9b613c0bbe3f1dc574f1534dea8ffee928095d95b"
+    },
+    "scalar/meg_theta.bin.gz": {
+      "bytes": 109549,
+      "sha256": "b6e6fcb607cf48b3d9cb9e976ec35bac95a5e259c477954074a734592d029323"
+    },
+    "scalar/meg_timescale.bin.gz": {
+      "bytes": 112945,
+      "sha256": "d62c258ef3074da4e4b640c5bc9c305f37598b91061983f40c30e55f382b8e3e"
+    },
+    "scalar/metab_asl_cbf.bin.gz": {
+      "bytes": 114685,
+      "sha256": "0e8891eec46aaecb144f129a8367eb3a7ea1423bd88915292df4fef72c3b4db6"
+    },
+    "scalar/metab_cbv.bin.gz": {
+      "bytes": 109027,
+      "sha256": "55345766e147ad81da0f795a85a364249710cc6a6f0011425062dafc03aab31c"
+    },
+    "scalar/metab_cmrglc.bin.gz": {
+      "bytes": 113589,
+      "sha256": "c2d5feb06f3fb7def5788aaef225bda5214f3062f1efbf74b9e372d7733d4079"
+    },
+    "scalar/metab_cmro2.bin.gz": {
+      "bytes": 112193,
+      "sha256": "39aa01fd402d34a66e82456eb653292f3b557d078b38b975712e5068fcefd983"
+    },
+    "scalar/micro_myelin.bin.gz": {
+      "bytes": 115613,
+      "sha256": "2f2510e6b426908eb5221641425498e9af1fb46342bcfaef498de9d96f187d63"
+    },
+    "scalar/micro_thickness.bin.gz": {
+      "bytes": 116373,
+      "sha256": "e126f152b168baaedb1a5a69fb8a27d863c479d4e064c01527b8f66849cf510e"
+    },
+    "scalar/org_devexp.bin.gz": {
+      "bytes": 58974,
+      "sha256": "90053f3e84001bbd882c0c627f71cedf1c085bf1294459e1dd5f462900e248dd"
+    },
+    "scalar/org_evoexp.bin.gz": {
+      "bytes": 59422,
+      "sha256": "399856c134f6062478538982963a273378331d16dd539d3e17fe422dd583bc25"
+    },
+    "scalar/org_fc_grad1.bin.gz": {
+      "bytes": 118165,
+      "sha256": "db201bbd5ee419d27dd380cae2b332b3f45f7599ad9c9c3d8ace7ef90d190c89"
+    },
+    "scalar/org_fc_grad2.bin.gz": {
+      "bytes": 116048,
+      "sha256": "a8b5d75c4004cd9ec42cb02c5faef993750134b702bd0fe6c7f06934918b0541"
+    },
+    "scalar/org_gene_pc1.bin.gz": {
+      "bytes": 115409,
+      "sha256": "7ea713bd0800c16fdd3cd031a7358ee83ed038deb43a3797136336893cc08fdb"
+    },
+    "scalar/org_neurosynth_pc1.bin.gz": {
+      "bytes": 116710,
+      "sha256": "6506593573aa4f3c676866863cead34de558970c8144bf7d80d9a1acb157654c"
+    },
+    "scalar/org_sa_axis.bin.gz": {
+      "bytes": 119875,
+      "sha256": "559ba054d74a643eb85af80571197250055da33bf2b408deea576014e36cb5c0"
+    },
+    "scalar/pet_5ht1a.bin.gz": {
+      "bytes": 113145,
+      "sha256": "3f4173e81b2a59fb0c0f463f324db2ae4d1334ba27d82127a330bfad563848ca"
+    },
+    "scalar/pet_5ht1b.bin.gz": {
+      "bytes": 112493,
+      "sha256": "73b7828617b05793fedde853e7f3574812ae55fbbc760dd86c4efc6625d75424"
+    },
+    "scalar/pet_5ht2a.bin.gz": {
+      "bytes": 115646,
+      "sha256": "8c7e1bee0df7d163c946b2d02450dad2249fe2f8d7dbf3e18e95b6966ef1ea78"
+    },
+    "scalar/pet_5ht4.bin.gz": {
+      "bytes": 110346,
+      "sha256": "87d348e5cb68496bfcf24cfa39e41822aa2e8d2f01799ccc8d903e23611c926b"
+    },
+    "scalar/pet_5ht6.bin.gz": {
+      "bytes": 116120,
+      "sha256": "2348af50389e16bb5033a87626875ddf06f9a3bfa494c66e89c847cfd17fcbcb"
+    },
+    "scalar/pet_5htt.bin.gz": {
+      "bytes": 112242,
+      "sha256": "bf50365dcdba1c0ac57239458cfece6392b6351ecbca611c98fe0a86fb99e673"
+    },
+    "scalar/pet_a4b2.bin.gz": {
+      "bytes": 111978,
+      "sha256": "45cc0912e46818a038950b9e2199450db2dbad45a43cf0fe546e3ac1f6f0c36c"
+    },
+    "scalar/pet_cb1.bin.gz": {
+      "bytes": 117851,
+      "sha256": "878ada069353b6d3732dd27516278247b61bf77e7aa3f23d193a7919c39ad21b"
+    },
+    "scalar/pet_d1.bin.gz": {
+      "bytes": 114817,
+      "sha256": "8ecddca46cb08a93525a80b7c61b364271708500d571a2ed6ae641e14a8c0975"
+    },
+    "scalar/pet_d2.bin.gz": {
+      "bytes": 101913,
+      "sha256": "3436df1a7f1f3bcd713625cb368e0acfc88bd3857e44c6c7bcf502a8f9255423"
+    },
+    "scalar/pet_dat.bin.gz": {
+      "bytes": 113756,
+      "sha256": "1bba707192b2f2b0fdfc125726bb4ee3a2862c0f14adb9e9812301061d678259"
+    },
+    "scalar/pet_gabaa.bin.gz": {
+      "bytes": 116965,
+      "sha256": "817b7b5e71b143b26ea3a1f915265e0a38101a1a6027a286ec4b415d8557d623"
+    },
+    "scalar/pet_h3.bin.gz": {
+      "bytes": 113259,
+      "sha256": "fb27a0b752bdba4d7ca16c902035175f08369b468fc4a2fcd63dfecfa5758659"
+    },
+    "scalar/pet_kor.bin.gz": {
+      "bytes": 117054,
+      "sha256": "8ca8acb0440bb3c944a153fed7d4074a89816a1efd5dd9334cab3f59f58a4197"
+    },
+    "scalar/pet_m1.bin.gz": {
+      "bytes": 115642,
+      "sha256": "fe6b74dfe7cf7563eb5224d5d076fd1b94814536b051cedc5922bf74ea546642"
+    },
+    "scalar/pet_mglur5.bin.gz": {
+      "bytes": 116910,
+      "sha256": "27eee5d4ff356a4c357d0f1400f76e7764b08abf30273e4e77ecd5c4cc422ce8"
+    },
+    "scalar/pet_mor.bin.gz": {
+      "bytes": 116978,
+      "sha256": "d02ce7e6a6f221d81c061f6ee7ac9989613d21c9be061ec0e35c7b41d5100f2a"
+    },
+    "scalar/pet_nat.bin.gz": {
+      "bytes": 116588,
+      "sha256": "19db972283c45d0153356fa73d078aef3e64c355c273dc59ac7aaecac365bb2b"
+    },
+    "scalar/pet_sv2a.bin.gz": {
+      "bytes": 117697,
+      "sha256": "f0e2065f5f3fbd3576ca96f606679562f73ec65840169efa8dd53689fa97450d"
+    },
+    "scalar/pet_vacht.bin.gz": {
+      "bytes": 107634,
+      "sha256": "95cde2b10674cef3fadaae830e2d71cc21dda05c52aa47939b87d370244117e7"
+    }
+  }
+}

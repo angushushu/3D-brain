@@ -598,7 +598,7 @@ try {
     deepPage.evaluate(() => fetch('./opensearch.xml').then(async r => ({ ok: r.ok, text: await r.text() }))),
   ]);
   assert.equal(manifestRes.ok, true);
-  assert.equal(manifestRes.json.short_name, '3D_brain');
+  assert.equal(manifestRes.json.short_name, 'CereLocus');
   assert.ok(Array.isArray(manifestRes.json.file_handlers) && manifestRes.json.file_handlers.length >= 1);
   assert.equal(swRes.ok, true);
   assert.ok(!swRes.text.includes('__CACHE_VERSION__'), 'sw.js cache version should be stamped');

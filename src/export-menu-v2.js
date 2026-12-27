@@ -189,7 +189,7 @@ export function mountExportMenuExtras({
         showLabels,
       });
       const suffix = transparent ? '4view-transparent' : '4view';
-      onDownloadBlob(blob, `3D_brain-${suffix}.png`);
+      onDownloadBlob(blob, `CereLocus-${suffix}.png`);
       onBeforeExport();
       onNotify(
         en

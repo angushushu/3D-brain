@@ -1826,7 +1826,7 @@ Citations: Jung et al., NeuroImage 235:117997 (2021); Hartig et al., NeuroImage 
 
 
 public/surface/mni152-glass-brain.bin.gz
-Gyral cortical + cerebellar + brainstem surface derived from TemplateFlow tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz and brain mask, nonlinearly warped to MNI152NLin6Asym via TemplateFlow tpl-MNI152NLin2009cAsym_from-MNI152NLin6Asym_mode-image_xfm.h5 (CC0 1.0 Public Domain Dedication).
+Gyral cortical (FreeSurfer fsaverage5 pial, CBIG MIT) + anatomical cerebellar & brainstem surface derived from native TemplateFlow tpl-MNI152NLin6Asym_res-01_T1w.nii.gz and desc-brain_mask.nii.gz (CC0 1.0 Public Domain Dedication).
 https://www.templateflow.org/
 
 public/underlay/mni152-t1w-1.5mm.nii.gz
@@ -1850,3 +1850,60 @@ public/multimodal/LICENSES.txt
 3. ENIGMA Toolbox Summary Statistics & GWAS Risk Genes
    - Toolbox & Curated Disorder Maps: Lariviere et al. (2021) Nature Methods 18:698-700 (doi:10.1038/s41592-021-01186-4), BSD-3-Clause / ENIGMA Consortium.
    - Disorder maps are displayed strictly in their native Desikan-Killiany (68 cortical + 14 subcortical) space without cross-atlas resampling.
+
+
+public/brain-maps/LICENSES.txt
+Brain Maps / source and processing notes
+
+HCP S1200 group average surfaces and Conte69 medial wall, Human Connectome Project,
+WU-Minn Consortium (PIs David Van Essen and Kamil Ugurbil, 1U54MH091657),
+funded by the 16 NIH Institutes and Centers supporting the NIH Blueprint for
+Neuroscience Research and the McDonnell Center for Systems Neuroscience at
+Washington University. Van Essen et al. (2013), doi:10.1016/j.neuroimage.2013.05.041.
+Glasser et al. (2016), doi:10.1038/nature18933. Desikan et al. (2006),
+doi:10.1016/j.neuroimage.2006.01.021. Conte69 aparc labels from ENIGMA Toolbox.
+See ../atlases/glasser360/ and ../atlases/desikan-killiany/ for atlas sources.
+
+Harvard-Oxford and FSL cerebellum adaptations: CC BY-SA 4.0.
+See ../atlases/anatomical-mni152/LICENSE.txt for full attribution and terms.
+Network sources: ../analysis/YEO-SOURCES.txt and ../analysis/NCT-SOURCES.txt,
+with ../analysis/YEO-CBIG-LICENSE.txt and ../analysis/NCT-LICENSE.txt.
+Network labels use 5-depth cortical ribbon sampling along HCP S1200 white-to-pial
+normals (midthickness weighted for ties). Full-cortex network templates additionally
+snap remaining zero-labeled ribbon boundary vertices to the nearest ipsilateral
+labeled voxel within 6.5 mm; sparse ROI templates (Shirer 13) are never gap-filled.
+Cortical display shapes use HCP S1200 pial_MSMAll, very_inflated_MSMAll and flat
+32k_fs_LR surfaces. For each non-cortical structure, count every voxel in its own
+atlas layer, including background. Assign the most frequent positive ID (lowest ID
+on ties) at >= 50% total coverage.
+
+NeuroMark 2.2, contributed by @angushushu in PR #7.
+Iraji et al. (2023), Human Brain Mapping, doi:10.1002/hbm.26472.
+Subdomain labels: Jensen et al. (2026), doi:10.1002/hbm.70695.
+Only parcel-mean ICA z scores and metadata are included. Components overlap.
+No voxelwise NeuroMark template is redistributed.
+
+NeuroStore 2026-11: 17,977 studies from the frozen decoder index. Each study
+counts once per 6 mm MNI sphere centered on an fsLR 32k midthickness vertex.
+Positive signed Pearson z (no Yates correction) requires BH q < 0.05 across
+59,412 cortical vertices per concept and two-sided Fisher p < 0.01.
+The 43 subcortical and cerebellar structures retain anatomical-mni152 ROI
+rankings with positive z and both within-ROI BH q values < 0.05.
+The medial wall and unranked structure 209 are missing. Other excluded values
+are zero. Positive z values are quantized relative to each concept's maximum.
+
+Individual annotation and ENIGMA citations are in catalog.json. See
+../multimodal/LICENSES.txt for neuromaps, PET, ENIGMA, AHBA and abagen terms.
+The gene index and matrices remain in their original location.
+ENIGMA combines cortical thickness and subcortical volume for display only.
+These are distinct effects and may represent different study samples.
+
+Volume projection: trilinear sampling at MNI152 voxel centers of each individual
+non-cortical mask. Exact zero padding and nonfinite samples are excluded.
+For ribbon-linear-16, use the binary support of the 2 mm cortical Glasser volume.
+Scatter each sampled voxel to up to 16 ipsilateral valid vertices within 10 mm
+using the midpoint between HCP midthickness and pial as the search coordinate.
+Average available samples per vertex. Parcel IDs are not used to project values.
+Spatial correlations compare decoded vertex means per native Glasser parcel to
+the existing reference maps; the two estimates share input data and support.
+They measure consistency, not independent registration accuracy.

@@ -32,6 +32,13 @@ test('UI_STRINGS.zh and UI_STRINGS.en have exact key parity and matching types',
   for (const key of zhKeys) {
     assert.equal(typeof UI_STRINGS.en[key], typeof UI_STRINGS.zh[key], `Type mismatch on key "${key}"`);
   }
+  for (const strings of [UI_STRINGS.zh, UI_STRINGS.en]) {
+    assert.match(strings.pageTitle, /^CereLocus — /);
+    assert.match(strings.shareSavedToast, /CereLocus-share\.png/);
+    assert.match(strings.downloadZoteroToast, /3d-brain-zotero\.xpi/);
+  }
+  assert.match(UI_STRINGS.zh.animalPageTitle, /^CereLocus 动物脑 — /);
+  assert.match(UI_STRINGS.en.animalPageTitle, /^CereLocus Animal — /);
   assert.equal(UI_STRINGS.zh.supportBtn, '鼓励一下');
   assert.equal(UI_STRINGS.en.supportBtn, 'Support');
   assert.equal(UI_STRINGS.zh.supportGithubLabel, '去 GitHub 点颗 Star');
@@ -61,6 +68,7 @@ test('atlasTitleForLanguage translates all 10 built-in atlases cleanly', () => {
 test('search, atlas directory and focus actions have distinct bilingual labels', () => {
   for(const [key,zh,en] of [
     ['atlasRegions','图谱目录','Atlas Regions'],['globalSearch','全局搜索脑区或坐标','Global Brain Search'],
-    ['fadeOthers','透视周围','Fade Others'],['opaqueBrain','取消透视','Opaque Brain']
+    ['fadeOthers','淡化其余','Fade Others'],['opaqueBrain','恢复不透明','Opaque Brain']
   ])assert.deepEqual([UI_STRINGS.zh[key],UI_STRINGS.en[key]],[zh,en]);
+  assert.ok(UI_STRINGS.zh.probeHintSurface && UI_STRINGS.en.probeHintSurface);
 });

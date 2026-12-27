@@ -433,8 +433,13 @@ export class NativeSurfaceLayer {
   exportSelected(){
     if(!this.selectedIds.size)return '';
     const ids=[...this.selectedIds];
-    const lines=[`# 3D_brain native surface region ${ids.join(',')}`,`# Coordinate space: ${this.metadata.space||this.metadata.template||'native surface display coordinates'}; no automatic voxel transform`,
-      '# Surface patch only; not a volumetric mask',`o surface_region_${ids.join('_')}`];
+    const space = this.metadata.space || this.metadata.template || 'native surface display coordinates';
+    const lines = [
+      `# CereLocus native surface region ${ids.join(',')}`,
+      `# Coordinate space: ${space}; no automatic voxel transform`,
+      '# Surface patch only; not a volumetric mask',
+      `o surface_region_${ids.join('_')}`,
+    ];
     let vertex=1;
     for(let face=0;face<this.data.faceLabels.length;face++){
       if(!this.selectedIds.has(this.data.faceLabels[face]))continue;

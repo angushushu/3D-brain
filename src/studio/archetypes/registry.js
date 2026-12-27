@@ -1,5 +1,5 @@
 /**
- * Declarative, zero-DOM figure archetype registry for 3D_brain Studio.
+ * Declarative, zero-DOM figure archetype registry for CereLocus Studio.
  *
  * Focused strictly on the 4 core anatomical brain-map archetypes:
  * 3D Cortical Multi-View, 2D Cortical Flatmap, MNI152 T1w Slice Mosaic,

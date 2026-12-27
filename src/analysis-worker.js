@@ -1,16 +1,16 @@
 import { gunzipSync } from 'fflate';
 import { buildVersionedAssetUrl, fetchVerifiedAssetBytes } from './verified-fetch.js';
 import {
+  analyzeCoordinateSphere,
   parseNeurostoreIndex,
   parseNeurostoreBib,
   parseYeoReferenceNifti,
   runBrowserAnalysis,
 } from './browser-analysis-core.js';
 
-let cachedBaseUrl = null;
-let cachedManifest = null;
-let cachedAssets = null;
-let assetsPromise = null;
+const manifestPromises = new Map();
+const partsBySignature = new Map();
+const activeJobs = new Set();
 const cancelledJobs = new Set();
 
 async function sha256Hex(bytes) {
@@ -44,8 +44,7 @@ async function fetchVerifiedBytes(rawUrl, expectedSha256) {
   });
 }
 
-async function loadManifest(baseUrl) {
-  if (cachedManifest && cachedBaseUrl === baseUrl) return cachedManifest;
+async function fetchManifest(baseUrl) {
   const url = new URL('manifest.json', baseUrl).href;
   const response = await fetch(url, { credentials: 'omit' });
   if (!response.ok) {
@@ -55,88 +54,127 @@ async function loadManifest(baseUrl) {
   if (manifest?.schema_version !== 1 || !manifest.profile?.signature || !manifest.files?.index) {
     throw new Error('云端分析清单格式无效。');
   }
-  cachedBaseUrl = baseUrl;
-  cachedManifest = manifest;
   return manifest;
+}
+
+function loadManifest(baseUrl) {
+  if (!manifestPromises.has(baseUrl)) {
+    const pending = fetchManifest(baseUrl).catch(error => {
+      manifestPromises.delete(baseUrl);
+      throw error;
+    });
+    manifestPromises.set(baseUrl, pending);
+  }
+  return manifestPromises.get(baseUrl);
+}
+
+function getCachedParts(signature) {
+  if (!partsBySignature.has(signature)) {
+    partsBySignature.set(signature, {
+      signature,
+      index: null,
+      bib: null,
+      networkVolumes: {},
+      pending: new Map(),
+    });
+  }
+  return partsBySignature.get(signature);
+}
+
+async function preparePart(key, downloaded, cachedParts) {
+  const raw = await gunzipBytes(await downloaded);
+  if (key === 'index') {
+    cachedParts.index = parseNeurostoreIndex(raw);
+  } else if (key === 'bib') {
+    const payload = JSON.parse(new TextDecoder().decode(raw));
+    cachedParts.bib = parseNeurostoreBib(payload, cachedParts.index.studyCount);
+  } else {
+    cachedParts.networkVolumes[key] = parseYeoReferenceNifti(raw);
+  }
+}
+
+function requestPart(baseUrl, manifest, key, pending) {
+  if (pending.has(key)) return pending.get(key);
+  const meta = manifest.files[key];
+  const url = new URL(meta.file, baseUrl).href;
+  const downloaded = fetchVerifiedBytes(url, meta.sha256).catch(error => {
+    pending.delete(key);
+    throw error;
+  });
+  const entry = { key, downloaded };
+  pending.set(key, entry);
+  return entry;
+}
+
+async function ensureParts(baseUrl, manifest, networkKeys, onProgress) {
+  const cachedParts = getCachedParts(manifest.profile.signature);
+  const keys = ['index', 'bib', ...networkKeys].filter(key =>
+    !cachedParts[key] && !cachedParts.networkVolumes[key]
+  );
+  const total = keys.length;
+  const assets = () => {
+    const { index, bib, networkVolumes } = cachedParts;
+    return { manifest, index, bib, networkVolumes };
+  };
+  if (!total) return assets();
+
+  onProgress({
+    phase: 'download',
+    completed: 0,
+    total,
+    message: '正在按需下载 NeuroStore 文献索引与功能网络模板…',
+  });
+  let completed = 0;
+  // Keep each request's own references so even a failed parse reaches every waiter.
+  const entries = keys.map(key => requestPart(baseUrl, manifest, key, cachedParts.pending));
+  await Promise.all(entries.map(async entry => {
+    await entry.downloaded;
+    completed++;
+    onProgress({
+      phase: 'download',
+      completed,
+      total,
+      message: `正在按需下载云端分析索引（${completed}/${total}）…`,
+    });
+  }));
+
+  // Prepare in order: the bibliography relies on the actual parsed study count.
+  onProgress({
+    phase: 'prepare',
+    completed: 0,
+    total,
+    message: '正在解压并载入 NeuroStore 文献索引与功能网络模板…',
+  });
+  completed = 0;
+  for (const entry of entries) {
+    const { key } = entry;
+    entry.prepared ??= preparePart(key, entry.downloaded, cachedParts).finally(() => {
+      cachedParts.pending.delete(key);
+    });
+    await entry.prepared;
+    completed++;
+    const name = manifest.network_references?.[key]?.name || key;
+    onProgress({
+      phase: 'prepare',
+      completed,
+      total,
+      message: completed === total ? '云端索引就绪，开始本地计算…' : `已载入 ${name}…`,
+    });
+  }
+  return assets();
+}
+
+async function ensureSphereAssets(baseUrl, onProgress) {
+  const manifest = await loadManifest(baseUrl);
+  return ensureParts(baseUrl, manifest, ['yeo7', 'yeo17'], onProgress);
 }
 
 async function ensureAssets(baseUrl, onProgress) {
   const manifest = await loadManifest(baseUrl);
-  if (cachedAssets && cachedAssets.signature === manifest.profile.signature) {
-    return { manifest, ...cachedAssets };
-  }
-  if (!assetsPromise) {
-    assetsPromise = (async () => {
-      const files = manifest.files;
-      const networkKeys = Object.keys(manifest.network_references || {}).filter(
-        (key) => Boolean(files[key]),
-      );
-      const entries = [
-        ['index', files.index],
-        ['bib', files.bib],
-        ...networkKeys.map((key) => [key, files[key]]),
-      ];
-      let done = 0;
-      onProgress({
-        phase: 'download',
-        completed: 0,
-        total: entries.length,
-        message: `正在按需下载云端 NeuroStore 文献索引与 ${networkKeys.length} 套功能网络模板（约 3.1 MB）…`,
-      });
-
-      const downloaded = {};
-      await Promise.all(entries.map(async ([key, meta]) => {
-        const bytes = await fetchVerifiedBytes(new URL(meta.file, baseUrl).href, meta.sha256);
-        downloaded[key] = bytes;
-        done += 1;
-        onProgress({
-          phase: 'download',
-          completed: done,
-          total: entries.length,
-          message: `正在按需下载云端分析索引（${done}/${entries.length}）…`,
-        });
-      }));
-
-      const prepTotal = 2 + networkKeys.length;
-      onProgress({
-        phase: 'prepare',
-        completed: 0,
-        total: prepTotal,
-        message: '正在解压并载入 NeuroStore 文献索引与功能网络模板…',
-      });
-
-      const indexRaw = await gunzipBytes(downloaded.index);
-      const index = parseNeurostoreIndex(indexRaw);
-      onProgress({ phase: 'prepare', completed: 1, total: prepTotal, message: '已载入 512,379 个文献峰值坐标…' });
-
-      const bibRaw = await gunzipBytes(downloaded.bib);
-      const bibPayload = JSON.parse(new TextDecoder().decode(bibRaw));
-      const bib = parseNeurostoreBib(bibPayload, index.studyCount);
-      onProgress({ phase: 'prepare', completed: 2, total: prepTotal, message: '已载入支持文献元数据…' });
-
-      const networkVolumes = {};
-      for (let idx = 0; idx < networkKeys.length; idx++) {
-        const key = networkKeys[idx];
-        const raw = await gunzipBytes(downloaded[key]);
-        networkVolumes[key] = parseYeoReferenceNifti(raw);
-        const refName = manifest.network_references?.[key]?.name || key;
-        const isLast = idx === networkKeys.length - 1;
-        onProgress({
-          phase: 'prepare',
-          completed: 3 + idx,
-          total: prepTotal,
-          message: isLast ? '云端索引就绪，开始本地计算…' : `已载入 ${refName} 网络参照模板…`,
-        });
-      }
-
-      cachedAssets = { signature: manifest.profile.signature, index, bib, networkVolumes };
-      return cachedAssets;
-    })().finally(() => {
-      assetsPromise = null;
-    });
-  }
-  const assets = await assetsPromise;
-  return { manifest, ...assets };
+  const networkKeys = Object.keys(manifest.network_references || {}).filter(
+    key => Boolean(manifest.files[key])
+  );
+  return ensureParts(baseUrl, manifest, networkKeys, onProgress);
 }
 
 const yieldToMacrotask = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -146,7 +184,8 @@ self.onmessage = async event => {
   if (!msg || typeof msg !== 'object') return;
 
   if (msg.type === 'cancel') {
-    cancelledJobs.add(msg.id);
+    // A fast sphere may have already posted its result before the abort message arrives.
+    if (activeJobs.has(msg.id)) cancelledJobs.add(msg.id);
     return;
   }
 
@@ -160,27 +199,38 @@ self.onmessage = async event => {
     return;
   }
 
-  if (msg.type === 'analyze') {
+  if (['analyze', 'preloadSphere', 'decodeSphere'].includes(msg.type)) {
     const jobId = msg.id;
+    activeJobs.add(jobId);
     const isCancelled = () => cancelledJobs.has(jobId);
     const emitProgress = progress => {
       if (!isCancelled()) self.postMessage({ type: 'progress', id: jobId, progress });
     };
     try {
       if (isCancelled()) throw new DOMException('分析已取消。', 'AbortError');
-      const { manifest, index, bib, networkVolumes } = await ensureAssets(msg.baseUrl, emitProgress);
+      const loadAssets = msg.type === 'analyze' ? ensureAssets : ensureSphereAssets;
+      const assets = await loadAssets(msg.baseUrl, emitProgress);
       if (isCancelled()) throw new DOMException('分析已取消。', 'AbortError');
-      const result = await runBrowserAnalysis({
-        volume: msg.volume,
-        identity: msg.identity,
-        manifest,
-        index,
-        bib,
-        networkVolumes,
-        onProgress: emitProgress,
-        isCancelled,
-        yieldStep: yieldToMacrotask,
-      });
+      let result;
+      if (msg.type === 'preloadSphere') {
+        result = { ready: true, profile: assets.manifest.profile };
+      } else if (msg.type === 'decodeSphere') {
+        result = analyzeCoordinateSphere({
+          ...assets,
+          xyz: msg.xyz,
+          radiusMm: msg.radiusMm,
+          schemes: msg.schemes,
+        });
+      } else {
+        result = await runBrowserAnalysis({
+          ...assets,
+          volume: msg.volume,
+          identity: msg.identity,
+          onProgress: emitProgress,
+          isCancelled,
+          yieldStep: yieldToMacrotask,
+        });
+      }
       if (isCancelled()) throw new DOMException('分析已取消。', 'AbortError');
       self.postMessage({ type: 'result', id: jobId, result });
     } catch (error) {
@@ -190,6 +240,7 @@ self.onmessage = async event => {
         self.postMessage({ type: 'error', id: jobId, message: error?.message || String(error) });
       }
     } finally {
+      activeJobs.delete(jobId);
       cancelledJobs.delete(jobId);
     }
   }

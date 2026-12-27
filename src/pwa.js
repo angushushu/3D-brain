@@ -85,11 +85,11 @@ export function initPwa({
           : '当前已以独立桌面应用模式运行，支持离线秒开与直接拖入 .nii.gz 图谱；如需发送到桌面快捷方式，可在窗口右上角菜单（⋮ / ···）→「创建快捷方式 / 应用设置」中勾选。';
       } else if (canPrompt) {
         helpHint.textContent = en
-          ? 'Install 3D_brain to your desktop or dock for 1-click offline launch and double-click .nii.gz opening.'
+          ? 'Install CereLocus to your desktop or dock for 1-click offline launch and double-click .nii.gz opening.'
           : '一键安装到桌面或任务栏：独立窗口离线秒开，支持双击或拖入本地 .nii.gz 图谱直达查看。';
       } else {
         helpHint.textContent = en
-          ? 'Tip: Use your browser menu ("Install app" / Safari "Add to Dock" or "Add to Home Screen") to launch 3D_brain offline like a native app, or drag & drop .nii.gz files directly onto the canvas.'
+          ? 'Tip: Use your browser menu ("Install app" / Safari "Add to Dock" or "Add to Home Screen") to launch CereLocus offline like a native app, or drag & drop .nii.gz files directly onto the canvas.'
           : '提示：在 Chrome / Edge 地址栏点「安装」或 Safari 点「添加到程序坞 / 主屏幕」即可像原生桌面软件一样离线秒开；平时也可直接把 .nii.gz 图谱拖进窗口打开。';
       }
     }
@@ -108,7 +108,7 @@ export function initPwa({
         reportInstallOnce();
         syncUi();
         onToast(getLanguage() === 'en'
-          ? 'Installed 3D_brain as a desktop app! Use the browser prompt (or window menu ⋮ / ···) to create a Desktop shortcut if needed.'
+          ? 'Installed CereLocus as a desktop app! Use the browser prompt (or window menu ⋮ / ···) to create a Desktop shortcut if needed.'
           : '已安装为桌面应用！可在浏览器弹窗或窗口右上角菜单（⋮ / ···）中勾选「创建桌面快捷方式」。');
         return true;
       }

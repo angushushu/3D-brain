@@ -4,21 +4,21 @@ Build the watertight 3-piece MNI152NLin6Asym glass-brain surface mesh strictly
 aligned to `MNI152NLin6Asym` world mm:
   1. Left Cerebral Hemisphere  (FreeSurfer `fsaverage5` `lh.pial`, CBIG MIT)
   2. Right Cerebral Hemisphere (FreeSurfer `fsaverage5` `rh.pial`, CBIG MIT)
-  3. Cerebellum + Brainstem    (CC0 TemplateFlow MNI152 1 mm T1w + brain mask)
+  3. Cerebellum + Brainstem    (CC0 TemplateFlow native MNI152NLin6Asym 1 mm T1w)
 
 Provenance:
   - Cerebral pial surfaces: `public/surface/fsaverage5-{left,right}.bin.gz`
     mapped from MNI305 (`fsaverage`) to FSL `MNI152NLin6Asym` via the canonical
     FreeSurfer `MNI305 -> MNI152` affine matrix.
-  - Infratentorial shell (cerebellum + brainstem): extracted from CC0
-    `tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz` + `desc-brain_mask.nii.gz`
-    and nonlinearly warped into `MNI152NLin6Asym` via the official TemplateFlow
-    ITK transform (`tpl-MNI152NLin2009cAsym_from-MNI152NLin6Asym_mode-image_xfm.h5`).
+  - Infratentorial shell (cerebellum + brainstem): extracted directly from CC0
+    native `tpl-MNI152NLin6Asym_res-01_T1w.nii.gz` + `desc-brain_mask.nii.gz`
+    using T1w parenchyma intensity thresholding (excluding CSF cisterns) and
+    anatomical tentorial/brainstem geometry.
 
 Every one of the 3 closed components is strictly a topological sphere
 (`Euler = 2, Genus = 0`), eliminating midline zipper holes while delivering
 crisp FreeSurfer gyri/sulci, an authentic interhemispheric separation, and
-complete cerebellar + brainstem coverage.
+anatomically faithful cerebellar + pons + medulla geometry.
 
 Outputs a raw little-endian binary mesh (`RAWBSM01`) for verification and
 deterministic `BRAINSM1` gzip encoding in `scripts/build-glass-brain.mjs`.
@@ -27,7 +27,6 @@ deterministic `BRAINSM1` gzip encoding in `scripts/build-glass-brain.mjs`.
 import argparse
 import gzip
 import struct
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -37,16 +36,15 @@ from scipy.sparse.csgraph import connected_components
 from skimage.measure import marching_cubes
 
 from atlas_data_io import (
-    FORWARD,
-    MASK_2009C,
+    MASK_NLIN6,
     ROOT,
-    SPACE_2009C,
+    SPACE_NLIN6,
     WARP_INPUTS,
     templateflow_input,
 )
 
-T1W_2009C = f"{SPACE_2009C}_res-01_T1w.nii.gz"
-T1W_2009C_SHA256 = "1f27aabea9f7183dc0c69dafa71e1787b921ca778d655d9c1bf302b273d5627a"
+T1W_NLIN6 = f"{SPACE_NLIN6}_res-01_T1w.nii.gz"
+T1W_NLIN6_SHA256 = "f675946c0a077e0682885c3d6085f10acb0dd22b2274a6cbbf04969c08a77258"
 
 FSAVERAGE5_LEFT = ROOT / "public" / "surface" / "fsaverage5-left.bin.gz"
 FSAVERAGE5_RIGHT = ROOT / "public" / "surface" / "fsaverage5-right.bin.gz"
@@ -63,18 +61,56 @@ MNI305_TO_MNI152 = np.array(
     dtype=np.float64,
 )
 
-INFRA_GRID_STEP_MM = 2.85
-INFRA_ISO_LEVEL = 0.46
-INFRA_TAUBIN_ITERS = 4
+INFRA_T1_PARENCHYMA_MIN = 3550.0
+INFRA_CLOSE_ITERS = 4
+INFRA_GAUSS_SIGMA = 2.05
+INFRA_GRID_STEP_MM = 2.45
+INFRA_ISO_LEVEL = 0.28
+INFRA_TAUBIN_ITERS = 6
+
+NIFTI_DTYPES = {
+    2: np.dtype("<u1"),
+    4: np.dtype("<i2"),
+    8: np.dtype("<i4"),
+    16: np.dtype("<f4"),
+    64: np.dtype("<f8"),
+    256: np.dtype("<i1"),
+    512: np.dtype("<u2"),
+    768: np.dtype("<u4"),
+}
 
 
-def load_simpleitk():
-    itk_dir = ROOT / ".cache" / "itk"
-    if itk_dir.is_dir() and str(itk_dir) not in sys.path:
-        sys.path.insert(0, str(itk_dir))
-    import SimpleITK as sitk
+def load_nifti1_gzip(path: Path) -> tuple[np.ndarray, np.ndarray]:
+    """Read a little-endian 3D NIfTI-1 .nii.gz volume and its 4x4 RAS affine."""
+    raw = gzip.decompress(path.read_bytes())
+    if len(raw) < 352 or struct.unpack_from("<I", raw, 0)[0] != 348:
+        raise RuntimeError(f"Unsupported NIfTI-1 header in {path}")
+    dims = struct.unpack_from("<8h", raw, 40)
+    shape = (int(dims[1]), int(dims[2]), int(dims[3]))
+    datatype = struct.unpack_from("<h", raw, 70)[0]
+    if datatype not in NIFTI_DTYPES:
+        raise RuntimeError(f"Unsupported NIfTI datatype {datatype} in {path}")
+    vox_offset, scl_slope, scl_inter = struct.unpack_from("<3f", raw, 108)
+    sform_code = struct.unpack_from("<h", raw, 254)[0]
+    if sform_code <= 0:
+        raise RuntimeError(f"Expected positive sform_code in {path}, got {sform_code}")
+    srow = struct.unpack_from("<12f", raw, 280)
+    affine = np.eye(4, dtype=np.float64)
+    affine[0, :] = srow[0:4]
+    affine[1, :] = srow[4:8]
+    affine[2, :] = srow[8:12]
 
-    return sitk
+    offset = int(vox_offset)
+    voxel_count = shape[0] * shape[1] * shape[2]
+    data = np.frombuffer(
+        raw,
+        dtype=NIFTI_DTYPES[datatype],
+        count=voxel_count,
+        offset=offset,
+    ).reshape(shape, order="F")
+    if scl_slope not in (0.0, 1.0) or scl_inter != 0.0:
+        data = data.astype(np.float32) * float(scl_slope or 1.0) + float(scl_inter)
+    return data, affine
 
 
 def load_brainsm1_gzip(path: Path) -> tuple[np.ndarray, np.ndarray]:
@@ -197,90 +233,116 @@ def taubin_smooth_mesh(
 
 
 def extract_infratentorial_shell(
-    t1_img,
-    mask_img,
-    fwd_transform,
+    t1_path: Path,
+    mask_path: Path,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Extract a watertight Genus-0 MNI152NLin6Asym cerebellum + brainstem shell."""
-    t1_arr = sitk_array(t1_img, np.float32)
-    mask_arr = sitk_array(mask_img, bool)
+    t1_full, affine = load_nifti1_gzip(t1_path)
+    mask_full, mask_affine = load_nifti1_gzip(mask_path)
+    if t1_full.shape != mask_full.shape or not np.allclose(affine, mask_affine):
+        raise RuntimeError("MNI152NLin6Asym T1w and brain mask grids do not match.")
+    if not np.allclose(np.diag(affine[:3, :3]), [1.0, 1.0, 1.0]):
+        raise RuntimeError(f"Expected 1 mm RAS affine for MNI152NLin6Asym, got {affine}")
 
-    solid_mask = ndimage.binary_fill_holes(mask_arr)
-    labeled, num_components = ndimage.label(solid_mask)
-    if num_components < 1:
-        raise RuntimeError("No foreground component found in MNI152 brain mask.")
-    sizes = ndimage.sum(solid_mask, labeled, range(1, num_components + 1))
-    solid_mask = labeled == (int(np.argmax(sizes)) + 1)
+    origin = affine[:3, 3].astype(np.float32)
 
-    x0, y0, z0 = (int(v) for v in t1_img.TransformPhysicalPointToIndex((0.0, 0.0, 0.0)))
-    zz, yy, xx = np.mgrid[0 : t1_arr.shape[0], 0 : t1_arr.shape[1], 0 : t1_arr.shape[2]]
-    x_mm = (xx - x0).astype(np.float32)
-    y_mm = (yy - y0).astype(np.float32)
-    z_mm = (zz - z0).astype(np.float32)
+    # Crop tightly to the posterior fossa + brainstem ROI before filtering to keep RAM tiny.
+    x_lo = max(0, int(round(-66.0 - origin[0])))
+    x_hi = min(t1_full.shape[0], int(round(68.0 - origin[0])))
+    y_lo = max(0, int(round(-106.0 - origin[1])))
+    y_hi = min(t1_full.shape[1], int(round(-2.0 - origin[1])))
+    z_lo = max(0, int(round(-75.0 - origin[2])))
+    z_hi = min(t1_full.shape[2], int(round(12.0 - origin[2])))
 
-    # Posterior fossa below the sloping tentorium cerebelli + central pons/medulla.
-    # Anterior brainstem bound tapers posteriorly as z drops so anterior temporal
-    # pole / optic chiasm never leak into the infratentorial piece.
+    t1 = t1_full[x_lo:x_hi, y_lo:y_hi, z_lo:z_hi].astype(np.float32)
+    mask = mask_full[x_lo:x_hi, y_lo:y_hi, z_lo:z_hi] > 0
+
+    x = (np.arange(x_lo, x_hi, dtype=np.float32) + origin[0])[:, None, None]
+    y = (np.arange(y_lo, y_hi, dtype=np.float32) + origin[1])[None, :, None]
+    z = (np.arange(z_lo, z_hi, dtype=np.float32) + origin[2])[None, None, :]
+
+    # 1. C2-smooth tentorium cerebelli dome (no sharp midline cusp) + full posterior fossa.
     z_tentorium = (
-        0.0
-        - 0.18 * np.maximum(0.0, (-y_mm) - 42.0)
-        - 0.24 * np.maximum(0.0, np.abs(x_mm) - 16.0)
+        2.0
+        - 0.50 * (np.sqrt(x * x + 64.0) - 8.0)
+        - 0.009 * np.maximum(0.0, (-y) - 54.0) ** 2
+        - 0.012 * np.maximum(0.0, y + 46.0) ** 2
     )
+    y_cb_anterior = -23.0 - 0.010 * (x * x)
     cerebellum_zone = (
-        (y_mm <= -23.0)
-        & (y_mm >= -98.0)
-        & (np.abs(x_mm) <= 57.0)
-        & (z_mm <= z_tentorium)
+        (z <= z_tentorium)
+        & (y <= y_cb_anterior)
+        & (y >= -101.0)
+        & (np.abs(x) <= 60.0)
+        & (z >= -71.0)
     )
-    y_stem_anterior = -13.5 - 0.22 * np.maximum(0.0, -24.0 - z_mm)
+
+    # 2. Smooth elliptical brainstem cylinder (midbrain -> bulging pons -> tapering medulla).
+    y_bs_center = np.where(
+        z >= -28.0,
+        -27.5 - 0.14 * (z + 28.0),
+        -27.5 - 0.38 * (-28.0 - z),
+    )
+    z_pons_offset = z + 29.0
+    rx_bs = np.maximum(
+        np.where(
+            z_pons_offset >= 0.0,
+            22.0 - 0.17 * z_pons_offset,
+            22.0 - 0.25 * (-z_pons_offset),
+        ),
+        10.5,
+    )
+    ry_bs = np.maximum(
+        np.where(
+            z_pons_offset >= 0.0,
+            19.0 - 0.24 * z_pons_offset,
+            19.0 - 0.20 * (-z_pons_offset),
+        ),
+        10.0,
+    )
     brainstem_zone = (
-        (np.abs(x_mm) <= 15.5)
-        & (y_mm <= y_stem_anterior)
-        & (y_mm >= -48.0)
-        & (z_mm <= 2.0)
-        & (z_mm >= -72.0)
+        ((x / rx_bs) ** 2 + ((y - y_bs_center) / ry_bs) ** 2 <= 1.0)
+        & (z <= 1.0)
+        & (z >= -73.0)
     )
 
-    infra_mask = ndimage.binary_fill_holes(solid_mask & (cerebellum_zone | brainstem_zone))
-    infra_labeled, infra_count = ndimage.label(infra_mask)
-    if infra_count < 1:
+    # Real T1w parenchyma threshold excludes dark CSF cisterns cleanly.
+    raw_infra = (t1 >= INFRA_T1_PARENCHYMA_MIN) & mask & (cerebellum_zone | brainstem_zone)
+    labeled, num_components = ndimage.label(raw_infra)
+    if num_components < 1:
         raise RuntimeError("Empty infratentorial mask when extracting cerebellum/brainstem.")
-    infra_sizes = ndimage.sum(infra_mask, infra_labeled, range(1, infra_count + 1))
-    infra_mask = infra_labeled == (int(np.argmax(infra_sizes)) + 1)
+    counts = np.bincount(labeled.ravel())
+    counts[0] = 0
+    infra = labeled == int(np.argmax(counts))
 
-    mask_smooth = ndimage.gaussian_filter(infra_mask.astype(np.float32), sigma=1.65)
-    t1_norm = np.clip((t1_arr - 3000.0) / (6000.0 - 3000.0), 0.0, 1.0)
-    t1_smooth = ndimage.gaussian_filter((t1_norm * infra_mask).astype(np.float32), sigma=1.35)
-    field = (0.62 * mask_smooth + 0.38 * t1_smooth).astype(np.float32)
+    # Close the fourth-ventricle tunnel cleanly so the surface is strictly Genus-0 (Euler = 2).
+    struct_ball = ndimage.generate_binary_structure(3, 1)
+    infra = ndimage.binary_closing(infra, structure=struct_ball, iterations=INFRA_CLOSE_ITERS)
+    infra = ndimage.binary_fill_holes(infra)
 
+    pad = 5
+    field = ndimage.gaussian_filter(
+        np.pad(infra.astype(np.float32), pad, mode="constant", constant_values=0.0),
+        sigma=INFRA_GAUSS_SIGMA,
+    )
     sampled = ndimage.zoom(field, zoom=1.0 / INFRA_GRID_STEP_MM, order=1)
     zoom_factors = np.array(
         [(sampled.shape[axis] - 1) / float(field.shape[axis] - 1) for axis in range(3)],
         dtype=np.float32,
     )
-    verts_zyx, faces, _, _ = marching_cubes(sampled, level=INFRA_ISO_LEVEL)
-    verts_zyx, faces = keep_largest_mesh_component(verts_zyx, faces)
-    verts_1mm = verts_zyx / zoom_factors[None, :]
-    verts_1mm = taubin_smooth_mesh(verts_1mm, faces, iters=INFRA_TAUBIN_ITERS)
+    verts_xyz, faces, _, _ = marching_cubes(sampled, level=INFRA_ISO_LEVEL)
+    verts_xyz, faces = keep_largest_mesh_component(verts_xyz, faces)
 
-    positions_ras = np.empty((len(verts_1mm), 3), dtype=np.float32)
-    to_physical = t1_img.TransformContinuousIndexToPhysicalPoint
-    transform_point = fwd_transform.TransformPoint
-    for idx, (vz, vy, vx) in enumerate(verts_1mm):
-        lps_nlin6 = transform_point(to_physical((float(vx), float(vy), float(vz))))
-        positions_ras[idx, 0] = -lps_nlin6[0]
-        positions_ras[idx, 1] = -lps_nlin6[1]
-        positions_ras[idx, 2] = lps_nlin6[2]
+    crop_origin = np.array(
+        [x_lo + origin[0], y_lo + origin[1], z_lo + origin[2]],
+        dtype=np.float32,
+    )
+    positions_ras = (verts_xyz / zoom_factors[None, :] - pad) + crop_origin[None, :]
+    positions_ras = taubin_smooth_mesh(positions_ras, faces, iters=INFRA_TAUBIN_ITERS)
 
     if compute_signed_volume(positions_ras, faces) < 0:
         faces = faces[:, [0, 2, 1]].copy()
-    return positions_ras, faces
-
-
-def sitk_array(image, dtype):
-    sitk = load_simpleitk()
-    arr = sitk.GetArrayFromImage(image)
-    return (arr > 0) if dtype is bool else arr.astype(dtype)
+    return positions_ras.astype(np.float32), faces.astype(np.uint32)
 
 
 def write_raw_mesh(output_path: Path, positions: np.ndarray, faces: np.ndarray) -> None:
@@ -297,7 +359,10 @@ def write_raw_mesh(output_path: Path, positions: np.ndarray, faces: np.ndarray) 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Build 3-piece MNI152NLin6Asym glass-brain mesh (L/R Pial + Cerebellum/Brainstem)."
+        description=(
+            "Build 3-piece MNI152NLin6Asym glass-brain mesh "
+            "(L/R Pial + Cerebellum/Brainstem)."
+        )
     )
     parser.add_argument("--output", required=True, help="Output path for RAWBSM01 binary mesh.")
     args = parser.parse_args()
@@ -312,16 +377,10 @@ def main() -> None:
     if compute_signed_volume(rh_ras, rh_faces) < 0:
         rh_faces = rh_faces[:, [0, 2, 1]].copy()
 
-    # 2. Extract CC0 TemplateFlow MNI152 cerebellum + brainstem piece.
-    sitk = load_simpleitk()
-    t1_path = templateflow_input(T1W_2009C, T1W_2009C_SHA256)
-    mask_path = templateflow_input(MASK_2009C, WARP_INPUTS[MASK_2009C])
-    xfm_path = templateflow_input(FORWARD, WARP_INPUTS[FORWARD])
-
-    t1_img = sitk.ReadImage(str(t1_path))
-    mask_img = sitk.ReadImage(str(mask_path))
-    fwd_transform = sitk.ReadTransform(str(xfm_path))
-    cb_ras, cb_faces = extract_infratentorial_shell(t1_img, mask_img, fwd_transform)
+    # 2. Extract CC0 native TemplateFlow MNI152NLin6Asym cerebellum + brainstem piece.
+    t1_path = templateflow_input(T1W_NLIN6, T1W_NLIN6_SHA256)
+    mask_path = templateflow_input(MASK_NLIN6, WARP_INPUTS[MASK_NLIN6])
+    cb_ras, cb_faces = extract_infratentorial_shell(t1_path, mask_path)
 
     # 3. Combine the 3 independent Genus-0 shells into one BRAINSM1-ready mesh.
     rh_offset = len(lh_ras)
@@ -341,9 +400,10 @@ def main() -> None:
     mins = positions_ras.min(axis=0)
     maxs = positions_ras.max(axis=0)
     print(
-        f"[extract-gyral] 3-piece Pial+Cerebellum: {len(positions_ras)} verts, {len(faces)} tris, "
-        f"components={components} -> {output_path.name} "
-        f"(X[{mins[0]:.1f},{maxs[0]:.1f}] Y[{mins[1]:.1f},{maxs[1]:.1f}] Z[{mins[2]:.1f},{maxs[2]:.1f}])"
+        f"[extract-gyral] 3-piece Pial+Cerebellum: {len(positions_ras)} verts, "
+        f"{len(faces)} tris, components={components} -> {output_path.name} "
+        f"(X[{mins[0]:.1f},{maxs[0]:.1f}] "
+        f"Y[{mins[1]:.1f},{maxs[1]:.1f}] Z[{mins[2]:.1f},{maxs[2]:.1f}])"
     )
 
 

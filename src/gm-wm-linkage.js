@@ -151,6 +151,8 @@ export function createGmWmLinkageUI({
   getTractMetadata = () => null,
   isSupported = () => false,
   isExploded = () => false,
+  canDeferLoad = () => false,
+  onRequestLoad = null,
   onOverlayChange = () => {},
   onOpenTractAtlas = () => {},
 } = {}) {
@@ -168,14 +170,15 @@ export function createGmWmLinkageUI({
 
   const section = document.createElement('details');
   section.id = 'linkedTractsProfile';
-  section.className = 'linked-tracts-profile';
+  section.className = 'linked-tracts-profile profile-drawer';
+  section.dataset.module = 'tracts';
   section.hidden = true;
 
   const summary = document.createElement('summary');
   const summaryTitle = document.createElement('span');
   const summaryMeta = document.createElement('span');
   summaryMeta.id = 'linkedTractsMeta';
-  summaryMeta.className = 'disclosure-meta';
+  summaryMeta.className = 'profile-drawer-meta';
   summary.append(summaryTitle, summaryMeta);
 
   const body = document.createElement('div');
@@ -207,7 +210,7 @@ export function createGmWmLinkageUI({
   section.append(summary, body);
 
   if (crossAtlasProfile?.parentElement === hostPanel) {
-    crossAtlasProfile.after(section);
+    crossAtlasProfile.before(section);
   } else {
     hostPanel.append(section);
   }
@@ -333,7 +336,7 @@ export function createGmWmLinkageUI({
       lastSelectionKey = selectionKey;
     }
 
-    if (!supported || !connectivity || !selectedSet?.size) {
+    if (!supported || !selectedSet?.size) {
       section.hidden = true;
       lastResult = null;
       if (lastEmittedOverlayKey !== '') {
@@ -342,6 +345,25 @@ export function createGmWmLinkageUI({
       }
       return;
     }
+
+    if (!connectivity) {
+      if (!canDeferLoad()) {
+        section.hidden = true;
+        lastResult = null;
+        return;
+      }
+      section.hidden = false;
+      summaryTitle.textContent = en ? 'Linked WM Tracts' : '关联白质纤维束';
+      summaryMeta.textContent = en ? 'Expand to load' : '展开加载';
+      controlsRow.hidden = true;
+      explodeNotice.hidden = true;
+      footnote.hidden = true;
+      listWrap.textContent = en ? 'Loading tract links…' : '正在加载关联纤维束…';
+      return;
+    }
+
+    controlsRow.hidden = false;
+    footnote.hidden = false;
 
     const result = queryLinkedTracts(connectivity, atlasId, selectedSet);
     lastResult = result;
@@ -359,7 +381,7 @@ export function createGmWmLinkageUI({
     }
 
     section.hidden = false;
-    summaryTitle.textContent = en ? 'Linked WM Tracts (Beta)' : '关联白质束（测试）';
+    summaryTitle.textContent = en ? 'Linked WM Tracts' : '关联白质纤维束';
     if (result.mode === 'multi' && result.directPairs.length > 0) {
       summaryMeta.textContent = en
         ? `${result.directPairs.length} direct`
@@ -370,7 +392,20 @@ export function createGmWmLinkageUI({
         : `${result.sharedBundles.length} 束共联`;
     } else {
       const count = result.bundles.length;
-      summaryMeta.textContent = en ? `${count} tracts` : `${count} 束`;
+      const topBundle = result.bundles[0];
+      const leadInfo = topBundle
+        ? tractLabelInfo(topBundle.id, connectivity.bundles?.[String(topBundle.id)])
+        : null;
+      const leadTitle = leadInfo?.title || '';
+      if (result.mode === 'single' && leadTitle && count > 1) {
+        const compactLead = leadTitle.length > 14 ? `${leadTitle.slice(0, 13)}…` : leadTitle;
+        summaryMeta.textContent = en
+          ? `${compactLead} + ${count - 1}`
+          : `${compactLead} 等 ${count} 束`;
+      } else {
+        const noun = count === 1 ? 'tract' : 'tracts';
+        summaryMeta.textContent = en ? `${count} ${noun}` : `${count} 束`;
+      }
     }
 
     toggleInput.checked = overlayEnabled;
@@ -437,6 +472,12 @@ export function createGmWmLinkageUI({
       notifyOverlay();
     }
   }
+
+  section.addEventListener('toggle', () => {
+    if (section.open && !getConnectivityData() && onRequestLoad) {
+      onRequestLoad();
+    }
+  });
 
   toggleInput.onchange = () => {
     overlayEnabled = toggleInput.checked;

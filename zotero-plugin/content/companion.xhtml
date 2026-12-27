@@ -3,7 +3,7 @@
 <window id="three-d-brain-companion-window"
   xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
   xmlns:html="http://www.w3.org/1999/xhtml"
-  title="3D_brain — Zotero 3D Brain Atlas"
+  title="CereLocus — Zotero 3D Brain Atlas"
   width="1040"
   height="740"
   persist="screenX screenY width height sizemode">
@@ -537,7 +537,7 @@
       const args = (window.arguments && window.arguments[0]) || {};
       const Zotero = args.Zotero || (window.opener && window.opener.Zotero);
       const BrainQuery = args.BrainQuery;
-      const PLUGIN_VERSION = args.pluginVersion || '1.1.5';
+      const PLUGIN_VERSION = args.pluginVersion || '1.1.6';
       const getPreferredHumanAtlas = typeof args.getPreferredHumanAtlas === 'function'
         ? args.getPreferredHumanAtlas
         : () => 'anatomical-mni152';
@@ -638,7 +638,7 @@
 
       function applyLabels() {
         const en = isEn();
-        document.title = en ? '3D_brain — Zotero 3D Brain Atlas' : '3D_brain — Zotero 三维脑图谱';
+        document.title = en ? 'CereLocus — Zotero 3D Brain Atlas' : 'CereLocus — Zotero 三维脑图谱';
         $('queryInput').placeholder = en ? '-42, 18, 24 or region name' : '-42, 18, 24 或脑区名';
         $('locateBtn').textContent = en ? 'Locate' : '定位';
         $('saveNoteBtn').textContent = en ? 'Save Note' : '记入笔记';
@@ -846,7 +846,7 @@
             }
           }
         } catch (err) {
-          Zotero?.debug?.('3D_brain navigate fallback: ' + err);
+          Zotero?.debug?.('CereLocus navigate fallback: ' + err);
         }
         browserEl.setAttribute('src', `https://sonia1maslova.github.io/3D-brain/${safePath}`);
       }
@@ -1335,7 +1335,7 @@
           try {
             window.minimize();
           } catch (err) {
-            Zotero?.debug?.('3D_brain minimize fallback: ' + err);
+            Zotero?.debug?.('CereLocus minimize fallback: ' + err);
           }
         });
 

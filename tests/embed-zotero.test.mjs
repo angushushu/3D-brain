@@ -258,6 +258,40 @@ test('Zotero routes selections by species and tissue and remembers the human gra
   assert.equal(target(null, 'unknown'), 'anatomical-mni152');
 });
 
+test('Zotero recognizes tag-only legacy notes without duplicating renamed links', async () => {
+  const source = await readFile(resolve('zotero-plugin/bootstrap.js'), 'utf8');
+  const createPlugin = new Function('Zotero', source + '\nreturn ThreeDBrainPlugin;');
+  for (const lang of ['zh', 'en']) {
+    const entry = { coordinate: [-42, 18, 24], atlasId: 'aal3', lang };
+    const current = BrainQuery.buildZoteroNoteEntryHtml(entry);
+    assert.ok(current.includes('CereLocus'));
+    const legacy = current.replace('CereLocus', '3D_brain');
+    const tags = new Set(['3D_brain']);
+    let content = '<ul>' + legacy + '</ul>';
+    const existing = {
+      getNote: () => content,
+      setNote: value => { content = value; },
+      hasTag: tag => tags.has(tag),
+      addTag: tag => tags.add(tag),
+      saveTx: async () => {},
+    };
+    const plugin = createPlugin({
+      Libraries: { userLibraryID: 1 },
+      Items: { get: () => existing },
+    });
+    plugin.resolveParentItem = () => ({ isRegularItem: () => true, getNotes: () => [42] });
+    plugin.getLang = () => lang;
+    plugin.BrainQuery = BrainQuery;
+    const duplicate = await plugin.saveToZoteroNote(entry);
+    assert.deepEqual(duplicate, { saved: true, duplicate: true, addedCount: 0 });
+    const result = await plugin.saveToZoteroNote({ ...entry, coordinate: [1, 2, 3] });
+    assert.equal(result.addedCount, 1);
+    assert.ok(content.includes(legacy));
+    assert.ok(content.includes('CereLocus'));
+    assert.deepEqual([...tags], ['3D_brain', 'CereLocus']);
+  }
+});
+
 test('Zotero restores the human gray preference separately from the active atlas', async () => {
   const source = await readFile(resolve('zotero-plugin/bootstrap.js'), 'utf8');
   const preferences = new Map([['extensions.3d-brain.atlas', 'brodmann']]);
@@ -345,6 +379,7 @@ test('Zotero URL builder and Note HTML generator support animal edition, rich re
   assert.match(noteHtml, /Yeo 7: 额顶网络 71%/);
   assert.match(noteHtml, /zotero:\/\/open-pdf\/library\/items\/ABCD1234\?page=5/);
   assert.match(noteHtml, /Table 2 &lt;peak&gt;/);
+  assert.match(noteHtml, /在 CereLocus 中查看/);
   assert.match(noteHtml, /https:\/\/sonia1maslova\.github\.io\/3D-brain\/\?atlas=aal3&amp;mni=-42,18,24/);
 });
 
@@ -504,7 +539,7 @@ test('companion queues pre-load commands without reload thrashing, sends #b=cmd 
   assert.equal(closedCount, 1);
 });
 
-test('Zotero XPI v1.1.5 has valid updates, Gecko 140 fixes and no .jsm imports', async () => {
+test('Zotero XPI v1.1.6 has valid updates, Gecko 140 fixes and no .jsm imports', async () => {
   const publishedXpi = await readFile(resolve('docs/downloads/3d-brain-zotero.xpi'));
   const entries = unzipSync(publishedXpi);
   const names = Object.keys(entries);
@@ -529,7 +564,13 @@ test('Zotero XPI v1.1.5 has valid updates, Gecko 140 fixes and no .jsm imports',
   assert.ok(BrainQuery.ATLAS_OPTIONS.some(a => a.id === 'macaque-nmt2'));
 
   const manifest = JSON.parse(new TextDecoder().decode(entries['manifest.json']));
-  assert.equal(manifest.version, '1.1.5');
+  assert.equal(manifest.version, '1.1.6');
+  assert.equal(manifest.name, 'CereLocus for Zotero');
+  assert.equal(manifest.author, 'CereLocus');
+  const icon = await readFile(resolve('public/icons/icon-192.png'));
+  for (const size of [48, 96]) {
+    assert.deepEqual(Buffer.from(entries[`icons/icon-${size}.png`]), icon);
+  }
   assert.equal(manifest.homepage_url, 'https://sonia1maslova.github.io/3D-brain/');
   assert.deepEqual(Buffer.from(entries.LICENSE), await readFile(resolve('LICENSE')));
   for (const [filename, bytes] of Object.entries(entries)) {
@@ -545,7 +586,7 @@ test('Zotero XPI v1.1.5 has valid updates, Gecko 140 fixes and no .jsm imports',
   const feed = JSON.parse(await readFile(resolve('docs/downloads/zotero-updates.json'), 'utf8'));
   const [update] = feed.addons[manifest.applications.zotero.id].updates;
   assert.equal(update.version, manifest.version);
-  const expectedUrl = 'https://sonia1maslova.github.io/3D-brain/downloads/3d-brain-zotero.xpi?v=1.1.5';
+  const expectedUrl = 'https://sonia1maslova.github.io/3D-brain/downloads/3d-brain-zotero.xpi?v=1.1.6';
   assert.equal(update.update_link, expectedUrl);
   assert.deepEqual(update.applications.zotero, { strict_min_version: '7.0', strict_max_version: '11.*' });
   assert.equal(update.update_hash, 'sha256:' + createHash('sha256').update(publishedXpi).digest('hex'));
@@ -565,6 +606,8 @@ test('Zotero XPI v1.1.5 has valid updates, Gecko 140 fixes and no .jsm imports',
   const bootstrap = new TextDecoder().decode(entries['bootstrap.js']);
   assert.ok(bootstrap.includes(`version: '${manifest.version}'`));
   assert.match(bootstrap, /registerChrome/);
+  assert.match(bootstrap, /data-3d-brain-notes="true"/);
+  assert.match(bootstrap, /Saved to CereLocus note ✓/);
   assert.match(bootstrap, /chromeHandle\?\.destruct/);
   assert.match(bootstrap, /dialog=no/);
   assert.match(bootstrap, /minimizable=yes/);
@@ -602,7 +645,7 @@ test('Zotero XPI v1.1.5 has valid updates, Gecko 140 fixes and no .jsm imports',
   assert.match(companion, /NOTIFY_LOCATION/);
 });
 
-test('Zotero navigateXulBrowser restricts navigation to the 3D_brain GitHub Pages origin', async () => {
+test('Zotero navigateXulBrowser restricts navigation to the CereLocus GitHub Pages origin', async () => {
   const bootstrapSource = await readFile(resolve('zotero-plugin/bootstrap.js'), 'utf8');
   const loadedUrls = [];
   const sandbox = {

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { encodeQrV3M, QR_V3_SIZE } from '../src/qr-v3.js';
 import {
   buildShareText,
+  SHARE_CARD_FILENAME,
   CANONICAL_GITHUB_URL,
   CANONICAL_SITE_URL,
   ZOTERO_PLUGIN_URLS,
@@ -166,7 +167,9 @@ test('encodeQrV3M produces valid ISO/IEC 18004 V3-M QR codes with zero RS syndro
 });
 
 test('buildShareText includes official slogan, main site, Zotero store, and GitHub links in ZH & EN', () => {
+  assert.equal(SHARE_CARD_FILENAME, 'CereLocus-share.png');
   const zh = buildShareText('zh');
+  assert.match(zh, /CereLocus/);
   assert.match(zh, /一个从脑图谱出发，带你认识大脑的工具/);
   assert.ok(zh.includes(CANONICAL_SITE_URL));
   assert.ok(zh.includes(ZOTERO_PLUGIN_URLS.zh));
@@ -174,6 +177,7 @@ test('buildShareText includes official slogan, main site, Zotero store, and GitH
   assert.doesNotMatch(zh, /GitHub 开源|7–11|7-11/);
 
   const en = buildShareText('en');
+  assert.match(en, /CereLocus/);
   assert.match(en, /Starting from brain atlases/i);
   assert.ok(en.includes(CANONICAL_SITE_URL));
   assert.ok(en.includes(ZOTERO_PLUGIN_URLS.en));

@@ -63,7 +63,7 @@ function confirmationPage(token, complete = false) {
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>退订更新通知 · 3D_brain</title>
+<title>退订更新通知 · CereLocus</title>
 <style>
   body {
     display: grid;
@@ -102,7 +102,7 @@ function confirmationPage(token, complete = false) {
   }
 </style>
 <main>
-  <strong>3D_brain</strong>
+  <strong>CereLocus</strong>
   ${content}
 </main>
 </html>`;

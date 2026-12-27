@@ -40,7 +40,7 @@ export function formatFeedbackText({ category = 'feature', title = '', descripti
     lines.push('', '页面环境信息（不含本地上传文件）：');
     for (const [k, v] of ctxRows) lines.push(`- ${k}：${v}`);
   }
-  const heading = `[${cat.prefix}] ${cleanTitle || cleanDesc.slice(0, 42) || '3D_brain 使用反馈'}`;
+  const heading = `[${cat.prefix}] ${cleanTitle || cleanDesc.slice(0, 42) || 'CereLocus 使用反馈'}`;
   return { heading, body: lines.join('\n') };
 }
 

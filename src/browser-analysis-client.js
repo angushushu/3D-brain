@@ -1,3 +1,5 @@
+import { validateCoordinateSphere } from './browser-analysis-core.js';
+
 /**
  * Browser-side custom MNI152 atlas analysis client.
  * Fetches compact cloud-hosted NeuroStore + Yeo reference assets lazily inside
@@ -94,6 +96,16 @@ export function createBrowserAnalysisClient({
     mode: 'browser-worker',
     async profile(signal) {
       return send({ type: 'profile' }, { signal });
+    },
+    async preloadSphere({ signal, onProgress } = {}) {
+      return send({ type: 'preloadSphere' }, { signal, onProgress });
+    },
+    async decodeSphere(
+      { xyz, radiusMm = 6, schemes = ['yeo7', 'yeo17'] },
+      { signal, onProgress } = {}
+    ) {
+      validateCoordinateSphere(xyz, radiusMm);
+      return send({ type: 'decodeSphere', xyz, radiusMm, schemes }, { signal, onProgress });
     },
     async analyze(record, { signal, onProgress } = {}) {
       const v = record.volume;

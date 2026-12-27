@@ -1,8 +1,8 @@
-/* 3D_brain for Zotero 7–11 — Official Bootstrapped Extension (Zero .jsm imports) */
+/* CereLocus for Zotero 7–11 — Official Bootstrapped Extension (Zero .jsm imports) */
 
 var ThreeDBrainPlugin = {
   id: '3d-brain@3d-brain.pages.dev',
-  version: '1.1.5',
+  version: '1.1.6',
   rootURI: '',
   chromeHandle: null,
   BrainQuery: null,
@@ -176,11 +176,16 @@ var ThreeDBrainPlugin = {
     }
 
     const marker = 'data-3d-brain-notes="true"';
-    const noteTag = '3D_brain';
-    const heading = en ? '3D_brain Coordinates & Regions' : '3D_brain 坐标与脑区笔记';
+    const noteTag = 'CereLocus';
+    const legacyNoteTag = '3D_brain';
+    const heading = en ? 'CereLocus Coordinates & Regions' : 'CereLocus 坐标与脑区笔记';
 
     const appendEntries = (existingContent) => {
-      const fresh = entryHtmlList.filter(html => !existingContent.includes(html));
+      // Compare legacy links without rewriting a reader's existing note or memo.
+      const comparable = existingContent
+        .replaceAll('>Open in 3D_brain</a>', '>Open in CereLocus</a>')
+        .replaceAll('>在 3D_brain 中查看</a>', '>在 CereLocus 中查看</a>');
+      const fresh = entryHtmlList.filter(html => !comparable.includes(html));
       if (!fresh.length) return { updated: existingContent, addedCount: 0 };
       const joined = fresh.join('');
       const lastCloseUl = existingContent.lastIndexOf('</ul>');
@@ -195,7 +200,9 @@ var ThreeDBrainPlugin = {
       for (const noteID of noteIDs) {
         const existing = Zotero.Items.get(noteID);
         const content = existing?.getNote?.() || '';
-        const isManaged = content.includes(marker) || existing?.hasTag?.(noteTag);
+        const isManaged = content.includes(marker)
+          || existing?.hasTag?.(noteTag)
+          || existing?.hasTag?.(legacyNoteTag);
         if (!isManaged) continue;
         const { updated, addedCount } = appendEntries(content);
         if (!addedCount) return { saved: true, duplicate: true, addedCount: 0 };
@@ -504,7 +511,7 @@ var ThreeDBrainPlugin = {
         const en = this.getLang() === 'en';
         const shortLabel = selectedText.length > 26 ? `${selectedText.slice(0, 26)}…` : selectedText;
         append({
-          label: en ? `Look up "${shortLabel}" in 3D_brain` : `在 3D_brain 中查询「${shortLabel}」`,
+          label: en ? `Look up "${shortLabel}" in CereLocus` : `在 CereLocus 中查询「${shortLabel}」`,
           onCommand: () => {
             const pageLabel = params?.annotation?.pageLabel || '';
             const pageIndex = params?.annotation?.position?.pageIndex;
@@ -1162,7 +1169,7 @@ var ThreeDBrainPlugin = {
                   } else if (res?.duplicate) {
                     setStatus(en ? 'Already saved in note.' : '笔记中已有相同记录。', 'ok');
                   } else {
-                    setStatus(en ? 'Saved to 3D_brain note ✓' : '已写入文献 3D_brain 笔记 ✓', 'ok');
+                    setStatus(en ? 'Saved to CereLocus note ✓' : '已写入文献 CereLocus 笔记 ✓', 'ok');
                   }
                 } catch (err) {
                   Zotero.logError(err);
@@ -1249,7 +1256,7 @@ var ThreeDBrainPlugin = {
         const menuitem = doc.createXULElement('menuitem');
         menuitem.id = 'three-d-brain-tools-menuitem';
         menuitem.setAttribute('data-l10n-id', 'three-d-brain-tools-menu');
-        menuitem.setAttribute('label', this.getLang() === 'en' ? 'Open 3D_brain 3D Brain Atlas' : '打开 3D_brain 三维脑图谱');
+        menuitem.setAttribute('label', this.getLang() === 'en' ? 'Open CereLocus 3D Brain Atlas' : '打开 CereLocus 三维脑图谱');
         menuitem.addEventListener('command', () => {
           this.openCompanion({
             atlasId: this.preferredAtlasId,

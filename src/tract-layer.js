@@ -1042,7 +1042,7 @@ export class TractStreamlineLayer {
     const cosTable = [1, 0, -1, 0];
     const sinTable = [0, 1, 0, -1];
     const lines = [
-      `# 3D_brain white-matter tract bundle ${ids.join(',')}; MNI152NLin6Asym world RAS mm`,
+      `# CereLocus white-matter tract bundle ${ids.join(',')}; MNI152NLin6Asym world RAS mm`,
     ];
     let vBase = 1;
     for (const [bundleId, streamlines] of entries) {

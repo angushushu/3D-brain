@@ -329,6 +329,58 @@ export function sliceViewport({ u, v }, min, max) {
   return { width, height, pixelToWorld, worldToPixel };
 }
 
+export function computeSliceSphereSection(plane, viewport, sliceWorld, sphereCenter, radiusMm) {
+  if (!sphereCenter || !Number.isFinite(radiusMm) || radiusMm <= 0) return null;
+  const distanceMm = Math.abs(sliceWorld[plane.axis] - sphereCenter[plane.axis]);
+  if (!Number.isFinite(distanceMm) || distanceMm > radiusMm) return null;
+  const sectionRadiusMm = Math.sqrt(Math.max(0, radiusMm ** 2 - distanceMm ** 2));
+  const [cx, cy] = viewport.worldToPixel(sphereCenter);
+  const shiftedU = [...sphereCenter];
+  const shiftedV = [...sphereCenter];
+  shiftedU[plane.u] += sectionRadiusMm;
+  shiftedV[plane.v] += sectionRadiusMm;
+  const rx = Math.abs(viewport.worldToPixel(shiftedU)[0] - cx);
+  const ry = Math.abs(viewport.worldToPixel(shiftedV)[1] - cy);
+  return { cx, cy, rx, ry, sectionRadiusMm, distanceMm };
+}
+
+function sphereFrom(center, radiusMm) {
+  if (!center || !Number.isFinite(radiusMm) || radiusMm <= 0) return null;
+  return { center: [...center], radiusMm };
+}
+
+function drawSphereSection(ctx, section, accent, preview = false) {
+  if (!section) return;
+  const { cx, cy, rx, ry, distanceMm } = section;
+  ctx.save();
+  ctx.fillStyle = accent;
+  ctx.strokeStyle = ctx.fillStyle;
+  ctx.lineWidth = 1.25;
+  if (preview) ctx.setLineDash([3, 2]);
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, rx, ry, 0, 0, 2 * Math.PI);
+  ctx.globalAlpha = preview ? 0.07 : 0.17;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.stroke();
+  if (preview) {
+    ctx.setLineDash([]);
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.55;
+    ctx.beginPath();
+    ctx.moveTo(cx - 10, cy);
+    ctx.lineTo(cx + 10, cy);
+    ctx.moveTo(cx, cy - 10);
+    ctx.lineTo(cx, cy + 10);
+    ctx.stroke();
+  } else if (distanceMm < 0.75) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, 1.5, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 function drawCrosshair(ctx, viewport, world, dark, radiographic = false) {
   const [cx, cy] = viewport.worldToPixel(world);
   const crossX = Math.floor(cx) + 0.5;
@@ -353,6 +405,11 @@ function drawCrosshair(ctx, viewport, world, dark, radiographic = false) {
 export class SliceViews {
   constructor(root, {
     onSelect,
+    onPick = onSelect,
+    isProbeMode,
+    onProbePreview = () => {},
+    onProbeCommit = () => {},
+    onProbeCancel = () => {},
     colorFor,
     getTone = () => 'light',
     getAccent = () => '#3b6cf6',
@@ -366,7 +423,11 @@ export class SliceViews {
     })
   }) {
     this.root = root;
-    this.onSelect = onSelect;
+    this.onPick = onPick;
+    this.isProbeMode = isProbeMode;
+    this.onProbePreview = onProbePreview;
+    this.onProbeCommit = onProbeCommit;
+    this.onProbeCancel = onProbeCancel;
     this.colorFor = colorFor;
     this.getTone = getTone;
     this.getAccent = getAccent;
@@ -374,6 +435,9 @@ export class SliceViews {
     this.underlay = null;
     this.underlayMode = 't1w';
     this.world = [0, 0, 0];
+    this.sphereProbe = null;
+    this.spherePreview = null;
+    this.drag = null;
     this.selected = null;
     this.selectedIds = new Set();
     this.planes = [
@@ -407,7 +471,7 @@ export class SliceViews {
       this.world[plane.axis] = Number(plane.slider.value);
       this.render();
     });
-    plane.canvas.addEventListener('click', event => this.pick(plane, event));
+    this._bindScrubbing(plane);
     plane.canvas.addEventListener('wheel', event => {
       if (!this.volume) return;
       event.preventDefault();
@@ -418,17 +482,113 @@ export class SliceViews {
     }, { passive: false });
   }
 
-  pick({ canvas, viewport }, event) {
-    if (!this.volume) return;
+  get probeMode() {
+    return this.isProbeMode?.() ?? Boolean(this.sphereProbe);
+  }
+
+  _bindScrubbing(plane) {
+    const { canvas } = plane;
+    canvas.style.touchAction = 'none';
+    let suppressClick = false;
+    const ownsPointer = event =>
+      this.drag?.plane === plane && this.drag.id === event.pointerId;
+    canvas.addEventListener('pointerdown', event => {
+      if (!this.volume || this.drag || event.isPrimary === false || event.button !== 0) return;
+      const probe = this.probeMode;
+      suppressClick = probe;
+      this.drag = {
+        plane, probe, id: event.pointerId, x: event.clientX, y: event.clientY, frame: null,
+      };
+      canvas.setPointerCapture?.(event.pointerId);
+      if (probe) canvas.style.cursor = 'grabbing';
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (!ownsPointer(event)) return;
+      const drag = this.drag;
+      if (!suppressClick && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 3) return;
+      suppressClick = true;
+      drag.pending = event;
+      drag.frame ??= requestAnimationFrame(() => this._flushDrag(drag));
+    });
+    canvas.addEventListener('pointerup', event => {
+      if (!ownsPointer(event)) return;
+      const drag = this.drag;
+      if (drag.probe && !this.probeMode) return this.cancelProbeDrag();
+      this._releaseDrag();
+      if (drag.probe) {
+        const point = this._pointerPoint(plane, event);
+        if (this.spherePreview) this.setSpherePreview(null);
+        if (point) this.onProbeCommit(point);
+        else this.onProbeCancel();
+      } else if (suppressClick && (drag.x !== event.clientX || drag.y !== event.clientY)) {
+        this.pick(plane, event);
+      }
+    });
+    for (const type of ['pointercancel', 'lostpointercapture']) {
+      canvas.addEventListener(type, event => {
+        if (!ownsPointer(event)) return;
+        suppressClick = true;
+        if (this.drag.probe) this.cancelProbeDrag();
+        else this._releaseDrag();
+      });
+    }
+    canvas.addEventListener('click', event => {
+      if (!suppressClick && !this.probeMode) this.pick(plane, event);
+      suppressClick = false;
+    });
+  }
+
+  _flushDrag(drag) {
+    if (this.drag !== drag) return;
+    drag.frame = null;
+    const { pending, plane } = drag;
+    drag.x = pending.clientX;
+    drag.y = pending.clientY;
+    if (!drag.probe) return this.pick(plane, pending);
+    if (!this.probeMode) return this.cancelProbeDrag();
+    const point = this._pointerPoint(plane, pending);
+    if (!point) return;
+    if (this.sphereProbe) this.setSpherePreview(point, this.sphereProbe.radiusMm);
+    this.onProbePreview(point);
+  }
+
+  _releaseDrag() {
+    const { frame, id, plane, probe } = this.drag;
+    // Release can dispatch lostpointercapture. Detach the drag before that happens.
+    this.drag = null;
+    if (frame != null) cancelAnimationFrame(frame);
+    const { canvas } = plane;
+    if (probe) canvas.style.cursor = this.probeMode ? 'crosshair' : '';
+    if (canvas.hasPointerCapture?.(id)) canvas.releasePointerCapture(id);
+  }
+
+  cancelProbeDrag() {
+    if (!this.drag?.probe) return false;
+    this._releaseDrag();
+    if (this.spherePreview) this.setSpherePreview(null);
+    this.onProbeCancel();
+    return true;
+  }
+
+  _pointerPoint({ canvas, viewport }, event) {
+    if (!this.volume || !viewport) return null;
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
     const x = (event.clientX - rect.left) * viewport.width / rect.width;
     const y = (event.clientY - rect.top) * viewport.height / rect.height;
-    const point = viewport.pixelToWorld(x, y, [...this.world], true);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    return viewport.pixelToWorld(x, y, [...this.world], true);
+  }
+
+  pick(plane, event) {
+    if (this.probeMode) return;
+    const point = this._pointerPoint(plane, event);
+    if (!point) return;
     this.world = point;
-    this.onSelect(this.sample(point) || null, point, {
-      additive: Boolean(event.shiftKey || event.ctrlKey || event.metaKey)
-    });
-    this.render();
+    const options = { additive: Boolean(event.shiftKey || event.ctrlKey || event.metaKey) };
+    if (event.type === 'pointermove' || event.type === 'pointerup') options.dragging = true;
+    const rendered = this.onPick?.(this.sample(point) || null, point, options);
+    if (rendered !== true) this.render();
   }
 
   setLanguage(lang = 'zh') {
@@ -495,6 +655,19 @@ export class SliceViews {
     }
   }
 
+  setSphereProbe(center, radiusMm, { render = true } = {}) {
+    // Wheel and slider navigation mutate world in place. Keep the original sphere fixed.
+    this.sphereProbe = sphereFrom(center, radiusMm);
+    this.spherePreview = null;
+    if (!this.sphereProbe) this.cancelProbeDrag();
+    if (render) this.render();
+  }
+
+  setSpherePreview(center, radiusMm = this.sphereProbe?.radiusMm, { render = true } = {}) {
+    this.spherePreview = sphereFrom(center, radiusMm);
+    if (render) this.render();
+  }
+
   setUnderlay(underlay) {
     if (this.underlay === underlay) return;
     this.underlay = underlay || null;
@@ -515,6 +688,8 @@ export class SliceViews {
   }
 
   setVolume(volume) {
+    this.cancelProbeDrag();
+    if (this.drag) this._releaseDrag();
     this.volume = volume;
     this.selected = null;
     this.selectedIds.clear();
@@ -614,8 +789,12 @@ export class SliceViews {
       })
       : null;
     const cache = new Map();
+    const cursor = this.probeMode ? 'crosshair' : '';
     for (const plane of this.planes) {
       const { ctx, image, viewport, axis, slider, el } = plane;
+      plane.canvas.style.cursor = this.drag?.probe && this.drag.plane === plane
+        ? 'grabbing'
+        : cursor;
       const labels = this.labelGrid(plane);
       if (radiographic) {
         paintUnderlaySlice(labels, this.underlayGrid(plane).gray, overlayFor, image.data, cache);
@@ -624,6 +803,17 @@ export class SliceViews {
       }
       ctx.putImageData(image, 0, 0);
       drawCrosshair(ctx, viewport, this.world, tone === 'dark', radiographic);
+      if (this.sphereProbe) {
+        const { center, radiusMm } = this.sphereProbe;
+        const section = computeSliceSphereSection(plane, viewport, this.world, center, radiusMm);
+        drawSphereSection(ctx, section, accent);
+      }
+      if (this.spherePreview) {
+        const { center, radiusMm } = this.spherePreview;
+        // Project the ghost onto every view without navigating away from the committed section.
+        const projection = computeSliceSphereSection(plane, viewport, center, center, radiusMm);
+        drawSphereSection(ctx, projection, accent, true);
+      }
       slider.value = this.world[axis];
       const coordinate = this.world[axis].toFixed(1);
       el.querySelector('output').textContent = `${'xyz'[axis]} ${coordinate} mm`;

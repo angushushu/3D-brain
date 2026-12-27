@@ -324,9 +324,9 @@ function comparison({ id, name }) {
     <ul class="legend">${rois.map(legendItem).join('\n')}</ul>
     <div class="viewers">
       <figure>
-        <figcaption>3D_brain · 四视角立体</figcaption>
+        <figcaption>CereLocus · 四视角立体</figcaption>
         <button class="zoom" aria-haspopup="dialog">
-          ${image('3dbrain', '3D_brain · 四视角立体')}
+          ${image('3dbrain', 'CereLocus · 四视角立体')}
         </button>
       </figure>
       <figure>
@@ -380,7 +380,11 @@ function renderPage(offline) {
   });
   if (!offline) return page;
 
-  return page.replace(/\.\/verify-assets\/[\w-]+\.webp/g, path =>
+  const standalone = page.replace(/\.\/icons\/[\w-]+\.png\?v=\d+/g, url => {
+    const path = url.split('?')[0];
+    return 'data:image/png;base64,' + readFileSync('public/' + path).toString('base64');
+  });
+  return standalone.replace(/\.\/verify-assets\/[\w-]+\.webp/g, path =>
     'data:image/webp;base64,' + readFileSync('docs/' + path).toString('base64')
   );
 }

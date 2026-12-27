@@ -1,5 +1,5 @@
 /**
- * Main interactive controller for 3D_brain Studio (Decoupled Publication Figure Workbench).
+ * Main interactive controller for CereLocus Studio (Decoupled Publication Figure Workbench).
  */
 
 import {
@@ -93,7 +93,9 @@ const mailLanguage = detectInitialUiLanguage({
 const mailStrings = MAIL_STRINGS[mailLanguage];
 const mailBar = byId('studioSubscribeBar');
 mailBar.lang = mailLanguage;
-byId('studioSubscribeTitle').textContent = 'Studio ' + mailStrings.subscribeTitle;
+byId('studioSubscribeTitle').textContent = mailLanguage === 'en'
+  ? 'Subscribe to CereLocus Studio'
+  : '订阅 CereLocus Studio 邮件';
 const dismissMail = mailBar.querySelector('[data-subscribe-dismiss]');
 dismissMail.setAttribute('aria-label', mailStrings.subscribeDismiss);
 const mailInput = mailBar.querySelector('input[type="email"]');
@@ -1935,7 +1937,7 @@ async function handleDroppedOrSelectedFile(file) {
     if (lower.endsWith('.png') || file.type === 'image/png' || hasPngMagic) {
       const extracted = extractRecipeFromPng(rawBytes);
       if (!extracted) {
-        showToast('该 PNG 不含 3D_brain Studio 配方元数据。', 3200);
+        showToast('该 PNG 不含 CereLocus Studio 配方元数据。', 3200);
         return;
       }
       await applyLoadedRecipe(extracted, name);
@@ -1968,7 +1970,7 @@ async function handleDroppedOrSelectedFile(file) {
     if (lower.endsWith('.svg') || trimmed.startsWith('<svg') || trimmed.includes('<metadata')) {
       const extracted = extractRecipeFromSvg(text);
       if (!extracted) {
-        showToast('该 SVG 不含 3D_brain Studio 配方元数据。', 3200);
+        showToast('该 SVG 不含 CereLocus Studio 配方元数据。', 3200);
         return;
       }
       await applyLoadedRecipe(extracted, name);

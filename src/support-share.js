@@ -7,7 +7,7 @@ export const ZOTERO_PLUGIN_URLS = Object.freeze({
   zh: 'https://zotero-chinese.github.io/plugins/sonia1maslova/3D-brain',
   en: 'https://zoteroplugins.org/p/3d-brain',
 });
-export const SHARE_CARD_FILENAME = '3D_brain-share.png';
+export const SHARE_CARD_FILENAME = 'CereLocus-share.png';
 const GITHUB_STAR_CLICKED_KEY = '3d-brain-github-star-clicked-v1';
 
 const POSTER_W = 1200;
@@ -19,7 +19,7 @@ export function buildShareText(lang = 'zh') {
   const isEn = lang === 'en';
   if (isEn) {
     return [
-      'Sharing a free, open-source interactive 3D brain atlas — 3D_brain',
+      'Sharing a free, open-source interactive 3D brain atlas — CereLocus',
       'Starting from brain atlases, a clearer way to explore the brain: 12 human, white-matter & animal atlases (AAL3, Glasser 360, HCP-1065, Mouse CCFv3, Macaque NMT v2.1), cross-atlas MNI152 lookup with synced T1w MRI slices, 8 functional network references (Yeo 7/17, DU15NET, etc.), and NeuroStore literature decoding — right in your browser, plus a Zotero 7+ PDF companion plugin.',
       '',
       `Web App: ${CANONICAL_SITE_URL}`,
@@ -28,7 +28,7 @@ export function buildShareText(lang = 'zh') {
     ].join('\n');
   }
   return [
-    '推荐一个开源免费的在线三维脑图谱工具 —— 3D_brain',
+    '推荐一个开源免费的在线三维脑图谱工具 —— CereLocus',
     '一个从脑图谱出发，带你认识大脑的工具：内置 AAL3、Glasser 360、HCP-1065 白质纤维束及小鼠/猕猴等 12 套常用图谱，支持 MNI152 坐标跨图谱定位、T1w 三视图切片、Yeo/DU15NET 等 8 套功能网络参照与 NeuroStore 文献解码，浏览器打开即用；另配 Zotero 7+ 插件，读论文划选脑区或坐标即可一键联动 3D 视图。',
     '',
     `在线主站：${CANONICAL_SITE_URL}`,
@@ -213,7 +213,7 @@ export async function renderShareCardCanvas({
     ctx.shadowBlur = 16;
     ctx.shadowOffsetY = 6;
     drawRoundedRect(ctx, leftX, cursorY, logoSize, logoSize, 12);
-    ctx.fillStyle = '#0b1829';
+    ctx.fillStyle = '#f2efe5';
     ctx.fill();
     ctx.restore();
 
@@ -229,8 +229,8 @@ export async function renderShareCardCanvas({
   let tx = leftX + (brandImg ? logoSize + 16 : 0);
   ctx.font = `800 32px ${FONT_STACK}`;
   ctx.fillStyle = '#0f172a';
-  ctx.fillText('3D_brain', tx, titleY);
-  tx += ctx.measureText('3D_brain').width + 16;
+  ctx.fillText('CereLocus', tx, titleY);
+  tx += ctx.measureText('CereLocus').width + 16;
 
   // Crisp vertical hairline divider between brand name and category
   ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
@@ -596,7 +596,7 @@ export function initSupportShare({
       const file = new File([cachedBlob], SHARE_CARD_FILENAME, { type: 'image/png' });
       const text = dialog.querySelector('#shareCopyText')?.value || buildShareText(getLanguage());
       try {
-        await win.navigator.share({ files: [file], title: '3D_brain', text });
+        await win.navigator.share({ files: [file], title: 'CereLocus', text });
         onChime();
       } catch (err) {
         if (err?.name !== 'AbortError') {

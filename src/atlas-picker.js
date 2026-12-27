@@ -40,6 +40,12 @@ export function createAtlasPickerController({
   getTranslations = () => ({}),
   onTick = () => {},
   onOpenChange = () => {},
+  getAnchorElement = () => document.getElementById('atlasPickerBtn'),
+  getSurfaceModeState = () => null,
+  onOpenDirectory = null,
+  onImportAtlas = null,
+  onSyncTrigger = null,
+  preferAbove = false,
 }) {
   const select = document.getElementById('atlasChoice');
   const trigger = document.getElementById('atlasPickerBtn');
@@ -58,6 +64,12 @@ export function createAtlasPickerController({
   let openState = false;
   let highlightedIndex = -1;
   let optionNodes = [];
+  let listbox = panel;
+  const anchor = () => getAnchorElement() || trigger;
+  if (preferAbove) {
+    panel.dataset.layout = 'dock';
+    panel.setAttribute('role', 'dialog');
+  }
 
   function findEntryById(id) {
     return getEntries().find(entry => entry.id === id) || null;
@@ -95,12 +107,41 @@ export function createAtlasPickerController({
     chevronWrap.innerHTML = CHEVRON_SVG;
 
     trigger.replaceChildren(dot, label, chevronWrap);
+    onSyncTrigger?.(activeEntry, label.textContent);
   }
 
-  function createOptionRow(entry, labelsById, language) {
+  function createHeader(language, surface) {
+    const header = document.createElement('header');
+    header.className = 'atlas-picker-header';
+    const title = document.createElement('strong');
+    title.textContent = language === 'en' ? 'Parcellation Atlas' : '选择脑区分区图谱';
+    header.append(title);
+    if (!surface?.visible) return header;
+    const modeSwitch = document.createElement('div');
+    modeSwitch.className = 'brain-map-seg';
+    for (const [mode, zh, en] of [['volume', '体素', 'Volume'], ['surface', '表面', 'Surface']]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.mode = mode;
+      button.textContent = language === 'en' ? en : zh;
+      const pressed = mode === surface.mode;
+      button.className = pressed ? 'brain-map-seg-btn active' : 'brain-map-seg-btn';
+      button.setAttribute('aria-pressed', String(pressed));
+      button.addEventListener('click', () => {
+        if (pressed) return;
+        close({ restoreFocus: true });
+        surface.onSelectMode(mode);
+      });
+      modeSwitch.append(button);
+    }
+    header.append(modeSwitch);
+    return header;
+  }
+
+  function createOptionRow(entry, labelsById, language, { isSurfaceMode = false } = {}) {
     const rawTitle = resolveTitle(entry, labelsById);
     const countLabel = formatCountLabel(entry, language);
-    const isSelected = select.value === entry.id;
+    const isSelected = !isSurfaceMode && select.value === entry.id;
     const isWhite = entry.tissue === 'white-matter';
 
     const row = document.createElement('button');
@@ -153,6 +194,18 @@ export function createAtlasPickerController({
 
     const frag = document.createDocumentFragment();
     optionNodes = [];
+    const surface = getSurfaceModeState();
+    const isSurfaceMode = surface?.mode === 'surface';
+    if (preferAbove || surface?.visible) frag.append(createHeader(language, surface));
+    if (isSurfaceMode) {
+      const notice = document.createElement('p');
+      notice.className = 'atlas-picker-surface-notice';
+      notice.textContent = language === 'en'
+        ? 'Surface template active · Selecting a voxel atlas below switches back to Volume mode.'
+        : '当前为皮层表面模板 · 选择下方体素图谱将切回体素模式。';
+      frag.append(notice);
+    }
+    const groups = document.createDocumentFragment();
 
     const appendGroup = (groupEntries, groupTitle) => {
       if (!groupEntries.length) return;
@@ -171,12 +224,19 @@ export function createAtlasPickerController({
         groupWrap.setAttribute('aria-label', groupTitle);
         groupWrap.append(heading);
       }
-      for (const entry of groupEntries) {
-        const row = createOptionRow(entry, labelsById, language);
-        optionNodes.push(row);
-        groupWrap.append(row);
+      let container = groupWrap;
+      if (preferAbove && groupEntries === grayEntries) {
+        container = document.createElement('div');
+        container.className = 'atlas-picker-grid';
+        groupWrap.append(container);
       }
-      frag.append(groupWrap);
+      for (const entry of groupEntries) {
+        const row = createOptionRow(entry, labelsById, language, { isSurfaceMode });
+        optionNodes.push(row);
+        if (preferAbove) row.tabIndex = -1;
+        container.append(row);
+      }
+      groups.append(groupWrap);
     };
 
     appendGroup(grayEntries, strings.atlasGroupGray || (language === 'en' ? 'Gray-Matter Atlases' : '灰质图谱'));
@@ -184,10 +244,22 @@ export function createAtlasPickerController({
       const divider = document.createElement('div');
       divider.className = 'atlas-picker-divider';
       divider.setAttribute('role', 'separator');
-      frag.append(divider);
+      groups.append(divider);
     }
     appendGroup(whiteEntries, strings.atlasGroupWhite || (language === 'en' ? 'White-Matter Atlases' : '白质图谱'));
 
+    if (preferAbove) {
+      listbox = document.createElement('div');
+      listbox.setAttribute('role', 'listbox');
+      listbox.setAttribute('aria-label', language === 'en' ? 'Atlas' : '图谱');
+      listbox.tabIndex = 0;
+      listbox.replaceChildren(groups);
+      frag.append(listbox);
+    } else {
+      frag.append(...Array.from(groups.children));
+    }
+    const footer = document.createElement('footer');
+    footer.className = 'atlas-picker-footer';
     const editionLink = getEditionLink?.();
     if (editionLink?.href && editionLink?.label) {
       const divider = document.createElement('div');
@@ -204,8 +276,43 @@ export function createAtlasPickerController({
       arrow.setAttribute('aria-hidden', 'true');
       arrow.textContent = '↗';
       link.append(text, arrow);
-      frag.append(divider, link);
+      frag.append(divider);
+      footer.append(link);
     }
+    const footerActions = document.createElement('div');
+    footerActions.className = 'atlas-picker-footer-actions';
+    if (onImportAtlas) {
+      const importBtn = document.createElement('button');
+      importBtn.type = 'button';
+      importBtn.className = 'atlas-picker-footer-btn';
+      importBtn.textContent = language === 'en' ? 'Import…' : '导入图谱…';
+      importBtn.addEventListener('click', () => {
+        close();
+        onImportAtlas();
+      });
+      footerActions.append(importBtn);
+    }
+    if (onOpenDirectory) {
+      const directory = document.createElement('button');
+      directory.type = 'button';
+      directory.className = 'atlas-picker-footer-btn';
+      const activeEntry = isSurfaceMode ? null : findEntryById(select.value);
+      const count = Number(activeEntry?.regionCount);
+      if (Number.isFinite(count) && count > 0) {
+        directory.textContent = language === 'en'
+          ? `Browse regions (${count})`
+          : `浏览本图谱脑区（${count}）`;
+      } else {
+        directory.textContent = language === 'en' ? 'Atlas directory' : '图谱目录';
+      }
+      directory.addEventListener('click', () => {
+        close();
+        onOpenDirectory();
+      });
+      footerActions.append(directory);
+    }
+    if (footerActions.children.length) footer.append(footerActions);
+    if (footer.children.length) frag.append(footer);
 
     panel.replaceChildren(frag);
     const selectedIdx = optionNodes.findIndex(node => node.dataset.value === select.value);
@@ -220,12 +327,12 @@ export function createAtlasPickerController({
     });
     const current = optionNodes[highlightedIndex];
     if (current) {
-      panel.setAttribute('aria-activedescendant', current.id);
+      listbox.setAttribute('aria-activedescendant', current.id);
       if (scroll && typeof current.scrollIntoView === 'function') {
         current.scrollIntoView({ block: 'nearest' });
       }
     } else {
-      panel.removeAttribute('aria-activedescendant');
+      listbox.removeAttribute('aria-activedescendant');
     }
   }
 
@@ -237,19 +344,23 @@ export function createAtlasPickerController({
 
   function positionPanel() {
     if (!openState || !win) return;
-    const rect = trigger.getBoundingClientRect();
+    const rect = anchor().getBoundingClientRect();
     const viewW = win.innerWidth || document.documentElement.clientWidth || 1024;
     const viewH = win.innerHeight || document.documentElement.clientHeight || 720;
+    if (preferAbove) panel.style.maxHeight = `${Math.max(0, rect.top - 18)}px`;
     const panelRect = panel.getBoundingClientRect();
-    const panelW = panelRect.width || Math.min(312, viewW - 16);
-    const panelH = panelRect.height || 320;
+    const panelW = panel.offsetWidth || panelRect.width || Math.min(312, viewW - 16);
+    const panelH = panel.offsetHeight || panelRect.height || 320;
     const margin = 8;
 
-    const left = Math.max(margin, Math.min(rect.left, viewW - panelW - margin));
+    const origin = preferAbove ? rect.left + (rect.width - panelW) / 2 : rect.left;
+    const left = Math.max(margin, Math.min(origin, viewW - panelW - margin));
     const spaceBelow = viewH - rect.bottom - margin;
     const spaceAbove = rect.top - margin;
     let top;
-    if (spaceBelow < Math.min(panelH, 220) && spaceAbove > spaceBelow) {
+    if (preferAbove) {
+      top = Math.max(margin, rect.top - panelH - 10);
+    } else if (spaceBelow < Math.min(panelH, 220) && spaceAbove > spaceBelow) {
       top = Math.max(margin, rect.top - panelH - 8);
     } else {
       top = Math.max(margin, Math.min(rect.bottom + 8, viewH - panelH - margin));
@@ -261,7 +372,10 @@ export function createAtlasPickerController({
 
   function commitSelection(nextId) {
     close({ restoreFocus: true });
-    if (!nextId || select.value === nextId) return;
+    if (!nextId) return;
+    const surface = getSurfaceModeState();
+    if (surface?.mode === 'surface') surface.onSelectMode('volume');
+    if (select.value === nextId) return;
     select.value = nextId;
     onTick();
     select.dispatchEvent(new Event('change', { bubbles: true }));
@@ -279,7 +393,7 @@ export function createAtlasPickerController({
     positionPanel();
     applyHighlightState({ scroll: true });
     onOpenChange(true);
-    if (focusPanel) panel.focus({ preventScroll: true });
+    if (focusPanel) listbox.focus({ preventScroll: true });
   }
 
   function close({ restoreFocus = false } = {}) {
@@ -289,7 +403,7 @@ export function createAtlasPickerController({
     delete panel.dataset.open;
     trigger.setAttribute('aria-expanded', 'false');
     onOpenChange(false);
-    if (restoreFocus) trigger.focus({ preventScroll: true });
+    if (restoreFocus) anchor().focus({ preventScroll: true });
   }
 
   function toggle() {
@@ -319,16 +433,69 @@ export function createAtlasPickerController({
       if (event.key === 'ArrowUp') setHighlight(highlightedIndex - 1);
     } else if (event.key === 'Escape' && openState) {
       event.preventDefault();
+      event.stopPropagation?.();
       close({ restoreFocus: true });
     }
   });
 
+  function isTwoColumnGridActive() {
+    const viewW = win?.innerWidth || document.documentElement?.clientWidth || 1024;
+    return Boolean(preferAbove && viewW > 420);
+  }
+
+  function gridIndices() {
+    const indices = [];
+    optionNodes.forEach((node, idx) => {
+      if (node.dataset.tissue !== 'white-matter') indices.push(idx);
+    });
+    return indices;
+  }
+
+  function moveVertical(delta) {
+    if (!optionNodes.length) return;
+    if (!isTwoColumnGridActive()) {
+      setHighlight(highlightedIndex + delta);
+      return;
+    }
+    const grid = gridIndices();
+    const posInGrid = grid.indexOf(highlightedIndex);
+    if (posInGrid >= 0) {
+      const nextPos = posInGrid + delta * 2;
+      if (nextPos >= 0 && nextPos < grid.length) {
+        setHighlight(grid[nextPos]);
+        return;
+      }
+      if (delta > 0 && grid.length < optionNodes.length) {
+        setHighlight(grid.length);
+        return;
+      }
+      if (delta < 0 && grid.length < optionNodes.length) {
+        setHighlight(optionNodes.length - 1);
+        return;
+      }
+      setHighlight(grid[(nextPos + grid.length) % grid.length]);
+      return;
+    }
+    if (delta < 0 && highlightedIndex === grid.length && grid.length > 0) {
+      setHighlight(grid[grid.length - 1]);
+      return;
+    }
+    setHighlight(highlightedIndex + delta);
+  }
+
   panel.addEventListener('keydown', (event) => {
     if (!openState) return;
+    if (preferAbove && event.key !== 'Escape' && !listbox.contains(event.target)) return;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      setHighlight(highlightedIndex + 1);
+      moveVertical(1);
     } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      moveVertical(-1);
+    } else if (event.key === 'ArrowRight' && isTwoColumnGridActive()) {
+      event.preventDefault();
+      setHighlight(highlightedIndex + 1);
+    } else if (event.key === 'ArrowLeft' && isTwoColumnGridActive()) {
       event.preventDefault();
       setHighlight(highlightedIndex - 1);
     } else if (event.key === 'Home') {
@@ -343,8 +510,9 @@ export function createAtlasPickerController({
       if (target?.dataset?.value) commitSelection(target.dataset.value);
     } else if (event.key === 'Escape') {
       event.preventDefault();
+      event.stopPropagation?.();
       close({ restoreFocus: true });
-    } else if (event.key === 'Tab') {
+    } else if (event.key === 'Tab' && !preferAbove) {
       close({ restoreFocus: false });
     } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
       const needle = event.key.toLowerCase();
@@ -359,9 +527,14 @@ export function createAtlasPickerController({
     }
   });
 
+  panel.addEventListener('focusout', event => {
+    if (!preferAbove || !event.relatedTarget || anchor().contains(event.relatedTarget)) return;
+    if (!panel.contains(event.relatedTarget)) close();
+  });
+
   document.addEventListener('pointerdown', (event) => {
     if (!openState) return;
-    if (panel.contains(event.target) || trigger.contains(event.target)) return;
+    if (panel.contains(event.target) || anchor().contains(event.target)) return;
     close({ restoreFocus: false });
   }, true);
 

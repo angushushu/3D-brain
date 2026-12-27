@@ -289,9 +289,11 @@ test('methods-generator produces honest EN/ZH COBIDAS text and deduplicated BibT
   const zh = generateMethodsText(recipe, {}, 'zh');
   const bib = generateBibtexCitations(recipe, {});
 
-  assert.match(en, /3D_brain Studio/);
+  assert.match(en, /CereLocus Studio/);
   assert.match(en, /Crameri/);
-  assert.match(zh, /3D_brain Studio/);
+  assert.match(zh, /CereLocus Studio/);
+  assert.match(bib, /title = \{CereLocus Studio: Client-Side Publication/);
+  assert.match(bib, /author = \{\{CereLocus Contributors\}\}/);
   assert.match(bib, /@article\{crameri2020/i);
   assert.match(bib, /@article\{taylor2023/i);
   assert.match(bib, /@article\{abraham2014/i);

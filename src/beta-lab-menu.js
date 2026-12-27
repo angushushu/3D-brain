@@ -184,8 +184,8 @@ export function mountBetaLabMenu({
       {
         id: 'betaTryManual',
         title: en
-          ? '3D_brain Interactive User Manual (Beta)'
-          : '3D_brain 交互使用手册（测试）',
+          ? 'CereLocus Interactive User Manual (Beta)'
+          : 'CereLocus 交互使用手册（测试）',
         desc: en
           ? 'Try four ways to explore, adjust a live model and compare rendering settings.'
           : '体验四大探索入口，动手调整显示设置，对比实拍画质。',

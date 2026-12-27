@@ -94,5 +94,5 @@ jobs:
             gh release edit "$RELEASE_TAG" --notes-file "$notes"
           else
             gh release create "$RELEASE_TAG" "$asset" --verify-tag \
-              --title "3D_brain for Zotero ${RELEASE_TAG#zotero-}" --notes-file "$notes"
+              --title "CereLocus for Zotero ${RELEASE_TAG#zotero-}" --notes-file "$notes"
           fi

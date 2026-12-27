@@ -86,3 +86,18 @@ test('clicking a region pins the card, and clicking close button also clears the
   assert.equal(els.get('floatingCard').hidden, true);
   assert.equal(els.get('reopenCardChip').hidden, true);
 });
+
+test('setSuppressed hides both floating card and reopen chip in Brain Maps and restores on exit', () => {
+  const { inspector, els } = inspectorFixture(() => {});
+  inspector.select(7, { reveal: true });
+  assert.equal(els.get('floatingCard').hidden, false);
+  assert.equal(els.get('reopenCardChip').hidden, true);
+
+  inspector.setSuppressed(true);
+  assert.equal(els.get('floatingCard').hidden, true);
+  assert.equal(els.get('reopenCardChip').hidden, true);
+
+  inspector.setSuppressed(false);
+  assert.equal(els.get('floatingCard').hidden, false);
+  assert.equal(els.get('reopenCardChip').hidden, true);
+});

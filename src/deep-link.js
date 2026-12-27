@@ -34,6 +34,23 @@ function shellPreset(value) {
   return value === 'frosted' || value === 'xray' ? value : null;
 }
 
+function validProbeRadius(value) {
+  const numeric = Number(value);
+  return [4, 6, 8, 10].includes(numeric) ? numeric : null;
+}
+
+function validProbeScheme(value) {
+  return value === 'yeo7' || value === 'yeo17' ? value : null;
+}
+
+function validMapShape(value) {
+  return ['pial', 'inflated', 'flat'].includes(value) ? value : null;
+}
+
+function validMapDisplayMode(value) {
+  return ['solid', 'translucent', 'subcortex-only'].includes(value) ? value : null;
+}
+
 function normalizeZoom(value) {
   if (!Number.isFinite(value) || value <= 0 || value > 100) return 1;
   if (Math.abs(value - 1) < 0.005) return 1;
@@ -54,6 +71,10 @@ function compactView(state) {
   const explode = Number(clampExplode(state.explode).toFixed(2));
   const networkId = safeString(state.networkId, 64);
   const functionId = safeString(state.functionId, 64);
+  const probeRadius = validProbeRadius(state.probeRadius);
+  const probeScheme = validProbeScheme(state.probeScheme);
+  const mapShape = validMapShape(state.mapShape);
+  const mapDisplayMode = validMapDisplayMode(state.mapDisplayMode);
 
   if (position) wire.p = position;
   if (target) wire.t = target;
@@ -64,6 +85,10 @@ function compactView(state) {
   if (state.linkedTracts === true) wire.lt = 1;
   if (networkId) wire.nw = networkId;
   if (functionId) wire.fn = functionId;
+  if (probeRadius && probeRadius !== 6) wire.pr = probeRadius;
+  if (probeScheme && probeScheme !== 'yeo7') wire.ps = probeScheme;
+  if (mapShape && mapShape !== 'pial') wire.ms = mapShape;
+  if (mapDisplayMode) wire.md = mapDisplayMode;
   return wire;
 }
 
@@ -151,7 +176,7 @@ export function decodeViewState(encoded) {
     const json = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
     const wire = JSON.parse(json);
     if (wire?.v !== VIEW_STATE_VERSION || Array.isArray(wire)) return null;
-    return {
+    const decoded = {
       v: VIEW_STATE_VERSION,
       position: cameraVector(wire.p),
       target: cameraVector(wire.t),
@@ -164,6 +189,15 @@ export function decodeViewState(encoded) {
       functionId: safeString(wire.fn, 64),
       points: decodePoints(wire.pts),
     };
+    const probeRadius = validProbeRadius(wire.pr);
+    const probeScheme = validProbeScheme(wire.ps);
+    const mapShape = validMapShape(wire.ms);
+    const mapDisplayMode = validMapDisplayMode(wire.md);
+    if (probeRadius !== null) decoded.probeRadius = probeRadius;
+    if (probeScheme !== null) decoded.probeScheme = probeScheme;
+    if (mapShape !== null) decoded.mapShape = mapShape;
+    if (mapDisplayMode !== null) decoded.mapDisplayMode = mapDisplayMode;
+    return decoded;
   } catch {
     // A damaged optional payload must not prevent opening the original deep link.
     return null;
@@ -249,6 +283,7 @@ export function parseDeepLink(search = '', { availableAtlasIds = [] } = {}) {
       query: null,
       mode: null,
       lens: null,
+      mapId: null,
       state: null,
       hasDeepLink: false,
     };
@@ -261,6 +296,7 @@ export function parseDeepLink(search = '', { availableAtlasIds = [] } = {}) {
 
   const rawLens = String(params.get('lens') || '').trim().toLowerCase();
   const lens = VALID_LENSES.has(rawLens) ? rawLens : null;
+  const mapId = safeString(params.get('map'), 96);
 
   let coordinate = null;
   const rawMni = params.get('mni') ?? params.get('coord');
@@ -302,10 +338,12 @@ export function parseDeepLink(search = '', { availableAtlasIds = [] } = {}) {
 
   const state = decodeViewState(params.get('vstate'));
   const hasDeepLink = Boolean(
-    atlasId || coordinate || regionId !== null || regionQuery || query || mode || lens || state,
+    atlasId || coordinate || regionId !== null || regionQuery || query ||
+      mode || lens || mapId || state,
   );
   return {
-    atlasId, coordinate, regionId, regionIds, regionQuery, query, mode, lens, state, hasDeepLink,
+    atlasId, coordinate, regionId, regionIds, regionQuery, query,
+    mode, lens, mapId, state, hasDeepLink,
   };
 }
 
@@ -350,6 +388,7 @@ export function buildShareUrlWithMeta({
   coordinate = null,
   coordParam = 'mni',
   lens = null,
+  mapId = null,
   lang = 'zh',
   canonicalOrigin = CANONICAL_APP_URL,
   state = null,
@@ -388,6 +427,10 @@ export function buildShareUrlWithMeta({
   }
   if (lens && VALID_LENSES.has(lens) && lens !== 'region') {
     params.set('lens', lens);
+  }
+  const safeMapId = safeString(mapId, 96);
+  if (safeMapId && (lens === 'maps' || !lens)) {
+    params.set('map', safeMapId);
   }
 
   if (lang === 'en') params.set('lang', 'en');

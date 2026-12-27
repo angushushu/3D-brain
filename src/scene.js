@@ -6,9 +6,13 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { normalizeSmoothingLevel, smoothPositions } from './smoothing.js';
 import { createAtlasSmoothingData } from './atlas-smoothing.js';
+import { createSmoothGlassShellPositions } from './envelope-smooth.js';
 import { normalizeMeshRetention, simplifyAtlasMeshes } from './mesh-simplify.js';
 import { NativeSurfaceLayer } from './native-surface.js';
 import { CoordSphereLayer } from './coord-sphere-layer.js';
+import { CoordinateProbeLayer, isProbeAxisTarget } from './coordinate-probe-layer.js';
+import { BrainMapsLayer } from './brain-maps-layer.js';
+import { createBrainMapsStore } from './brain-maps-data.js';
 import {
   DEFAULT_TRACT_RADIUS_MM,
   normalizeTractRadius,
@@ -54,6 +58,28 @@ function captureCameraFor(bounds, fov, aspect, direction, up, padding, sharedRad
 }
 const PALETTE = ['#5b8def', '#e67e6e', '#4cb89c', '#9b7ee8', '#e5a84b', '#54b2d4', '#d977a8', '#7fb36e'];
 
+/** Keep the drag axis in the image plane. Normalize before testing sides so zoom has no effect. */
+export function probeAxisViewDirection(axis, currentDirection, probePoint = [0, 0, 0]) {
+  if (![0, 1, 2].includes(axis)) return null;
+  const direction = Array.isArray(currentDirection)
+    ? new THREE.Vector3().fromArray(currentDirection)
+    : currentDirection.clone();
+  const { x, y } = direction.normalize();
+  if (axis === 0) {
+    return new THREE.Vector3(0, y < -0.2 ? -1 : 1, 0.18).normalize().toArray();
+  }
+
+  const hemisphere = probePoint[0] > 2 ? 1 : -1;
+  if (axis === 1) {
+    const side = Math.abs(x) > 0.2 ? Math.sign(x) : hemisphere;
+    return new THREE.Vector3(side, 0, 0.16).normalize().toArray();
+  }
+
+  const horizontal = Math.hypot(x, y);
+  if (horizontal > 0.25) return [x / horizontal, y / horizontal, 0];
+  return new THREE.Vector3(hemisphere * 0.85, 0.52, 0).normalize().toArray();
+}
+
 /** A world-millimetre RAS scene. Mesh coordinates must already match the atlas. */
 export class BrainScene {
   constructor(
@@ -61,6 +87,13 @@ export class BrainScene {
     {
       onSelect = () => {},
       onSelectCoordinatePoint = () => {},
+      onProbePreview = () => {},
+      onProbeCommit = () => {},
+      onProbeCancel = () => {},
+      onProbeAxisChange = () => {},
+      onBrainMapPick = () => {},
+      onBrainMapHover = () => {},
+      brainMapsStore = createBrainMapsStore(),
       onClearSelection = () => {},
       isOverlayOpen = () => false,
       onHover = () => {},
@@ -70,6 +103,13 @@ export class BrainScene {
     this.container = container;
     this.onSelect = onSelect;
     this.onSelectCoordinatePoint = onSelectCoordinatePoint;
+    this.onProbePreview = onProbePreview;
+    this.onProbeCommit = onProbeCommit;
+    this.onProbeCancel = onProbeCancel;
+    this.onProbeAxisChange = onProbeAxisChange;
+    this.onBrainMapPick = onBrainMapPick;
+    this.onBrainMapHover = onBrainMapHover;
+    this.brainMapsStore = brainMapsStore;
     this.onClearSelection = onClearSelection;
     this.isOverlayOpen = isOverlayOpen;
     this.onHover = onHover;
@@ -167,6 +207,30 @@ export class BrainScene {
     this.scene.add(rim);
     this.roiGroup = new THREE.Group();
     this.scene.add(this.roiGroup);
+    this._installPointerEvents();
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(container);
+    this.resetView();
+    this.resize();
+    this._animate = (time = performance.now()) => {
+      if (this.disposed) return;
+      this.animationFrame = requestAnimationFrame(this._animate);
+      this._advanceExplode(time);
+      this._advanceView(time);
+      const changed = this.controls.update();
+      if (!this._smoothingInProgress && (changed || this.needsRender)) {
+        this._updateCoordinateMarker();
+        this.renderer.render(this.scene, this.camera);
+        this.onViewChange(this.camera.quaternion);
+        this.needsRender = false;
+      }
+    };
+    this._animate();
+  }
+
+  _installPointerEvents() {
+    this._probeClick = null;
+    this._probeDrag = null;
     this._activePointers = new Set();
     this._hadMultiTouch = false;
     this._overlayDismissPointerId = null;
@@ -176,6 +240,9 @@ export class BrainScene {
       }
     };
     this._onWindowPointerEnd = (event) => {
+      // Fallback for canvases without pointer capture, including releases outside the canvas.
+      if (event.type === 'pointerup') this._endProbePointer(event);
+      else this._cancelProbePointer(event);
       this._activePointers.delete(event.pointerId);
       if (this._activePointers.size === 0) {
         this._hadMultiTouch = false;
@@ -185,6 +252,8 @@ export class BrainScene {
       }
     };
     this._onWindowBlur = () => {
+      this._probeClick = null;
+      this.cancelCoordinateProbeDrag();
       this._activePointers.clear();
       this._hadMultiTouch = false;
       this._pointerDown = null;
@@ -197,6 +266,8 @@ export class BrainScene {
       this._viewMotion = null;
       if (this._activePointers.size > 1) {
         this._hadMultiTouch = true;
+        this._probeClick = null;
+        this.cancelCoordinateProbeDrag();
         this._pointerDown = null;
         return;
       }
@@ -208,6 +279,11 @@ export class BrainScene {
         this._overlayDismissPointerId === event.pointerId ||
         this.isOverlayOpen()
       );
+      if (this.probeLayer?.group.visible) {
+        this._pointerDown = null;
+        if (!suppressedByOverlay) this._beginProbePointer(event);
+        return;
+      }
       this._pointerDown = {
         x: event.clientX,
         y: event.clientY,
@@ -219,6 +295,7 @@ export class BrainScene {
     };
     this._onPointerUp = (event) => {
       this._activePointers.delete(event.pointerId);
+      if (this._endProbePointer(event)) return;
       const wasMultiTouch = this._hadMultiTouch;
       if (this._activePointers.size === 0) {
         this._hadMultiTouch = false;
@@ -233,6 +310,10 @@ export class BrainScene {
       if (wasMultiTouch || !down || down.id !== event.pointerId || down.moved) return;
       if (Math.hypot(event.clientX - down.x, event.clientY - down.y) > 5) return;
       const hit = this._pick(event);
+      if (this.brainMapsVisible) {
+        if (!down.suppressedByOverlay) this.onBrainMapPick(hit);
+        return;
+      }
       if (hit?.kind === 'coord-point') {
         this.onSelectCoordinatePoint(hit.pointId, hit.xyz);
         return;
@@ -252,6 +333,10 @@ export class BrainScene {
       this.onClearSelection();
     };
     this._onPointerMove = (event) => {
+      if (this.probeLayer?.group.visible) {
+        this._moveProbePointer(event);
+        return;
+      }
       if (this._pointerDown && event.pointerId === this._pointerDown.id) {
         const movedDistance = Math.hypot(
           event.clientX - this._pointerDown.x,
@@ -264,6 +349,11 @@ export class BrainScene {
       if (event.pointerType === 'touch' || event.buttons || performance.now() - (this._lastHoverTime || 0) < 45) return;
       this._lastHoverTime = performance.now();
       const hit = this._pick(event);
+      if (this.brainMapsVisible) {
+        this.renderer.domElement.style.cursor = hit ? 'pointer' : 'grab';
+        this.onBrainMapHover(hit);
+        return;
+      }
       if (hit?.kind === 'coord-point') {
         this.setHovered(null);
         this.renderer.domElement.style.cursor = 'pointer';
@@ -273,8 +363,13 @@ export class BrainScene {
       this.renderer.domElement.style.cursor = id ? 'pointer' : 'grab';
       this.setHovered(id);
     };
-    this._onPointerLeave = () => this.setHovered(null);
+    this._onPointerLeave = () => {
+      this.setHovered(null);
+      if (this.brainMapsVisible) this.onBrainMapHover(null);
+      if (this.probeLayer?.group.visible && !this._probeDrag) this._hoverProbe(null);
+    };
     this._onPointerCancel = (event) => {
+      this._cancelProbePointer(event);
       this._activePointers.delete(event.pointerId);
       if (this._activePointers.size === 0) {
         this._hadMultiTouch = false;
@@ -287,34 +382,406 @@ export class BrainScene {
       }
     };
     const canvas = this.renderer.domElement;
+    this._onProbeKey = event => {
+      if (event.defaultPrevented || event.key !== 'Escape') return;
+      if (!this.cancelCoordinateProbeDrag()) this.clearCoordinateProbeAxis();
+    };
+    this._onLostCapture = event => {
+      this._cancelProbePointer(event);
+    };
+    window.addEventListener('keydown', this._onProbeKey);
+    canvas.addEventListener('lostpointercapture', this._onLostCapture);
     window.addEventListener('pointerdown', this._onWindowPointerDownCapture, true);
     window.addEventListener('pointerup', this._onWindowPointerEnd);
     window.addEventListener('pointercancel', this._onWindowPointerEnd);
     window.addEventListener('blur', this._onWindowBlur);
-    canvas.addEventListener('pointerdown', this._onPointerDown);
+    // Capture before OrbitControls starts a rotation or claims this pointer.
+    canvas.addEventListener('pointerdown', this._onPointerDown, true);
     canvas.addEventListener('pointerup', this._onPointerUp);
     canvas.addEventListener('pointermove', this._onPointerMove);
     canvas.addEventListener('pointerleave', this._onPointerLeave);
     canvas.addEventListener('pointercancel', this._onPointerCancel);
-    this.resizeObserver = new ResizeObserver(() => this.resize());
-    this.resizeObserver.observe(container);
-    this.resetView();
-    this.resize();
-    this._animate = (time = performance.now()) => {
-      if (this.disposed) return;
-      this.animationFrame = requestAnimationFrame(this._animate);
-      this._advanceExplode(time);
-      this._advanceView(time);
-      const changed=this.controls.update();
-      if(!this._smoothingInProgress&&(changed||this.needsRender)){
-        this._updateCoordinateMarker();
-        this.renderer.render(this.scene,this.camera);this.onViewChange(this.camera.quaternion);this.needsRender=false;
+  }
+
+  get brainMapsLayer() {
+    return this._brainMapsLayer ?? null;
+  }
+
+  get brainMapsVisible() {
+    return Boolean(this.brainMapsLayer?.group.visible);
+  }
+
+  async setBrainMapsMode(active) {
+    const token = Symbol();
+    this._mapRequest = token;
+    if (!active) {
+      if (!this.brainMapsVisible) return null;
+      const wasFlat = this.brainMapsLayer?.shape === 'flat';
+      this.brainMapsLayer.group.visible = false;
+      this._restoreSceneLayers();
+      if (wasFlat && this._preFlatDirection) {
+        this._applyViewFrame(this._viewFrame(undefined, false, this._preFlatDirection));
+      } else {
+        this.resetView(undefined, { preserveDirection: !wasFlat });
       }
+      return null;
+    }
+    if (this.brainMapsVisible) return this.brainMapsLayer;
+    if (!this.brainMapsLayer) {
+      const store = this.brainMapsStore;
+      const [catalog, geometry, lookup, subcortexMeshes] = await Promise.all([
+        store.loadCatalog(), store.loadGeometry(), store.loadLookup(),
+        store.loadSubcortex43Meshes(),
+      ]);
+      if (this.disposed || token !== this._mapRequest) return null;
+      this._brainMapsLayer = new BrainMapsLayer({
+        catalog, geometry, lookup, subcortexMeshes,
+        onChange: (refit, meta = {}) => {
+          if (!this.brainMapsVisible) return;
+          if (refit) {
+            if (meta.shape === 'flat' && meta.previousShape !== 'flat') {
+              const currentDirection = this.camera.position.clone().sub(this.controls.target);
+              if (currentDirection.lengthSq() > 1e-12) {
+                this._preFlatDirection = currentDirection.normalize().toArray();
+              }
+              this.resetView(undefined, { preserveDirection: false });
+            } else if (meta.previousShape === 'flat' && meta.shape !== 'flat') {
+              if (this._preFlatDirection) {
+                this._applyViewFrame(this._viewFrame(undefined, false, this._preFlatDirection));
+              } else {
+                this.resetView(undefined, { preserveDirection: false });
+              }
+            } else {
+              this.resetView(undefined, { preserveDirection: true });
+            }
+          }
+          this.needsRender = true;
+        },
+      });
+      this.brainMapsLayer.group.visible = false;
+      this.scene.add(this.brainMapsLayer.group);
+    }
+    if (this.probeLayer?.group.visible) this.setCoordinateProbeMode(false);
+    this._saveSceneLayers();
+    this.brainMapsLayer.group.visible = true;
+    this._hideSceneLayers();
+    this._updateLayerThemes();
+    if (this.brainMapsLayer.shape === 'flat') {
+      const currentDirection = this.camera.position.clone().sub(this.controls.target);
+      if (currentDirection.lengthSq() > 1e-12) {
+        this._preFlatDirection = currentDirection.normalize().toArray();
+      }
+      this.resetView(undefined, { preserveDirection: false });
+    } else {
+      this.resetView(undefined, { preserveDirection: true });
+    }
+    return this.brainMapsLayer;
+  }
+
+  _saveSceneLayers() {
+    this.setHovered(null);
+    this._pointerDown = null;
+    this._savedVisibility = new Map();
+  }
+
+  _hideSceneLayers() {
+    if (!this._savedVisibility) return;
+    const objects = [this.coordSphereLayer?.group, this.overlayTractLayer?.group,
+      this.coordinateMarker];
+    // Keep the existing anatomy as context until the host attaches its verified glass shell.
+    if (this.brainMapsVisible || this.referenceShell) {
+      objects.push(this.roiGroup, this.surface, this.surfaceGroup, this.tractLayer?.group,
+        this.nativeLayer?.group);
+    }
+    if (this.brainMapsVisible) objects.push(this.referenceShell, this._referenceShellDepth);
+    for (const object of objects) {
+      if (!object) continue;
+      if (!this._savedVisibility.has(object)) this._savedVisibility.set(object, object.visible);
+      object.visible = false;
+    }
+    this.needsRender = true;
+  }
+
+  _restoreSceneLayers() {
+    for (const [object, visible] of this._savedVisibility) object.visible = visible;
+    this._savedVisibility = null;
+    this.renderer.domElement.style.cursor = '';
+    this._pointerDown = null;
+    this.needsRender = true;
+  }
+
+  _updateLayerThemes() {
+    const dark = (this.background || BACKGROUND).getHSL({}).l < 0.42;
+    this.brainMapsLayer?.setTheme(dark);
+    this.probeLayer?.setTheme(dark, getSelectionColor());
+  }
+
+  get _probeBounds() {
+    return this._referenceShellBounds ?? this.bounds;
+  }
+
+  setCoordinateProbeTransparency(enabled) {
+    this.probeTransparent = Boolean(enabled);
+    this.probeLayer?.setOccludedMode?.(!this.probeTransparent);
+    this._updateAppearance();
+  }
+
+  focusHemisphereForCoordinate(point) {
+    if (!Array.isArray(point) || point.length !== 3 || !Number.isFinite(point[0])) return;
+    if (Math.abs(point[0]) < 4 || !this.camera || !this.controls) return;
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    if (offset.lengthSq() < 1e-6) return;
+    // Only flip when the camera is facing the opposite hemisphere so ipsilateral views stay steady.
+    if (Math.sign(offset.x) === Math.sign(point[0]) || Math.abs(offset.x) < 10) return;
+    const mirrored = offset.clone();
+    mirrored.x = -mirrored.x;
+    const frame = this._viewFrame(undefined, false, mirrored.normalize().toArray());
+    this._flyTo(frame);
+  }
+
+  setCoordinateProbeMode(active, { point, radiusMm } = {}) {
+    if (!active) {
+      if (!this.probeLayer?.group.visible) return;
+      this._probeClick = null;
+      this.cancelCoordinateProbeDrag();
+      this.clearCoordinateProbeAxis();
+      this.probeLayer.setActive(false);
+      this.renderer.domElement.style.cursor = '';
+      this._restoreSceneLayers();
+      this._updateAppearance();
+      this._updateClipping();
+      return;
+    }
+    this._mapRequest = null;
+    if (this.brainMapsVisible) this.setBrainMapsMode(false);
+    this._ensureProbeLayer();
+    if (!this.probeLayer.group.visible) {
+      this._saveSceneLayers();
+      this.probeLayer.setActive(true);
+      this.setCoordinateProbeTransparency(true);
+      this._updateClipping();
+    }
+    this._updateLayerThemes();
+    this.setCoordinateProbe(point ?? this.probeLayer.point, { radiusMm });
+  }
+
+  _ensureProbeLayer() {
+    if (this.probeLayer) return;
+    this.probeLayer = new CoordinateProbeLayer();
+    this.scene.add(this.probeLayer.group);
+  }
+
+  get coordinateProbeAxis() {
+    return this.probeLayer?.selectedAxis ?? null;
+  }
+
+  _alignCameraForProbeAxis(axis) {
+    const currentDirection = this.camera.position.clone().sub(this.controls.target);
+    const targetDirection = probeAxisViewDirection(axis, currentDirection, this.probeLayer?.point);
+    if (!targetDirection) return;
+    const frame = this._viewFrame(undefined, false, targetDirection);
+    // Leave breathing room so outward axis arrowheads stay clear of the stage pill and dock.
+    frame.distance *= 1.22;
+    if (!this.container) {
+      this._applyViewFrame(frame);
+      return;
+    }
+    this._flyTo(frame);
+  }
+
+  setCoordinateProbeAxis(axis, { alignCamera = true } = {}) {
+    const next = this.probeLayer?.group.visible && [0, 1, 2].includes(axis) ? axis : null;
+    if (this.coordinateProbeAxis === next) return false;
+    this.cancelCoordinateProbeDrag();
+    this.probeLayer.setSelectedAxis(next);
+    if (next !== null && alignCamera) this._alignCameraForProbeAxis(next);
+    this.renderer.domElement.style.cursor = this.probeLayer.cursor;
+    this.needsRender = true;
+    this.onProbeAxisChange?.(next);
+    return true;
+  }
+
+  toggleCoordinateProbeAxis(axis) {
+    return this.setCoordinateProbeAxis(this.coordinateProbeAxis === axis ? null : axis);
+  }
+
+  clearCoordinateProbeAxis() {
+    return this.setCoordinateProbeAxis(null);
+  }
+
+  setCoordinateProbe(point, { radiusMm } = {}) {
+    this._ensureProbeLayer();
+    this.cancelCoordinateProbeDrag();
+    this.probeLayer.setPoint(point, this._probeBounds);
+    this.probeLayer.setRadius(radiusMm);
+    this.needsRender = true;
+  }
+
+  setCoordinateProbePreview(point, dragAxis = null) {
+    if (!this.probeLayer?.group.visible) return;
+    this.probeLayer.setPreviewPoint(point, this._probeBounds, dragAxis);
+    this.needsRender = true;
+  }
+
+  clearCoordinateProbePreview() {
+    this.probeLayer?.clearPreview();
+    this.needsRender = true;
+  }
+
+  _hoverProbe(hit) {
+    this.probeLayer.setHoverTarget(hit);
+    this.renderer.domElement.style.cursor = hit ? this.probeLayer.cursor : '';
+    this.needsRender = true;
+  }
+
+  _isDraggableProbeHit(hit) {
+    const axis = this.coordinateProbeAxis;
+    if (axis === null) return false;
+    return hit?.kind === 'center-sphere' || (isProbeAxisTarget(hit) && hit.axis === axis);
+  }
+
+  _beginProbePointer(event) {
+    const hit = this._setRay(event) ? this.probeLayer.pickTarget(this.raycaster) : null;
+    if (this._isDraggableProbeHit(hit)) {
+      this._hoverProbe(hit);
+      this._startProbeDrag(event, hit, this.coordinateProbeAxis);
+      return;
+    }
+    // Let OrbitControls rotate freely until a short click selects an axis.
+    this._hoverProbe(isProbeAxisTarget(hit) ? hit : null);
+    this._probeClick = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      hit,
+      moved: false,
     };
-    this._animate();
+  }
+
+  _startProbeDrag(event, hit, axis) {
+    const drag = {
+      hit,
+      axis,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      moved: false,
+      anchor: [...this.probeLayer.point],
+    };
+    // Handles are outside the bounds. Subtract the unbounded grab position before clamping.
+    drag.grab = this.probeLayer.projectDragOnAxis(this.raycaster, axis, drag.anchor);
+    this._probeDrag = drag;
+    this._probeClick = null;
+    this.controls.enabled = false;
+    const canvas = this.renderer.domElement;
+    canvas.style.cursor = 'grabbing';
+    canvas.setPointerCapture?.(event.pointerId);
+  }
+
+  _sampleProbeDrag(event) {
+    const drag = this._probeDrag;
+    if (!this._setRay(event)) return this.probeLayer.previewPoint ?? drag.anchor;
+    const { anchor, axis, grab } = drag;
+    const projected = this.probeLayer.projectDragOnAxis(this.raycaster, axis, anchor);
+    const next = [...anchor];
+    next[axis] = anchor[axis] + (projected[axis] - grab[axis]);
+    this.setCoordinateProbePreview(next, axis);
+    return [...this.probeLayer.previewPoint];
+  }
+
+  _moveProbePointer(event) {
+    const drag = this._probeDrag;
+    if (drag) {
+      if (event.pointerId !== drag.pointerId) return;
+      const point = this._sampleProbeDrag(event);
+      const distance = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+      if (distance > 3 || point[drag.axis] !== drag.anchor[drag.axis]) drag.moved = true;
+      this.onProbePreview(point);
+      return;
+    }
+    const click = this._probeClick;
+    if (click && event.pointerId === click.pointerId) {
+      if (Math.hypot(event.clientX - click.x, event.clientY - click.y) > 5) click.moved = true;
+      return;
+    }
+    if (event.buttons || !this._setRay(event)) return;
+    const hit = this.probeLayer.pickTarget(this.raycaster);
+    const idleCenter = this.coordinateProbeAxis === null && hit?.kind === 'center-sphere';
+    this._hoverProbe(idleCenter ? null : hit);
+  }
+
+  _cancelProbePointer(event) {
+    if (this._probeClick?.pointerId === event.pointerId) this._probeClick = null;
+    if (this._probeDrag?.pointerId === event.pointerId) this.cancelCoordinateProbeDrag();
+  }
+
+  _endProbePointer(event) {
+    const drag = this._probeDrag;
+    if (drag && drag.pointerId === event.pointerId) {
+      const distance = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+      if (drag.moved || distance > 3) {
+        this._finishProbeDrag(event);
+      } else {
+        const hadPreview = Boolean(this.probeLayer.previewPoint);
+        this._releaseProbeDrag();
+        if (hadPreview) this.onProbeCancel();
+        if (isProbeAxisTarget(drag.hit)) this.clearCoordinateProbeAxis();
+      }
+      return true;
+    }
+    const click = this._probeClick;
+    if (!click || click.pointerId !== event.pointerId) return false;
+    this._probeClick = null;
+    const distance = Math.hypot(event.clientX - click.x, event.clientY - click.y);
+    if (!click.moved && distance <= 5) {
+      if (isProbeAxisTarget(click.hit)) this.setCoordinateProbeAxis(click.hit.axis);
+      else if (!click.hit) this.clearCoordinateProbeAxis();
+    }
+    return true;
+  }
+
+  _finishProbeDrag(event) {
+    const point = this._sampleProbeDrag(event);
+    this._releaseProbeDrag();
+    this.onProbeCommit(point);
+  }
+
+  _releaseProbeDrag() {
+    const { pointerId } = this._probeDrag;
+    // Detach first because releasing capture may synchronously fire lostpointercapture.
+    this._probeDrag = null;
+    this._activePointers.delete(pointerId);
+    this.controls.enabled = true;
+    this.clearCoordinateProbePreview();
+    this._hoverProbe(null);
+    const canvas = this.renderer.domElement;
+    if (canvas.hasPointerCapture?.(pointerId)) canvas.releasePointerCapture(pointerId);
+  }
+
+  cancelCoordinateProbeDrag() {
+    if (!this._probeDrag) return false;
+    this._releaseProbeDrag();
+    this.onProbeCancel();
+    return true;
+  }
+
+  setVolumeStageView(mode) {
+    if (!['solid', 'translucent', 'subcortex-only'].includes(mode)) return;
+    if (mode === 'subcortex-only' && !this.volume?.deepRegionIds?.size) return;
+    this.volumeStageView = mode;
+    this._updateAppearance();
+  }
+
+  get _effectiveStageView() {
+    // Until the reference shell loads, the atlas is the probe's anatomical context.
+    if (this.probeLayer?.group.visible) {
+      return this.probeTransparent ? 'translucent' : 'solid';
+    }
+    return this.volumeStageView || 'solid';
   }
 
   setVolume(volume) {
+    this.volumeStageView = 'solid';
     this._removeTractLayer();
     this.volume = volume;
     this.regionHemispheres = new Map();
@@ -338,6 +805,7 @@ export class BrainScene {
 
   /** Load a real 3D white-matter streamline tractography atlas (e.g., HCP-1065). */
   setTractDataset(volume, labels) {
+    this.volumeStageView = 'solid';
     this.clearOverlayTracts({ dispose: false });
     this.clearRegions();
     this._removeTractLayer();
@@ -428,7 +896,8 @@ export class BrainScene {
 
   _updateOverlayVisibility() {
     const { hidden, hasCoordPoints, hasOverlayTracts } = this.getOverlayExplodeHidden();
-    const available = !hidden && !this.nativeVisible && !this.tractVisible;
+    const available = !this._savedVisibility && !hidden &&
+      !this.nativeVisible && !this.tractVisible;
     this.coordSphereLayer?.setVisible(available && hasCoordPoints);
     this.overlayTractLayer?.setVisible(available && !this.surfaceVisible && hasOverlayTracts);
   }
@@ -686,7 +1155,7 @@ export class BrainScene {
   _updateCoordinateMarker(camera = this.camera, height = this.container?.clientHeight) {
     const marker = this.coordinateMarker;
     if (!marker) return;
-    marker.visible = Boolean(this.coordinate);
+    marker.visible = Boolean(this.coordinate && !this._savedVisibility);
     if (!marker.visible) return;
     marker.position.fromArray(this.getDisplayPoint(this.coordinate.id, this.coordinate.point));
     marker.quaternion.copy(camera.quaternion);
@@ -892,6 +1361,8 @@ export class BrainScene {
   }
 
   get displayBounds() {
+    if (this.brainMapsVisible) return this.brainMapsLayer.displayBounds;
+    if (this.probeLayer?.group.visible) return this._probeBounds.clone().expandByScalar(9);
     const nativeBounds=this.nativeVisible?this.nativeLayer?.displayBounds:null;
     if (nativeBounds) return nativeBounds.clone();
     if (this.tractVisible && this.tractLayer) {
@@ -1101,6 +1572,7 @@ export class BrainScene {
   setBackground(value) {
     if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) throw Error('背景颜色需要有效的六位十六进制颜色。');
     this.background = new THREE.Color(value);
+    this._updateLayerThemes();
     this.scene.background = this.background.clone();
     this.container?.ownerDocument?.documentElement?.style?.setProperty('--canvas', value.toLowerCase());
     this.overlayTractLayer?.setBackgroundTone(this.background.getHSL({}).l < 0.42);
@@ -1151,6 +1623,7 @@ export class BrainScene {
   }
 
   _updateAppearance() {
+    this._updateLayerThemes();
     this._updateOverlays();
     this._lastGlassContextActive = this.isGlassContextRevealActive();
     for (const mesh of this.regions.values()) this._updateRegionAppearance(mesh);
@@ -1172,7 +1645,8 @@ export class BrainScene {
     this._updateReferenceShell();
     if (this.nativeVisible) this.nativeLayer?.setOptions({...this.options,networkRegions:this.networkRegions,networkColors:this.networkColors,functionColors:this.functionColors,
       clipPlane:this.clipPlane,clippingEnabled:this.options.clip<1,boundaries:this.options.boundaries!==false});
-    this.needsRender=true;
+    this._hideSceneLayers();
+    this.needsRender = true;
   }
 
   /** Attach or clear the non-pickable MNI152 gyral Fresnel glass-brain reference shell. */
@@ -1184,12 +1658,13 @@ export class BrainScene {
       return;
     }
     const geometry = new THREE.BufferGeometry();
-    const positions = meshData.positions instanceof Float32Array
+    const rawPositions = meshData.positions instanceof Float32Array
       ? meshData.positions
       : new Float32Array(meshData.positions);
     const indices = meshData.indices instanceof Uint32Array
       ? meshData.indices
       : new Uint32Array(meshData.indices);
+    const positions = createSmoothGlassShellPositions(rawPositions, indices);
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geometry.setIndex(new THREE.BufferAttribute(indices, 1));
     geometry.computeVertexNormals();
@@ -1385,11 +1860,16 @@ export class BrainScene {
     mesh.userData.focusCountUniform = focusCountUniform;
     mesh.userData.focusSpheresUniform = focusSpheresUniform;
     this._referenceShellFrostedMaterial = material;
+    // The Fresnel shader caps alpha even at opacity 1. Use real opaque geometry for Solid.
+    this._referenceShellSolidMaterial = new THREE.MeshStandardMaterial({ roughness: 0.74 });
     this._referenceShellXrayMaterial = xrayMaterial;
     this._referenceShellDepth = depthMesh;
     this.referenceShell = mesh;
     this.scene.add(depthMesh);
     this.scene.add(mesh);
+    if (this.probeLayer?.group.visible) {
+      this.probeLayer.setPoint(this.probeLayer.point, this._probeBounds);
+    }
     this._updateAppearance();
     this._updateClipping();
     this.needsRender = true;
@@ -1424,6 +1904,7 @@ export class BrainScene {
   }
 
   isGlassContextRevealActive() {
+    if (this._effectiveStageView !== 'solid') return false;
     if (!this.referenceShell || !this.referenceShellOptions?.allowContextShell) return false;
     if (this.nativeVisible || this.surfaceVisible || this.tractVisible) return false;
     if (this.options.colorStyle === 'function' || this.options.isolate) return false;
@@ -1472,9 +1953,14 @@ export class BrainScene {
     const shell = this.referenceShell;
     const depthShell = this._referenceShellDepth;
     if (!shell) return;
+    if (this.brainMapsVisible) {
+      this._hideSceneLayers();
+      return;
+    }
+    const probing = this.probeLayer?.group.visible;
     const hemispheres = this._effectiveHemisphereDisplay();
     const separated = hemispheres.gap > 0 || this._effectiveExplode() > 0;
-    const explicitActive = Boolean(
+    const explicitActive = probing || Boolean(
       this.referenceShellOptions?.visible &&
       !this.nativeVisible &&
       !this.surfaceVisible &&
@@ -1492,9 +1978,15 @@ export class BrainScene {
     (this.background || BACKGROUND).getHSL(hsl);
     const isDark = hsl.l < 0.42;
     const isXray = this.referenceShellOptions?.style === 'xray';
-    const nextMaterial = isXray && this._referenceShellXrayMaterial
+    let nextMaterial = isXray && this._referenceShellXrayMaterial
       ? this._referenceShellXrayMaterial
       : (this._referenceShellFrostedMaterial || shell.material);
+    const solidProbe = probing && this.probeTransparent === false;
+    if (solidProbe) {
+      nextMaterial = this._referenceShellSolidMaterial;
+      nextMaterial.color.set(isDark ? '#a5b4c4' : '#d2d8de');
+      if (depthShell) depthShell.visible = false;
+    }
     if (shell.material !== nextMaterial) {
       shell.material = nextMaterial;
     }
@@ -1506,14 +1998,15 @@ export class BrainScene {
     const depthTarget = Number.isFinite(this.options.depthOpacity)
       ? this.options.depthOpacity
       : DEPTH_OPACITY;
+    const explicitOpacity = probing ? 0.18 : this.referenceShellOptions.opacity;
     const opacity = explicitActive
-      ? this.referenceShellOptions.opacity
+      ? explicitOpacity
       : THREE.MathUtils.clamp(depthTarget, 0.05, 0.45);
     if (depthShell) {
       depthShell.renderOrder = 4;
     }
     shell.renderOrder = 5;
-    shell.material.opacity = opacity;
+    shell.material.opacity = solidProbe ? 1 : opacity;
     if (shell.userData.opacityUniform) {
       shell.userData.opacityUniform.value = opacity;
     }
@@ -1522,9 +2015,11 @@ export class BrainScene {
     }
     this._updateReferenceShellFocus(shell, contextActive && !isXray);
     const planes = [];
-    if (this.options.clip < 1) planes.push(this.clipPlane);
-    if (hemispheres.mode === 'left') planes.push(this._hemiClipLeft);
-    else if (hemispheres.mode === 'right') planes.push(this._hemiClipRight);
+    if (!probing) {
+      if (this.options.clip < 1) planes.push(this.clipPlane);
+      if (hemispheres.mode === 'left') planes.push(this._hemiClipLeft);
+      else if (hemispheres.mode === 'right') planes.push(this._hemiClipRight);
+    }
     const nextSide = planes.length > 0 ? THREE.DoubleSide : THREE.FrontSide;
     const syncClipAndSide = (mat) => {
       if (!mat) return;
@@ -1541,6 +2036,8 @@ export class BrainScene {
   }
 
   _removeReferenceShell() {
+    this._referenceShellSolidMaterial?.dispose();
+    this._referenceShellSolidMaterial = null;
     if (this._referenceShellDepth) {
       this.scene.remove(this._referenceShellDepth);
       this._referenceShellDepth.material.dispose();
@@ -1590,21 +2087,26 @@ export class BrainScene {
     const side = this.regionHemispheres?.get(id);
     const [ox, oy, oz] = this._regionDisplayOffset(id);
     mesh.position.set(ox, oy, oz);
-    const baseVisible = !this.nativeVisible &&
+    const stage = this._effectiveStageView;
+    const deep = this.volume?.deepRegionIds?.has(id);
+    const baseVisible = (stage !== 'subcortex-only' || deep === true) &&
+      !this.nativeVisible &&
       !this.surfaceVisible &&
       hemisphereVisible(side, hemispheres) &&
       (heatmap || !this.options.isolate || !hasSelection || selected);
     const material = mesh.material;
     this._setRegionColorStyle(mesh);
     const revealDepth = this.isDepthRevealed();
-    const depthFaded = (!heatmap || this.options.searchFocusReveal) && revealDepth && hasSelection && !selected;
+    const stageFaded = stage === 'translucent' && !deep && !selected;
+    const depthFaded = stage === 'solid' && (!heatmap || this.options.searchFocusReveal) &&
+      revealDepth && hasSelection && !selected;
     const familyFaded = !heatmap && this.networkDimOthers && !this.networkRegions.has(id) && !selected;
     const glassContext = this.isGlassContextRevealActive();
     // A shell alone cannot expose deep peaks behind opaque, unselected cortex.
     const overlayContext = glassContext &&
       Boolean(this.coordSphereLayer?.count || this._overlayTractBundleIds?.size);
     const overlayFaded = overlayContext && !selected && !this.networkRegions?.has(id);
-    const faded = depthFaded || familyFaded || overlayFaded;
+    const faded = stageFaded || depthFaded || familyFaded || overlayFaded;
     const hoverGhost = glassContext && faded && this.hovered === id;
     mesh.visible = glassContext && faded ? (baseVisible && hoverGhost) : baseVisible;
     const depthTarget = Number.isFinite(this.options.depthOpacity) ? this.options.depthOpacity : DEPTH_OPACITY;
@@ -1658,20 +2160,48 @@ export class BrainScene {
     const aspect = Math.max(this.camera.aspect, 0.3);
     const verticalFov = THREE.MathUtils.degToRad(this.camera.fov);
     const savedDirection=preserveDirection?this.camera.position.clone().sub(this.controls.target):null;
+    const isFlatBrainMap = Boolean(
+      this.brainMapsVisible && this.brainMapsLayer?.shape === 'flat',
+    );
     // A tiny anterior offset keeps the two polar views stable with Z as camera-up.
     const pole = view === 'top' || view === 'bottom';
-    const direction = fromRegion || (savedDirection&&savedDirection.lengthSq()>1e-12 ? savedDirection.toArray() :
-      pole ? [0, 0.0001, VIEW_AXES[view][2]] : VIEW_AXES[view] || [-1.15, 1.6, 1.05]);
-    const dir=new THREE.Vector3(...direction).normalize();
-    if (Math.hypot(dir.x,dir.y)<1e-5) { dir.y=0.0001; dir.normalize(); }
-    const right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,0,1),dir).normalize(),up=new THREE.Vector3().crossVectors(dir,right).normalize();
-    let distance=radius;
-    for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z]){
-      const corner=new THREE.Vector3(x,y,z).sub(center),depth=corner.dot(dir);
-      distance=Math.max(distance,depth+Math.abs(corner.dot(up))/Math.tan(verticalFov/2),depth+Math.abs(corner.dot(right))/(Math.tan(verticalFov/2)*aspect));
+    const defaultDirection = isFlatBrainMap ? [0, -1, 0] : [-1.15, 1.6, 1.05];
+    const direction = fromRegion || (savedDirection && savedDirection.lengthSq() > 1e-12
+      ? savedDirection.toArray()
+      : (pole ? [0, 0.0001, VIEW_AXES[view][2]] : VIEW_AXES[view] || defaultDirection));
+    const dir = new THREE.Vector3(...direction).normalize();
+    if (Math.hypot(dir.x, dir.y) < 1e-5) {
+      dir.y = 0.0001;
+      dir.normalize();
     }
-    const hemisphereSettings=this._effectiveHemisphereDisplay();
-    distance *= this.nativeVisible || hemisphereSettings.mode!=='both' || hemisphereSettings.gap>0 || this._effectiveExplode()>0 ? 1.045 : 1.025;
+    const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 0, 1), dir).normalize();
+    const up = new THREE.Vector3().crossVectors(dir, right).normalize();
+    let distance = radius;
+    for (const x of [bounds.min.x, bounds.max.x]) {
+      for (const y of [bounds.min.y, bounds.max.y]) {
+        for (const z of [bounds.min.z, bounds.max.z]) {
+          const corner = new THREE.Vector3(x, y, z).sub(center);
+          const depth = corner.dot(dir);
+          distance = Math.max(
+            distance,
+            depth + Math.abs(corner.dot(up)) / Math.tan(verticalFov / 2),
+            depth + Math.abs(corner.dot(right)) / (Math.tan(verticalFov / 2) * aspect),
+          );
+        }
+      }
+    }
+    const hemisphereSettings = this._effectiveHemisphereDisplay();
+    if (this.brainMapsVisible) {
+      // Match Region mode's visual framing scale and leave clear margin for the map dock.
+      distance *= 1.12;
+    } else {
+      distance *= this.nativeVisible ||
+        hemisphereSettings.mode !== 'both' ||
+        hemisphereSettings.gap > 0 ||
+        this._effectiveExplode() > 0
+        ? 1.045
+        : 1.025;
+    }
     return { center, direction: dir, distance, radius };
   }
 
@@ -1711,7 +2241,8 @@ export class BrainScene {
   }
 
   _flyTo(end) {
-    if (this.container.ownerDocument.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const view = this.container?.ownerDocument?.defaultView;
+    if (view?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
       this._applyViewFrame(end);
       return;
     }
@@ -1760,11 +2291,20 @@ export class BrainScene {
     this.needsRender=true;
   }
 
-  _pick(event) {
+  _setRay(event) {
     const rect = this.renderer.domElement.getBoundingClientRect();
-    if (!rect.width || !rect.height) return null;
-    this.pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1);
+    if (!rect.width || !rect.height) return false;
+    this.pointer.set(
+      (event.clientX - rect.left) / rect.width * 2 - 1,
+      1 - (event.clientY - rect.top) / rect.height * 2,
+    );
     this.raycaster.setFromCamera(this.pointer, this.camera);
+    return true;
+  }
+
+  _pick(event) {
+    if (this.probeLayer?.group.visible || !this._setRay(event)) return null;
+    if (this.brainMapsVisible) return this.brainMapsLayer.pick(this.raycaster);
     if (this.coordSphereLayer?.group.visible && !this.nativeVisible && !this.tractVisible) {
       const peak = this.coordSphereLayer.pick(this.raycaster);
       if (peak) return { kind: 'coord-point', ...peak };
@@ -1777,6 +2317,8 @@ export class BrainScene {
     const meshes = this.surfaceVisible && this.surface
       ? [this.surface]
       : [...this.regions.values()].filter(mesh => {
+          if (this._effectiveStageView === 'subcortex-only' &&
+              !this.volume?.deepRegionIds?.has(mesh.userData.regionId)) return false;
           if (mesh.visible) return true;
           if (!glassContext) return false;
           const side = this.regionHemispheres?.get(mesh.userData.regionId);
@@ -1901,7 +2443,10 @@ export class BrainScene {
 
   _updateSurfaceAppearance() {
     if (!this.surface) return;
-    this.surface.visible=this.surfaceVisible&&!this.nativeVisible;
+    this.surface.visible = this.surfaceVisible && !this.nativeVisible;
+    if (this.brainMapsVisible || (this.probeLayer?.group.visible && this.referenceShell)) {
+      this.surface.visible = false;
+    }
     if (!this.surface.visible) return;
     const geometry = this.surface.geometry;
     const labels = this.surface.userData.faceLabels;
@@ -1961,7 +2506,7 @@ export class BrainScene {
     const first = meshes[0][1];
     const headerId = ids.join(',');
     const lines = [
-      `# 3D_brain region ${headerId}; world RAS coordinates in mm`,
+      `# CereLocus region ${headerId}; world RAS coordinates in mm`,
       `# Display smoothing level: ${first.userData.smoothingLevel ?? 0}; original voxel labels are unchanged`,
       `# Reversed triangle winding: ${first.userData.flippedFaces}; coordinates are not mirrored`,
     ];
@@ -2021,6 +2566,7 @@ export class BrainScene {
     const { renderer, scene, coordinateMarker: marker, hemisphereDisplay } = this;
     const display = this.displayBounds;
     // Use full atlas bounds for side overrides, even if the live view is split or unilateral.
+    if (this._savedVisibility) hemisphereMode = null;
     const bounds = hemisphereMode || !display || display.isEmpty() ? this.bounds : display;
     const camera = captureCameraFor(
       bounds, this.camera.fov, width / height, direction, up, padding, sharedRadius,
@@ -2080,6 +2626,7 @@ export class BrainScene {
   }
 
   screenshot() {
+    this._hideSceneLayers();
     this._updateCoordinateMarker();
     this.renderer.render(this.scene, this.camera);
     return this.renderer.domElement.toDataURL('image/png');
@@ -2087,6 +2634,19 @@ export class BrainScene {
 
   dispose() {
     this.disposed = true;
+    this.cancelCoordinateProbeDrag();
+    this.probeLayer?.dispose();
+    this.brainMapsLayer?.dispose();
+    this._brainMapsLayer = null;
+    this._savedVisibility = null;
+    window.removeEventListener('keydown', this._onProbeKey);
+    const canvas = this.renderer.domElement;
+    canvas.removeEventListener('lostpointercapture', this._onLostCapture);
+    canvas.removeEventListener('pointerdown', this._onPointerDown, true);
+    canvas.removeEventListener('pointerup', this._onPointerUp);
+    canvas.removeEventListener('pointermove', this._onPointerMove);
+    canvas.removeEventListener('pointerleave', this._onPointerLeave);
+    canvas.removeEventListener('pointercancel', this._onPointerCancel);
     window.removeEventListener('pointerdown', this._onWindowPointerDownCapture, true);
     window.removeEventListener('pointerup', this._onWindowPointerEnd);
     window.removeEventListener('pointercancel', this._onWindowPointerEnd);

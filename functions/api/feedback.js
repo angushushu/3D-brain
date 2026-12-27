@@ -50,7 +50,7 @@ function buildIssuePayload(input) {
     lines.push('', '## 页面上下文（不含本地上传文件）');
     for (const [k, v] of rows) lines.push(`- **${k}**：${v}`);
   }
-  const issueTitle = `[${cat.prefix}] ${title || description.replace(/\s+/g, ' ').slice(0, 42) || '3D_brain 使用反馈'}`;
+  const issueTitle = `[${cat.prefix}] ${title || description.replace(/\s+/g, ' ').slice(0, 42) || 'CereLocus 使用反馈'}`;
   return { title: issueTitle, body: lines.join('\n'), ghLabel: cat.ghLabel };
 }
 

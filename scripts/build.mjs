@@ -71,7 +71,7 @@ const t1wUnderlayAsset = {
 };
 licenses.push(
   'public/surface/mni152-glass-brain.bin.gz\n' +
-  'Gyral cortical + cerebellar + brainstem surface derived from TemplateFlow tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz and brain mask, nonlinearly warped to MNI152NLin6Asym via TemplateFlow tpl-MNI152NLin2009cAsym_from-MNI152NLin6Asym_mode-image_xfm.h5 (CC0 1.0 Public Domain Dedication).\n' +
+  'Gyral cortical (FreeSurfer fsaverage5 pial, CBIG MIT) + anatomical cerebellar & brainstem surface derived from native TemplateFlow tpl-MNI152NLin6Asym_res-01_T1w.nii.gz and desc-brain_mask.nii.gz (CC0 1.0 Public Domain Dedication).\n' +
   'https://www.templateflow.org/'
 );
 licenses.push(
@@ -82,6 +82,10 @@ licenses.push(
 const multimodalLicense = 'public/multimodal/LICENSES.txt';
 if (existsSync(multimodalLicense)) {
   licenses.push(multimodalLicense + '\n' + await readFile(multimodalLicense, 'utf8'));
+}
+const brainMapsLicense = 'public/brain-maps/LICENSES.txt';
+if (existsSync(brainMapsLicense)) {
+  licenses.push(brainMapsLicense + '\n' + await readFile(brainMapsLicense, 'utf8'));
 }
 const licenseText=licenses.join('\n\n');
 
@@ -105,14 +109,14 @@ async function bundleApp(catalog = []) {
 }
 
 const WEB_HEAD_TAGS = [
-  '<meta name="theme-color" content="#041b30">',
+  '<meta name="theme-color" content="#245454">',
   '<meta name="apple-mobile-web-app-capable" content="yes">',
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
-  '<meta name="apple-mobile-web-app-title" content="3D_brain">',
+  '<meta name="apple-mobile-web-app-title" content="CereLocus">',
   '<link rel="manifest" href="./manifest.webmanifest">',
-  '<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=2">',
-  '<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=2">',
-  '<link rel="search" type="application/opensearchdescription+xml" title="3D_brain" href="./opensearch.xml">',
+  '<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=3">',
+  '<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=3">',
+  '<link rel="search" type="application/opensearchdescription+xml" title="CereLocus" href="./opensearch.xml">',
 ].join('');
 
 async function renderPage(catalog = [], prebuiltAppJs = null) {
@@ -148,13 +152,13 @@ function buildAnimalEditionScript(animalCatalog, prefix = '../') {
 }
 
 const ANIMAL_WEB_HEAD_TAGS = [
-  '<meta name="theme-color" content="#041b30">',
+  '<meta name="theme-color" content="#245454">',
   '<meta name="apple-mobile-web-app-capable" content="yes">',
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
-  '<meta name="apple-mobile-web-app-title" content="3D_brain Animal">',
+  '<meta name="apple-mobile-web-app-title" content="CereLocus Animal">',
   '<link rel="manifest" href="../manifest.webmanifest">',
-  '<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=2">',
-  '<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=2">',
+  '<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=3">',
+  '<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3">',
 ].join('');
 
 async function writeDocsWebBundle(appJs, animalCatalog = []) {
@@ -198,6 +202,9 @@ async function writeDocsWebBundle(appJs, animalCatalog = []) {
   await copyReadableTree('public/analysis/decoder','docs/analysis/decoder');
   if (existsSync('public/multimodal')) {
     await copyReadableTree('public/multimodal', 'docs/multimodal');
+  }
+  if (existsSync('public/brain-maps')) {
+    await copyReadableTree('public/brain-maps', 'docs/brain-maps');
   }
   await mkdir('docs/analysis', { recursive: true });
   for (const analysisFile of [
@@ -282,6 +289,15 @@ async function writeDocsWebBundle(appJs, animalCatalog = []) {
     '/multimodal/*.json',
     '  Cache-Control: public, max-age=300',
     '',
+    '/brain-maps/*.bin.gz',
+    '  Cache-Control: public, max-age=0, must-revalidate',
+    '',
+    '/brain-maps/*/*.bin.gz',
+    '  Cache-Control: public, max-age=0, must-revalidate',
+    '',
+    '/brain-maps/*.json',
+    '  Cache-Control: public, max-age=300',
+    '',
     '/nomenclature/*.json',
     '  Cache-Control: public, max-age=300',
     '',
@@ -308,7 +324,7 @@ async function writeDocsWebBundle(appJs, animalCatalog = []) {
     await mkdir('docs/animal', { recursive: true });
     const animalScript = buildAnimalEditionScript(animalCatalog, '../');
     const animalHtml = template
-      .replace(/<title>[\s\S]*?<\/title>/, '<title>3D_brain 动物脑 — 免费在线 3D 小鼠与猕猴脑图谱</title>')
+      .replace(/<title>[\s\S]*?<\/title>/, '<title>CereLocus 动物脑 — 免费在线 3D 小鼠与猕猴脑图谱</title>')
       .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://3d-brain.pages.dev/animal/">')
       .replace('<!--__WEB_HEAD__-->', () => ANIMAL_WEB_HEAD_TAGS)
       .replace('<style>/*__STYLE__*/</style>', () => `<link rel="stylesheet" href="../assets/${cssFile}">`)
@@ -463,6 +479,9 @@ await cp('public/analysis','dist/analysis',{recursive:true});
 if (existsSync('public/multimodal')) {
   await copyReadableTree('public/multimodal', 'dist/multimodal');
 }
+if (existsSync('public/brain-maps')) {
+  await copyReadableTree('public/brain-maps', 'dist/brain-maps');
+}
 await cp('public/nomenclature','dist/nomenclature',{recursive:true});
 async function copyReadableTree(src, dst) {
   await mkdir(dst, { recursive: true });
@@ -487,7 +506,7 @@ if(catalog.length){
   if (animalCatalog.length) {
     await mkdir('dist/animal', { recursive: true });
     const distAnimalHtml = multi
-      .replace(/<title>[\s\S]*?<\/title>/, '<title>3D_brain 动物脑 — 免费在线 3D 小鼠与猕猴脑图谱</title>')
+      .replace(/<title>[\s\S]*?<\/title>/, '<title>CereLocus 动物脑 — 免费在线 3D 小鼠与猕猴脑图谱</title>')
       .replace('<script>', `${buildAnimalEditionScript(animalCatalog, '../')}<script>`);
     await writeFile('dist/animal/index.html', distAnimalHtml);
   }
@@ -527,6 +546,7 @@ async function buildStudioEdition() {
     await writeFile(resolve(outBase, 'assets', cssFile), studioCssMin);
     await writeFile(resolve(outBase, 'assets', jsFile), studioJs);
     const studioHtml = studioTemplate
+      .replaceAll('\r\n', '\n')
       .replace('<style>/*__STUDIO_STYLE__*/</style>', () => `<link rel="stylesheet" href="../assets/${cssFile}">`)
       .replace('<script>/*__STUDIO_APP__*/</script>', () => `<script src="../assets/${jsFile}"></script>`);
     if (studioHtml.includes('/*__STUDIO_STYLE__*/') || studioHtml.includes('/*__STUDIO_APP__*/')) {

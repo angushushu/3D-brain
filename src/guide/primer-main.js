@@ -114,7 +114,7 @@ function showStar(index) {
         <small>NeuroStore 2026-11 · ${text('概念关联与统计对应整个分区', 'Associations and counts for the whole parcel')}</small>
       </div>
       <a class="primary" href="${link(item.link)}">
-        ${text('在 3D_brain 主站打开此脑区', 'Open this region in 3D_brain')} →
+        ${text('在 CereLocus 主站打开此脑区', 'Open this region in CereLocus')} →
       </a>
     </article>
     <nav class="gallery" aria-label="${text('明星脑区', 'Landmarks')}">

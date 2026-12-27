@@ -1,5 +1,5 @@
 /**
- * Single-WebGLRenderer offscreen multi-view cortical renderer for 3D_brain Studio.
+ * Single-WebGLRenderer offscreen multi-view cortical renderer for CereLocus Studio.
  *
  * Key engineering invariants:
  * - Only ONE THREE.WebGLRenderer exists across the entire app (avoids WebGL Context Lost).

@@ -313,7 +313,10 @@ export function encodeNifti(volume) {
   view.setFloat32(108, 352, true); view.setFloat32(112, 1, true); view.setUint8(123, 2);
   view.setInt16(254, 2, true);
   for (let i = 0; i < 12; i++) view.setFloat32(280 + i * 4, affine[i], true);
-  bytes.set(new TextEncoder().encode(volume.synthetic ? 'Synthetic atlas - NOT anatomically validated' : '3D_brain label atlas').slice(0, 79), 148);
+  const description = volume.synthetic
+    ? 'Synthetic atlas - NOT anatomically validated'
+    : 'CereLocus label atlas';
+  bytes.set(new TextEncoder().encode(description).slice(0, 79), 148);
   bytes.set([110,43,49,0],344);
   for (let i = 0; i < data.length; i++) view.setInt32(352 + i * 4, data[i], true);
   return bytes;

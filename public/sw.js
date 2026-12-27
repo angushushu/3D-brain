@@ -1,13 +1,13 @@
-/* 3D_brain Offline-First Service Worker */
+/* CereLocus Offline-First Service Worker */
 const SHELL_CACHE = '3d-brain-shell-__CACHE_VERSION__';
 const DATA_CACHE = '3d-brain-data-v2';
 const CORE_SHELL_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon-192.png?v=2',
-  './icons/icon-512.png?v=2',
-  './icons/favicon-64.png?v=2',
+  './icons/icon-192.png?v=3',
+  './icons/icon-512.png?v=3',
+  './icons/favicon-64.png?v=3',
   './fonts/plex-sans.ttf',
   './assets/__CSS_FILE__',
   './assets/__JS_FILE__',
@@ -45,6 +45,7 @@ function isNeuroDataPath(pathname) {
   return (
     pathname.includes('/atlases/') ||
     pathname.includes('/surface/') ||
+    pathname.includes('/brain-maps/') ||
     pathname.includes('/demo/') ||
     (pathname.includes('/analysis/') && !pathname.endsWith('/manifest.json'))
   );
@@ -132,9 +133,9 @@ self.addEventListener('fetch', event => {
         if (cachedEdition) return cachedEdition;
         if (isStudioRoute) {
           return new Response(
-            '<!doctype html><meta charset="utf-8"><title>3D_brain Studio 离线</title>' +
+            '<!doctype html><meta charset="utf-8"><title>CereLocus Studio 离线</title>' +
             '<body style="font-family:sans-serif;padding:40px;color:#192325;">' +
-            '<h2>3D_brain Studio 当前处于离线状态</h2>' +
+            '<h2>CereLocus Studio 当前处于离线状态</h2>' +
             '<p>请联网访问一次 /studio/ 以完成本地离线缓存。</p></body>',
             { status: 503, headers: { 'content-type': 'text/html;charset=utf-8' } }
           );

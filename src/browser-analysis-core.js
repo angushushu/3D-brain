@@ -383,7 +383,8 @@ export function parseYeoReferenceNifti(buffer) {
 
 function hydrateStudyExample(row, conceptIdx, vocab) {
   const [, sid, title, authors, publication, linkType, linkId, wordsMap] = row;
-  let url, urlType;
+  let url;
+  let urlType;
   if (linkType === 1) {
     url = `https://pubmed.ncbi.nlm.nih.gov/${linkId}/`;
     urlType = 'pmid_from_local_metadata';
@@ -397,7 +398,9 @@ function hydrateStudyExample(row, conceptIdx, vocab) {
     url = `https://neurostore.org/api/studies/${sid}?nested=true`;
     urlType = 'neurostore_record';
   }
-  const wordIndices = wordsMap[String(conceptIdx)] || [];
+  const wordIndices = conceptIdx === null
+    ? [...new Set(Object.values(wordsMap).flat())]
+    : wordsMap[String(conceptIdx)] || [];
   const sourceLabels = wordIndices.map(wi => vocab[wi]);
   return {
     study_id: sid,
@@ -407,6 +410,339 @@ function hydrateStudyExample(row, conceptIdx, vocab) {
     url,
     url_type: urlType,
     source_labels: sourceLabels,
+  };
+}
+
+// The Fisher table depends only on the number of studies, including for repeated spheres.
+const logFactorialsBySize = new Map();
+
+function priorityStudies(roiBits, bib, concepts, index, conceptIdx = null) {
+  const studies = [];
+  const limit = conceptIdx === null ? 5 : 3;
+  const offset = (conceptIdx ?? 0) * index.bitsetWords;
+  // Study indices encode priority. Visit set bits from least to most significant.
+  for (let word = 0; word < roiBits.length && studies.length < limit; word++) {
+    let hits = roiBits[word];
+    if (conceptIdx !== null) hits &= index.conceptBitsets[offset + word];
+    while (hits && studies.length < limit) {
+      const bit = 31 - Math.clz32(hits & -hits);
+      hits &= hits - 1;
+      const row = bib.byStudy[word * 32 + bit];
+      if (!row) continue;
+      const example = hydrateStudyExample(row, conceptIdx, bib.vocab);
+      if (conceptIdx === null) {
+        const wordsMap = row[7];
+        example.matchedConcepts = Object.keys(wordsMap).map(key => {
+          const { id, name, name_zh } = concepts[key];
+          return { id, name, name_zh };
+        });
+      }
+      studies.push(example);
+    }
+  }
+  return studies;
+}
+
+/** Within-ROI tests shared by continuous spheres and atlas labels. */
+function rankRoiConcepts(rBits, index, manifest, bib, fisherCache) {
+  const { studyCount: N, conceptCount: C, bitsetWords: words, conceptBitsets } = index;
+  const { concepts, profile } = manifest;
+  const alpha = profile.alpha;
+  let nRoi = 0;
+  for (const word of rBits) nRoi += popcount32(word);
+  if (nRoi === 0) return { status: 'no_roi_studies', nRoi, rankings: [] };
+  if (nRoi === N) return { status: 'no_unselected_studies', nRoi, rankings: [] };
+
+  const nBg = N - nRoi;
+  if (!logFactorialsBySize.has(N)) logFactorialsBySize.set(N, buildLogFactorialTable(N));
+  const logFact = logFactorialsBySize.get(N);
+  const rows = new Array(C);
+  const pAssocList = new Float64Array(C);
+  const pFisherList = new Float64Array(C);
+
+  for (let c = 0; c < C; c++) {
+    const cOff = c * words;
+    let a = 0;
+    for (let w = 0; w < words; w++) {
+      const hit = rBits[w] & conceptBitsets[cOff + w];
+      if (hit !== 0) a += popcount32(hit);
+    }
+    const totalTerm = concepts[c].total_studies;
+    const b = nRoi - a;
+    const cVal = totalTerm - a;
+    const d = nBg - cVal;
+
+    // Pearson chi-square without Yates correction (df = 1)
+    const e00 = (nRoi * totalTerm) / N;
+    const e01 = (nRoi * (N - totalTerm)) / N;
+    const e10 = (nBg * totalTerm) / N;
+    const e11 = (nBg * (N - totalTerm)) / N;
+    const chi2 =
+      ((a - e00) * (a - e00)) / e00 +
+      ((b - e01) * (b - e01)) / e01 +
+      ((cVal - e10) * (cVal - e10)) / e10 +
+      ((d - e11) * (d - e11)) / e11;
+
+    const pRaw = erfc(Math.sqrt(chi2 * 0.5));
+    const fracRoi = a / nRoi;
+    const fracBg = cVal / nBg;
+    const sign = Math.sign(fracRoi - fracBg);
+    const zRaw = twoSidedZFromP(pRaw, sign);
+    const orHa = ((a + 0.5) * (d + 0.5)) / ((b + 0.5) * (cVal + 0.5));
+    const minExp = Math.min(e00, e01, e10, e11);
+
+    const cacheKey = `${a},${b},${cVal},${d}`;
+    let pFisher = fisherCache.get(cacheKey);
+    if (pFisher === undefined) {
+      pFisher = fisherExactTwoSided(a, b, cVal, d, logFact);
+      fisherCache.set(cacheKey, pFisher);
+    }
+
+    pAssocList[c] = pRaw;
+    pFisherList[c] = pFisher;
+
+    rows[c] = {
+      rank: 0,
+      concept_id: concepts[c].id,
+      concept_name: concepts[c].name,
+      name_zh: concepts[c].name_zh,
+      z_association_raw: zRaw,
+      p_association_raw: pRaw,
+      q_association_bh: 1,
+      z_association_bh: 0,
+      p_fisher_two_sided: pFisher,
+      q_fisher_bh: 1,
+      roi_term_studies: a,
+      roi_nonterm_studies: b,
+      background_term_studies: cVal,
+      background_nonterm_studies: d,
+      total_term_studies: totalTerm,
+      roi_total_studies: nRoi,
+      unselected_total_studies: nBg,
+      term_fraction_in_roi: fracRoi,
+      term_fraction_in_unselected: fracBg,
+      odds_ratio_haldane_anscombe: orHa,
+      smallest_expected_cell: minExp,
+      pearson_expected_cell_below_5: minExp < 5,
+      positive_association: zRaw > 0,
+      positive_q_below_alpha_both_tests: false,
+      supporting_examples: a && bib ? priorityStudies(rBits, bib, concepts, index, c) : [],
+      _sign: sign,
+    };
+  }
+
+  const qAssoc = benjaminiHochberg(pAssocList);
+  const qFisher = benjaminiHochberg(pFisherList);
+  for (let c = 0; c < C; c++) {
+    const row = rows[c];
+    row.q_association_bh = qAssoc[c];
+    row.q_fisher_bh = qFisher[c];
+    row.z_association_bh = twoSidedZFromP(qAssoc[c], row._sign);
+    row.positive_q_below_alpha_both_tests = Boolean(
+      row.positive_association && qAssoc[c] < alpha && qFisher[c] < alpha
+    );
+    delete row._sign;
+  }
+
+  rows.sort((left, right) => {
+    const difference = right.z_association_raw - left.z_association_raw;
+    if (difference !== 0) return difference;
+    if (left.concept_name === right.concept_name) return 0;
+    return left.concept_name < right.concept_name ? -1 : 1;
+  });
+  for (let i = 0; i < C; i++) rows[i].rank = i + 1;
+  return { status: 'ok', nRoi, rankings: rows };
+}
+
+export function validateCoordinateSphere(xyz, radiusMm) {
+  if (!Array.isArray(xyz) || xyz.length !== 3 || ![...xyz].every(Number.isFinite)) {
+    throw new TypeError('xyz 必须包含三个有限数值。');
+  }
+  if (!Number.isFinite(radiusMm) || radiusMm <= 0 || radiusMm > 30) {
+    throw new RangeError('radiusMm 必须大于 0 且不超过 30 毫米。');
+  }
+}
+
+function scanSphereStudies(index, [cx, cy, cz], radiusMm) {
+  const { countsI8, xI8, yI8, zI8, xyzF64, studyIdxF64 } = index;
+  const roiBits = new Uint32Array(index.bitsetWords);
+  const r2 = radiusMm * radiusMm;
+  let coordHits = 0;
+  let cursor = 0;
+  for (let study = 0; study < index.studyCount; study++) {
+    const end = cursor + countsI8[study];
+    const word = study >>> 5;
+    const mask = 1 << (study & 31);
+    for (; cursor < end; cursor++) {
+      const dx = xI8[cursor] - cx;
+      const dy = yI8[cursor] - cy;
+      const dz = zI8[cursor] - cz;
+      if (dx * dx + dy * dy + dz * dz <= r2) {
+        roiBits[word] |= mask;
+        coordHits++;
+      }
+    }
+  }
+
+  // Non-integer peaks retain their original precision, including at the sphere boundary.
+  for (let peak = 0; peak < index.f64CoordCount; peak++) {
+    const offset = 3 * peak;
+    const dx = xyzF64[offset] - cx;
+    const dy = xyzF64[offset + 1] - cy;
+    const dz = xyzF64[offset + 2] - cz;
+    if (dx * dx + dy * dy + dz * dz <= r2) {
+      const study = studyIdxF64[peak];
+      roiBits[study >>> 5] |= 1 << (study & 31);
+      coordHits++;
+    }
+  }
+  return { roiBits, coordHits };
+}
+
+function transformPoint(matrix, x, y, z) {
+  return [
+    matrix[0] * x + matrix[1] * y + matrix[2] * z + matrix[3],
+    matrix[4] * x + matrix[5] * y + matrix[6] * z + matrix[7],
+    matrix[8] * x + matrix[9] * y + matrix[10] * z + matrix[11],
+  ];
+}
+
+function sphereBounds({ inverseAffine, dims }, [cx, cy, cz], radius) {
+  const lower = [Infinity, Infinity, Infinity];
+  const upper = [-Infinity, -Infinity, -Infinity];
+  // All eight corners are needed when voxel axes are oblique or reflected.
+  for (const x of [cx - radius, cx + radius]) {
+    for (const y of [cy - radius, cy + radius]) {
+      for (const z of [cz - radius, cz + radius]) {
+        const voxel = transformPoint(inverseAffine, x, y, z);
+        for (let axis = 0; axis < 3; axis++) {
+          lower[axis] = Math.min(lower[axis], Math.floor(voxel[axis]) - 1);
+          upper[axis] = Math.max(upper[axis], Math.ceil(voxel[axis]) + 1);
+        }
+      }
+    }
+  }
+  for (let axis = 0; axis < 3; axis++) {
+    if (lower[axis] >= dims[axis] || upper[axis] < 0) return null;
+    if (!Number.isSafeInteger(lower[axis]) || !Number.isSafeInteger(upper[axis])) return null;
+  }
+  return { lower, upper };
+}
+
+function sampleSphereNetwork(key, definition, volume, xyz, radiusMm) {
+  const { affine, inverseAffine, data, dims } = volume;
+  const [nx, ny, nz] = dims;
+  const nxy = nx * ny;
+  const [cx, cy, cz] = xyz;
+  const r2 = radiusMm * radiusMm;
+  const netCount = definition.networks.length;
+  const bins = new Uint32Array(netCount + 1);
+  const labelAt = (i, j, k) => {
+    if (i < 0 || i >= nx || j < 0 || j >= ny || k < 0 || k >= nz) return 0;
+    const label = data[i + j * nx + k * nxy];
+    return Number.isInteger(label) && label >= 1 && label <= netCount ? label : 0;
+  };
+  const centerLabelId = labelAt(...transformPoint(inverseAffine, cx, cy, cz).map(rint));
+  const bounds = sphereBounds(volume, xyz, radiusMm);
+  let totalVoxels = 0;
+  if (bounds) {
+    // Keep the grid untrimmed so out-of-field voxel centres count as unmapped.
+    const { lower, upper } = bounds;
+    for (let k = lower[2]; k <= upper[2]; k++) {
+      for (let j = lower[1]; j <= upper[1]; j++) {
+        for (let i = lower[0]; i <= upper[0]; i++) {
+          const dx = affine[0] * i + affine[1] * j + affine[2] * k + affine[3] - cx;
+          const dy = affine[4] * i + affine[5] * j + affine[6] * k + affine[7] - cy;
+          const dz = affine[8] * i + affine[9] * j + affine[10] * k + affine[11] - cz;
+          if (dx * dx + dy * dy + dz * dz > r2) continue;
+          totalVoxels++;
+          bins[labelAt(i, j, k)]++;
+        }
+      }
+    }
+  }
+
+  const overlaps = [];
+  const centerNetwork = definition.networks.find(network => network.id === centerLabelId);
+  for (const { id, name_en, name_zh, short_en, short_zh, color } of definition.networks) {
+    const voxels = bins[id];
+    if (!voxels) continue;
+    overlaps.push({
+      id, name_en, name_zh, short_en, short_zh, color, voxels, fraction: voxels / totalVoxels,
+    });
+  }
+  overlaps.sort((left, right) => right.fraction - left.fraction || left.id - right.id);
+  const coveredVoxels = totalVoxels - bins[0];
+  return {
+    scheme: key,
+    name: definition.name,
+    scope: definition.scope,
+    centerLabelId,
+    centerNetwork: centerNetwork ? { ...centerNetwork } : null,
+    totalVoxels,
+    coveredVoxels,
+    coveredFraction: totalVoxels ? coveredVoxels / totalVoxels : 0,
+    unmappedVoxels: bins[0],
+    unmappedFraction: totalVoxels ? bins[0] / totalVoxels : 1,
+    overlaps,
+  };
+}
+
+/** Decode an MNI152 sphere directly in millimetres, without rounding literature peaks. */
+export function analyzeCoordinateSphere({
+  xyz,
+  radiusMm = 6,
+  index,
+  manifest,
+  bib = null,
+  networkVolumes = null,
+  yeo7 = null,
+  yeo17 = null,
+  schemes = ['yeo7', 'yeo17'],
+}) {
+  const startedMs = performance.now();
+  validateCoordinateSphere(xyz, radiusMm);
+  const { roiBits, coordHits } = scanSphereStudies(index, xyz, radiusMm);
+  const { status, nRoi, rankings } = rankRoiConcepts(roiBits, index, manifest, bib, new Map());
+  const topStudies = bib ? priorityStudies(roiBits, bib, manifest.concepts, index) : [];
+  const significantCount = rankings.filter(row => row.positive_q_below_alpha_both_tests).length;
+  const volumes = networkVolumes ?? { yeo7, yeo17 };
+  const networks = {};
+  for (const key of new Set(schemes)) {
+    const definition = manifest.network_references?.[key];
+    if (!definition?.networks || !volumes[key]) continue;
+    networks[key] = sampleSphereNetwork(key, definition, volumes[key], xyz, radiusMm);
+  }
+  const { profile } = manifest;
+  return {
+    schema_version: 1,
+    kind: '3d-brain-coordinate-sphere',
+    xyz: [...xyz],
+    radiusMm,
+    elapsedMs: performance.now() - startedMs,
+    functional: {
+      status,
+      roiStudies: nRoi,
+      coordHits,
+      backgroundStudies: index.studyCount,
+      alpha: profile.alpha,
+      lowPower: nRoi < 15,
+      significantCount,
+      rankings,
+      topStudies,
+    },
+    networks,
+    provenance: {
+      database: profile.database,
+      database_version: profile.database_version,
+      corpus_identity: profile.corpus_identity,
+      profile_signature: profile.signature,
+      coordinate_space: 'MNI152',
+      selection_rule: 'Euclidean distance from peak to centre in mm, including the boundary.',
+      network_denominator: 'All sphere voxel centres, including unassigned and out-of-field.',
+      fdr_scope: 'Within this sphere, separately for Pearson and Fisher tests.',
+      evidence_scope: 'Study-level association. Peaks and concepts may span different tasks.',
+    },
   };
 }
 
@@ -641,7 +977,6 @@ export async function runBrowserAnalysis({
   onProgress({ phase: 'coordinates', completed: 0, total: 1, message: '正在将 512,379 个文献坐标映射到图谱体素…' });
 
   const N = index.studyCount;
-  const C = index.conceptCount;
   const words = index.bitsetWords;
   const roiBitsets = Array.from({ length: R }, () => new Uint32Array(words));
   const roiCoordCounts = new Uint32Array(R);
@@ -717,9 +1052,6 @@ export async function runBrowserAnalysis({
   // Phase 3: Contingency tables, Pearson chi-square, exact Fisher, within-ROI & atlas-wide BH FDR
   checkCancel();
   const alpha = manifest.profile.alpha;
-  const concepts = manifest.concepts;
-  const conceptBitsets = index.conceptBitsets;
-  const logFact = buildLogFactorialTable(N);
   const fisherCache = new Map();
 
   const functionalRegions = {};
@@ -739,138 +1071,10 @@ export async function runBrowserAnalysis({
 
     const lid = regionIds[r];
     const key = `label:${lid}`;
-    const rBits = roiBitsets[r];
-    let nRoi = 0;
-    for (let w = 0; w < words; w++) nRoi += popcount32(rBits[w]);
-    const nBg = N - nRoi;
-
-    let status;
-    let rankings;
-    if (nRoi === 0) {
-      status = 'no_roi_studies';
-      rankings = [];
-    } else if (nRoi === N) {
-      status = 'no_unselected_studies';
-      rankings = [];
-    } else {
-      status = 'ok';
-      const rows = new Array(C);
-      const pAssocList = new Float64Array(C);
-      const pFisherList = new Float64Array(C);
-
-      for (let c = 0; c < C; c++) {
-        const cOff = c * words;
-        let a = 0;
-        for (let w = 0; w < words; w++) {
-          const hit = rBits[w] & conceptBitsets[cOff + w];
-          if (hit !== 0) a += popcount32(hit);
-        }
-        const totalTerm = concepts[c].total_studies;
-        const b = nRoi - a;
-        const cVal = totalTerm - a;
-        const d = nBg - cVal;
-
-        // Pearson chi-square without Yates correction (df = 1)
-        const e00 = (nRoi * totalTerm) / N;
-        const e01 = (nRoi * (N - totalTerm)) / N;
-        const e10 = (nBg * totalTerm) / N;
-        const e11 = (nBg * (N - totalTerm)) / N;
-        const chi2 =
-          ((a - e00) * (a - e00)) / e00 +
-          ((b - e01) * (b - e01)) / e01 +
-          ((cVal - e10) * (cVal - e10)) / e10 +
-          ((d - e11) * (d - e11)) / e11;
-
-        const pRaw = erfc(Math.sqrt(chi2 * 0.5));
-        const fracRoi = a / nRoi;
-        const fracBg = cVal / nBg;
-        const sign = fracRoi > fracBg ? 1 : fracRoi < fracBg ? -1 : 0;
-        const zRaw = twoSidedZFromP(pRaw, sign);
-        const orHa = ((a + 0.5) * (d + 0.5)) / ((b + 0.5) * (cVal + 0.5));
-        const minExp = Math.min(e00, e01, e10, e11);
-
-        const cacheKey = `${a},${b},${cVal},${d}`;
-        let pFisher = fisherCache.get(cacheKey);
-        if (pFisher === undefined) {
-          pFisher = fisherExactTwoSided(a, b, cVal, d, logFact);
-          fisherCache.set(cacheKey, pFisher);
-        }
-
-        pAssocList[c] = pRaw;
-        pFisherList[c] = pFisher;
-
-        // Extract top 3 supporting studies directly via priority-sorted bitset!
-        const examples = [];
-        if (a > 0 && bib) {
-          for (let w = 0; w < words && examples.length < 3; w++) {
-            let hit = (rBits[w] & conceptBitsets[cOff + w]) >>> 0;
-            while (hit !== 0 && examples.length < 3) {
-              const lsb = (hit & -hit) >>> 0;
-              const bitIdx = 31 - Math.clz32(lsb);
-              const studyIdx = (w << 5) + bitIdx;
-              const bibRow = bib.byStudy[studyIdx];
-              if (bibRow) examples.push(hydrateStudyExample(bibRow, c, bib.vocab));
-              hit = (hit ^ lsb) >>> 0;
-            }
-          }
-        }
-
-        rows[c] = {
-          rank: 0,
-          concept_id: concepts[c].id,
-          concept_name: concepts[c].name,
-          name_zh: concepts[c].name_zh,
-          z_association_raw: zRaw,
-          p_association_raw: pRaw,
-          q_association_bh: 1,
-          z_association_bh: 0,
-          p_fisher_two_sided: pFisher,
-          q_fisher_bh: 1,
-          roi_term_studies: a,
-          roi_nonterm_studies: b,
-          background_term_studies: cVal,
-          background_nonterm_studies: d,
-          total_term_studies: totalTerm,
-          roi_total_studies: nRoi,
-          unselected_total_studies: nBg,
-          term_fraction_in_roi: fracRoi,
-          term_fraction_in_unselected: fracBg,
-          odds_ratio_haldane_anscombe: orHa,
-          smallest_expected_cell: minExp,
-          pearson_expected_cell_below_5: minExp < 5,
-          positive_association: zRaw > 0,
-          positive_q_below_alpha_both_tests: false,
-          q_association_atlas_bh: 1,
-          q_fisher_atlas_bh: 1,
-          positive_q_below_alpha_atlas_both_tests: false,
-          supporting_examples: examples,
-          _sign: sign,
-        };
-      }
-
-      const qAssoc = benjaminiHochberg(pAssocList);
-      const qFisher = benjaminiHochberg(pFisherList);
-      for (let c = 0; c < C; c++) {
-        const row = rows[c];
-        row.q_association_bh = qAssoc[c];
-        row.q_fisher_bh = qFisher[c];
-        row.z_association_bh = twoSidedZFromP(qAssoc[c], row._sign);
-        row.positive_q_below_alpha_both_tests = Boolean(
-          row.positive_association && qAssoc[c] < alpha && qFisher[c] < alpha
-        );
-        delete row._sign;
-      }
-
-      rows.sort((x, y) =>
-        y.z_association_raw - x.z_association_raw ||
-        (x.concept_name < y.concept_name ? -1 : x.concept_name > y.concept_name ? 1 : 0)
-      );
-      for (let i = 0; i < C; i++) {
-        rows[i].rank = i + 1;
-        allRows.push(rows[i]);
-      }
-      rankings = rows;
-    }
+    const { status, nRoi, rankings } = rankRoiConcepts(
+      roiBitsets[r], index, manifest, bib, fisherCache
+    );
+    allRows.push(...rankings);
 
     const netReg = networkRegions[key];
     functionalRegions[key] = {

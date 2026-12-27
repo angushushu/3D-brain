@@ -586,7 +586,7 @@
       }
     }
     if (memo && memo.trim()) parts.push(` — ${escapeHtml(memo.trim())}`);
-    parts.push(` (<a href="${escapeHtml(shareUrl)}">${en ? 'Open in 3D_brain' : '在 3D_brain 中查看'}</a>)`);
+    parts.push(` (<a href="${escapeHtml(shareUrl)}">${en ? 'Open in CereLocus' : '在 CereLocus 中查看'}</a>)`);
     return `<li>${parts.join('')}</li>`;
   }
 
