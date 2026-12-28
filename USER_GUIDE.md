@@ -3,7 +3,6 @@
 # CereLocus User Guide (formerly 3D_brain)
 
 [Open CereLocus](https://cerelocus.pages.dev/) ·
-[CereLocus Studio](https://cerelocus.pages.dev/studio/) ·
 [Atlas Verification](https://cerelocus.pages.dev/verify.html) ·
 [Technical Pipeline](https://cerelocus.pages.dev/pipeline.html)
 
@@ -14,7 +13,7 @@ right mouse button to pan. Hover over a region to preview it, or click to pin it
 
 | Area | Controls |
 | --- | --- |
-| Top bar | Left: **CereLocus** brand badge. Center: **Global Brain Search** (`/`, `Ctrl+K`, or `Cmd+K`) for region names, abbreviations, or MNI152 coordinates. Right: **Reset View**, **Download** (desktop PWA, Zotero plugin v1.1.7, email updates), **Language (`EN / 中文`)**, **Display Settings**, **Export**, and **More (`⋯`)** (Import, Animal Edition, CereLocus Studio, Sound, Help, Feedback). |
+| Top bar | Left: **CereLocus** brand badge. Center: **Global Brain Search** (`/`, `Ctrl+K`, or `Cmd+K`) for region names, abbreviations, or MNI152 coordinates. Right: **Reset View**, **Download** (desktop PWA, Zotero plugin v1.1.7, email updates), **Language (`EN / 中文`)**, **Display Settings**, **Export**, and **More (`⋯`)** (Import, Animal Edition, Sound, Help, Feedback). |
 | Top-center stage pill | Context-aware 3D view controls: **Solid / Translucent / Subcortex** in Regions mode; **Glass brain / Fibers only** for HCP-1065 tracts; **Solid / Translucent \| X / Y / Z axis** in Coordinates mode; and **Solid / Translucent / Subcortex \| Pial / Inflated / Flat** in Brain Maps mode. |
 | Bottom 3-lens dock | Switch between the three primary workflows: **Regions** (with an integrated upward atlas switcher), **Coordinates**, and **Brain Maps**. |
 | Right slice drawer | Synchronized axial, coronal, and sagittal voxel slices with an **MNI152 T1w underlay** toggle. Open or close via **Display Settings → Common Views → 3-Plane Voxel Slices** or the **×** button. |
@@ -82,15 +81,6 @@ right mouse button to pan. Hover over a region to preview it, or click to pin it
   or isolate selected regions.
 - **Display Settings → Mesh & Smoothing** — Tune voxel/surface smoothing or mesh simplification
   for rendering only (slice labels and volume measurements always use the original atlas).
-
-## CereLocus Studio (publication figures)
-
-Open **[CereLocus Studio](https://cerelocus.pages.dev/studio/)** from **More (`⋯`)** or directly
-by URL to compose journal-ready figures in four layouts: **3D Cortical Multi-View**, **Cortical
-Flatmap**, **MNI152 T1w Multi-Slices**, and **2D/3D Glass-Brain Connectomes**. Import CSV/TSV
-tables, NIfTI volumes, or `.node`/`.edge` matrices, apply dual significance encoding
-(opacity + contour), verify colorblind safety, and export editable **Vector SVG** or
-**300 / 600 DPI PNG**.
 
 ## Import, export, and verify files
 

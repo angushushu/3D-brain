@@ -2,10 +2,9 @@
 
 # CereLocus（原名 3D_brain）
 
-在浏览器本地运行的三维脑图谱、MNI152 坐标探针与多模态全脑图工作台。无需安装、文件零上传，即可在三维视图中查看脑区边界与 MNI152 T1w 三向切片联动、进行文献功能解码，并借助 **CereLocus Studio** 直接排版导出科研级矢量脑图。
+在浏览器本地运行的三维脑图谱、MNI152 坐标探针与多模态全脑图工作台。无需安装、文件零上传，即可在三维视图中查看脑区边界、联动 MNI152 T1w 三向切片并进行文献功能解码。
 
 [在线应用](https://cerelocus.pages.dev/) ·
-[CereLocus Studio 出图](https://cerelocus.pages.dev/studio/) ·
 [动物脑版](https://cerelocus.pages.dev/animal/) ·
 [图谱核验](https://cerelocus.pages.dev/verify.html) ·
 [技术流程](https://cerelocus.pages.dev/pipeline.html) ·
@@ -29,7 +28,6 @@
 
 ## 科研工作流扩展
 
-- **[CereLocus Studio](https://cerelocus.pages.dev/studio/)** — 纯浏览器科研脑图出版工作台，覆盖 3D 多视角皮层图、皮层展开图、MNI152 T1w 多片层与 2D/3D 玻璃脑连接组；支持 CSV/TSV、NIfTI、`.node`/`.edge` 导入、显著性双编码，以及可编辑矢量 SVG 与 300/600 DPI PNG 导出。
 - **[动物脑版](https://cerelocus.pages.dev/animal/)** — 内置小鼠 **Allen CCFv3**（Bregma 立体定位坐标）与猕猴 **NMT v2.1**（EBZ 坐标）三维图谱及三向切片。
 - **[CereLocus for Zotero v1.1.7](./zotero-plugin/README.zh-CN.md)** — Zotero 7–11 伴侣插件，在 PDF 中划选脑区名或坐标即可在侧栏三维定位，并将结果连同原页回链写入 Zotero 笔记。
 - **本地分析与离线客户端** — 支持本地导入自定义 NIfTI、GIfTI、CIFTI 文件并在浏览器端完成计算（零上传）；可一键安装为支持离线使用的桌面 PWA 应用。
@@ -44,22 +42,16 @@
 | --- | --- |
 | ![选中 X 轴自动正交对齐的三维坐标探针与球内解码][probe] | ![平滑脑回玻璃脑内的 HCP-1065 46 束白质纤维][tracts] |
 
-| CereLocus Studio 多视角科研出图工作台 | 动物脑版（小鼠 Allen CCFv3 立体定位） |
+| AAL3 脑区拆解视图 | 动物脑版（小鼠 Allen CCFv3 立体定位） |
 | --- | --- |
-| ![CereLocus Studio 多视角皮层图与双编码图例][studio] | ![小鼠 Allen CCFv3 海马 CA3 定位与三向切片][animal] |
-
-| AAL3 脑区拆解视图 | 图谱来源与 MRIcroGL 四视角对照 |
-| --- | --- |
-| ![AAL3 脑区拆解视图][exploded] | ![CereLocus 与 MRIcroGL 渲染实拍对照][verify] |
+| ![AAL3 脑区拆解视图][exploded] | ![小鼠 Allen CCFv3 海马 CA3 定位与三向切片][animal] |
 
 [heatmap]: ./assets/screenshots/04-functional-heatmap.png
 [flatmap]: ./assets/screenshots/07-brain-maps-flatmap.png
 [probe]: ./assets/screenshots/08-coordinate-probe-3d.png
 [tracts]: ./assets/screenshots/03-hcp1065-white-matter.png
-[studio]: ./assets/screenshots/09-studio-figures.png
-[animal]: ./assets/screenshots/05-animal-brain.png
 [exploded]: ./assets/screenshots/02-exploded-view.png
-[verify]: ./assets/screenshots/06-verify-comparison.png
+[animal]: ./assets/screenshots/05-animal-brain.png
 
 ## 快速开始
 
@@ -68,7 +60,7 @@
 | 命令 | 用途 |
 | --- | --- |
 | `npm start` | 在 `http://127.0.0.1:4173` 启动本地服务器。 |
-| `npm run build` | 构建主站、Studio 与离线单文件版。 |
+| `npm run build` | 构建网站与离线单文件版。 |
 | `npm test` | 运行全量自动化测试。 |
 | `npm run build:zotero` | 打包 Zotero 插件（`.xpi`）并刷新更新源。 |
 

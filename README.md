@@ -4,11 +4,10 @@
 
 An interactive 3D brain atlas, MNI152 coordinate probe, and multimodal cortical brain-maps
 workbench running directly in your browser. Inspect anatomical boundaries, link 3D selections to
-MNI152 T1w axial, coronal, and sagittal slices, decode coordinates against neuroimaging literature,
-and compose publication-ready figures locally without uploading your data.
+MNI152 T1w axial, coronal, and sagittal slices, and decode coordinates against neuroimaging
+literature locally without uploading your data.
 
 [Live Web App](https://cerelocus.pages.dev/) ·
-[CereLocus Studio](https://cerelocus.pages.dev/studio/) ·
 [Animal Edition](https://cerelocus.pages.dev/animal/) ·
 [Atlas Verification](https://cerelocus.pages.dev/verify.html) ·
 [Technical Pipeline](https://cerelocus.pages.dev/pipeline.html) ·
@@ -46,10 +45,6 @@ and compose publication-ready figures locally without uploading your data.
 
 ## Scientific workflow extensions
 
-- **[CereLocus Studio](https://cerelocus.pages.dev/studio/)** — Browser-based figure studio for 3D
-  multi-view cortical maps, flatmaps, MNI152 T1w multi-slices, and 2D/3D glass-brain connectomes.
-  Import CSV/TSV, NIfTI, or `.node`/`.edge` files, apply dual significance encoding, and export
-  editable vector SVG or 300/600 DPI PNGs.
 - **[Animal Edition](https://cerelocus.pages.dev/animal/)** — Mouse **Allen CCFv3** (Bregma) and
   macaque **NMT v2.1** (EBZ) stereotaxic 3D atlases with synchronized three-plane slices.
 - **[CereLocus for Zotero v1.1.7](./zotero-plugin/README.md)** — Companion plugin for Zotero 7–11
@@ -68,22 +63,16 @@ and compose publication-ready figures locally without uploading your data.
 | --- | --- |
 | ![3D coordinate probe with cobalt X-axis lock and sphere decoding][probe] | ![46 HCP-1065 white-matter tracts in smooth gyral glass brain][tracts] |
 
-| CereLocus Studio publication figure composer | Animal edition (Mouse Allen CCFv3) |
+| Exploded AAL3 anatomical view | Animal edition (Mouse Allen CCFv3) |
 | --- | --- |
-| ![CereLocus Studio multi-view cortical figure layout][studio] | ![Mouse Allen CCFv3 hippocampus lookup and slices][animal] |
-
-| Exploded AAL3 anatomical view | Atlas provenance & MRIcroGL verification |
-| --- | --- |
-| ![Exploded AAL3 brain regions][exploded] | ![CereLocus vs MRIcroGL four-view comparison][verify] |
+| ![Exploded AAL3 brain regions][exploded] | ![Mouse Allen CCFv3 hippocampus lookup and slices][animal] |
 
 [heatmap]: ./assets/screenshots/04-functional-heatmap.png
 [flatmap]: ./assets/screenshots/07-brain-maps-flatmap.png
 [probe]: ./assets/screenshots/08-coordinate-probe-3d.png
 [tracts]: ./assets/screenshots/03-hcp1065-white-matter.png
-[studio]: ./assets/screenshots/09-studio-figures.png
-[animal]: ./assets/screenshots/05-animal-brain.png
 [exploded]: ./assets/screenshots/02-exploded-view.png
-[verify]: ./assets/screenshots/06-verify-comparison.png
+[animal]: ./assets/screenshots/05-animal-brain.png
 
 ## Quick start
 
@@ -92,7 +81,7 @@ With Node.js 22 or later installed, run `npm ci` once, then use the command you 
 | Command | Result |
 | --- | --- |
 | `npm start` | Start the local server at `http://127.0.0.1:4173`. |
-| `npm run build` | Build the website, Studio, and offline edition. |
+| `npm run build` | Build the website and offline edition. |
 | `npm test` | Run the automated test suite. |
 | `npm run build:zotero` | Package the Zotero plugin (`.xpi`) and refresh its update feed. |
 

@@ -221,27 +221,6 @@ async function checkHeatmapSlices(page) {
   await showLandmark(page);
 }
 
-async function showStudio(page) {
-  // Studio initializes with a demo. Wait for the template before requesting a fresh render.
-  const sheet = page.locator('#svgHost svg');
-  await sheet.waitFor();
-  const firstRender = await sheet.elementHandle();
-  await page.locator('#demoMenuBtn').click();
-  await page.locator('[data-demo="schaefer_clean"]').click();
-  await page.waitForFunction(previous => !previous.isConnected, firstRender);
-  await page.locator('#paperLoading').waitFor({ state: 'hidden' });
-  await page.locator('#toast').waitFor({ state: 'hidden' });
-  await sheet.locator('#layer-colorbar').waitFor();
-  assert.match(await page.locator('#topStatusText').innerText(), /Schaefer 100.*100\/100/);
-  const views = sheet.locator('image[id^="view-"]');
-  assert.equal(await views.count(), 4);
-  await views.evaluateAll(images => Promise.all(images.map(view => {
-    const image = new Image();
-    image.src = view.href.baseVal;
-    return image.decode();
-  })));
-}
-
 async function showProbe(page) {
   await page.locator('#lensProbe[aria-pressed="true"]').waitFor();
   await page.locator('.coord-sphere-decode').getByText(/项研究/).first().waitFor();
@@ -371,7 +350,6 @@ const scenes = [
   ['05-animal-brain', mouse, showAnimal, { width: 1600, height: 960 }],
   ['07-brain-maps-flatmap', harvardOxford + '&map=pet_5ht2a', showFlatmap],
   ['08-coordinate-probe-3d', harvardOxford + '&coord=-42,18,28', showProbe],
-  ['09-studio-figures', '/studio/', showStudio],
 ];
 
 const checks = [
@@ -450,16 +428,14 @@ async function capture(browser, origin, [name, path, prepare, viewport = desktop
       localStorage.setItem('3d-brain-slice-underlay-v1', 't1w');
     });
     await page.goto(origin + path, { waitUntil: 'domcontentloaded' });
-    if (prepare !== showStudio) {
-      await page.waitForFunction(() => {
-        const state = window.brainDebug?.state;
-        return document.body.dataset.ready === 'true' && state?.meshes && !state.smoothingBusy;
-      }, null, { timeout: 90000 });
-      await page.locator('.brand-logo').evaluate(image => image.decode());
-    }
+    await page.waitForFunction(() => {
+      const state = window.brainDebug?.state;
+      return document.body.dataset.ready === 'true' && state?.meshes && !state.smoothingBusy;
+    }, null, { timeout: 90000 });
+    await page.locator('.brand-logo').evaluate(image => image.decode());
     await prepare(page);
     await page.mouse.move(1, 1);
-    if (prepare !== showStudio) await frameScene(page);
+    await frameScene(page);
     await page.locator('#toast').waitFor({ state: 'hidden' });
     await page.evaluate(async () => {
       await document.fonts.ready;
