@@ -307,7 +307,10 @@ async function writeDocsWebBundle(appJs, animalCatalog = []) {
     '/downloads/*.xpi',
     '  Cache-Control: public, max-age=0, must-revalidate',
     '',
-    '/downloads/*',
+    '/downloads/*.html',
+    '  Cache-Control: public, max-age=300',
+    '',
+    '/downloads/verify-sampling-manifest.json',
     '  Cache-Control: public, max-age=300',
     '',
   ].join('\n'));
@@ -325,7 +328,10 @@ async function writeDocsWebBundle(appJs, animalCatalog = []) {
     const animalScript = buildAnimalEditionScript(animalCatalog, '../');
     const animalHtml = template
       .replace(/<title>[\s\S]*?<\/title>/, '<title>CereLocus 动物脑 — 免费在线 3D 小鼠与猕猴脑图谱</title>')
-      .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://3d-brain.pages.dev/animal/">')
+      .replace(
+        /<link rel="canonical" href="[^"]*">/,
+        '<link rel="canonical" href="https://cerelocus.pages.dev/animal/">',
+      )
       .replace('<!--__WEB_HEAD__-->', () => ANIMAL_WEB_HEAD_TAGS)
       .replace('<style>/*__STYLE__*/</style>', () => `<link rel="stylesheet" href="../assets/${cssFile}">`)
       .replace('<script>/*__APP__*/</script>', () => `${animalScript}<script src="../assets/${jsFile}"></script>`)
@@ -474,6 +480,7 @@ await cp('public/surface','dist/surface',{recursive:true});
 await copyReadableTree('public/icons','dist/icons');
 await cp('public/manifest.webmanifest', 'dist/manifest.webmanifest');
 await cp('public/opensearch.xml', 'dist/opensearch.xml');
+await cp('public/og-preview.png', 'dist/og-preview.png');
 await cp('public/share-hero-g2b.webp', 'dist/share-hero-g2b.webp');
 await cp('public/analysis','dist/analysis',{recursive:true});
 if (existsSync('public/multimodal')) {

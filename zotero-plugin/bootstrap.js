@@ -2,7 +2,7 @@
 
 var ThreeDBrainPlugin = {
   id: '3d-brain@3d-brain.pages.dev',
-  version: '1.1.6',
+  version: '1.1.7',
   rootURI: '',
   chromeHandle: null,
   BrainQuery: null,
@@ -794,7 +794,7 @@ var ThreeDBrainPlugin = {
   },
 
   navigateXulBrowser(browser, url) {
-    const allowedPrefix = 'https://sonia1maslova.github.io/3D-brain/';
+    const allowedPrefix = 'https://cerelocus.pages.dev/';
     const rawUrl = String(url || '');
     const candidatePath = rawUrl.startsWith(allowedPrefix)
       ? rawUrl.slice(allowedPrefix.length)
@@ -805,20 +805,20 @@ var ThreeDBrainPlugin = {
         ? Services.scriptSecurityManager.createNullPrincipal({})
         : Services.scriptSecurityManager.getSystemPrincipal();
       if (typeof browser.fixupAndLoadURIString === 'function') {
-        browser.fixupAndLoadURIString(`https://sonia1maslova.github.io/3D-brain/${safePath}`, {
+        browser.fixupAndLoadURIString(`https://cerelocus.pages.dev/${safePath}`, {
           triggeringPrincipal: principal,
         });
         return;
       }
       if (typeof browser.loadURI === 'function') {
         browser.loadURI(
-          Services.io.newURI(`https://sonia1maslova.github.io/3D-brain/${safePath}`),
+          Services.io.newURI(`https://cerelocus.pages.dev/${safePath}`),
           { triggeringPrincipal: principal },
         );
         return;
       }
     } catch { /* fallback below */ }
-    browser.setAttribute('src', `https://sonia1maslova.github.io/3D-brain/${safePath}`);
+    browser.setAttribute('src', `https://cerelocus.pages.dev/${safePath}`);
   },
 
   registerItemPaneSection() {

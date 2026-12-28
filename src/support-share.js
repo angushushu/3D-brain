@@ -1,7 +1,7 @@
 import { encodeQrV3M } from './qr-v3.js';
 import { UI_STRINGS } from './i18n.js';
 
-export const CANONICAL_SITE_URL = 'https://3d-brain.pages.dev/';
+export const CANONICAL_SITE_URL = 'https://cerelocus.pages.dev/';
 export const CANONICAL_GITHUB_URL = 'https://github.com/sonia1maslova/3D-brain';
 export const ZOTERO_PLUGIN_URLS = Object.freeze({
   zh: 'https://zotero-chinese.github.io/plugins/sonia1maslova/3D-brain',
@@ -343,7 +343,7 @@ export async function renderShareCardCanvas({
   ctx.textBaseline = 'top';
   ctx.font = `700 26px ${MONO_STACK}`;
   ctx.fillStyle = '#0f172a';
-  ctx.fillText('3d-brain.pages.dev', leftX, footY + 34);
+  ctx.fillText('cerelocus.pages.dev', leftX, footY + 34);
 
   ctx.font = `500 ${isEn ? 16 : 17}px ${FONT_STACK}`;
   ctx.fillStyle = '#475569';

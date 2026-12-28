@@ -2,9 +2,9 @@
 
 # CereLocus User Guide (formerly 3D_brain)
 
-[Open the app](https://3d-brain.pages.dev/) ·
-[Atlas verification](https://3d-brain.pages.dev/verify.html) ·
-[Technical pipeline](https://3d-brain.pages.dev/pipeline.html)
+[Open the app](https://cerelocus.pages.dev/) ·
+[Atlas verification](https://cerelocus.pages.dev/verify.html) ·
+[Technical pipeline](https://cerelocus.pages.dev/pipeline.html)
 
 ## Find your way around
 
@@ -45,10 +45,10 @@ With a voxel atlas in **Volume** mode, turn on **Display → Common Views → 3-
 ## Desktop app, Zotero, and email updates
 
 - **Download → Desktop Client.** Install the web app (PWA) in a supported browser. Open the atlases you need while online so cached data are available offline.
-- **Download → Zotero Plugin.** Use [v1.1.6 for Zotero 7–11](./zotero-plugin/README.md) to look up PDF selections and save notes linked to the PDF page. Installation options include Zotero Plugins Atlas and the Zotero Chinese Plugin Store.
+- **Download → Zotero Plugin.** Use [v1.1.7 for Zotero 7–11](./zotero-plugin/README.md) to look up PDF selections and save notes linked to the PDF page. Installation options include Zotero Plugins Atlas and the Zotero Chinese Plugin Store.
 - **Download → Email updates & selected Q&A.** Where available, subscribe for new-atlas announcements and selected research Q&A. You can unsubscribe from any update email.
 
 ## White matter and animal atlases
 
 - Choose **HCP-1065** in the atlas selector to view 46 white-matter streamline bundles inside a translucent brain outline.
-- Open **Animals** or the [animal edition](https://3d-brain.pages.dev/animal/) for mouse Allen CCFv3 (Bregma coordinates) and macaque NMT v2.1 (EBZ coordinates).
+- Open **Animals** or the [animal edition](https://cerelocus.pages.dev/animal/) for mouse Allen CCFv3 (Bregma coordinates) and macaque NMT v2.1 (EBZ coordinates).

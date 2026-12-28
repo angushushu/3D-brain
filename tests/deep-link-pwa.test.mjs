@@ -111,36 +111,36 @@ test('chooseInitialAtlasId prefers URL param over stored preference over fallbac
 test('buildShareUrl generates compact permalinks for coordinates, regions, surfaces, and offline file://', () => {
   assert.equal(
     buildShareUrl({
-      locationHref: 'https://3d-brain.pages.dev/?lang=en&foo=bar',
+      locationHref: 'https://cerelocus.pages.dev/?lang=en&foo=bar',
       mode: 'volume',
       atlasId: 'aal3',
       coordinate: [-42.04, 18.0, 24.16],
       lang: 'en',
     }),
-    'https://3d-brain.pages.dev/?atlas=aal3&mni=-42,18,24.2&lang=en',
+    'https://cerelocus.pages.dev/?atlas=aal3&mni=-42,18,24.2&lang=en',
   );
 
   assert.equal(
     buildShareUrl({
-      locationHref: 'https://3d-brain.pages.dev/',
+      locationHref: 'https://cerelocus.pages.dev/',
       mode: 'volume',
       atlasId: 'brainnetome246',
       regionId: 105,
       lang: 'zh',
     }),
-    'https://3d-brain.pages.dev/?atlas=brainnetome246&region=105',
+    'https://cerelocus.pages.dev/?atlas=brainnetome246&region=105',
   );
 
   assert.equal(
     buildShareUrl({
-      locationHref: 'https://3d-brain.pages.dev/',
+      locationHref: 'https://cerelocus.pages.dev/',
       mode: 'volume',
       atlasId: 'aal3',
       regionId: 41,
       regionIds: [41, 42],
       lang: 'zh',
     }),
-    'https://3d-brain.pages.dev/?atlas=aal3&region=41,42',
+    'https://cerelocus.pages.dev/?atlas=aal3&region=41,42',
   );
 
   assert.equal(
@@ -150,8 +150,9 @@ test('buildShareUrl generates compact permalinks for coordinates, regions, surfa
       regionId: 12,
       lang: 'zh',
     }),
-    `${CANONICAL_APP_URL}?mode=surface&region=12`,
+    'https://cerelocus.pages.dev/?mode=surface&region=12',
   );
+  assert.equal(CANONICAL_APP_URL, 'https://cerelocus.pages.dev/');
 });
 
 test('PWA helpers detect standalone mode, SW origin eligibility, and handle beforeinstallprompt + launchQueue', async () => {
@@ -159,7 +160,7 @@ test('PWA helpers detect standalone mode, SW origin eligibility, and handle befo
   assert.equal(isStandaloneMode({ navigator: { standalone: true } }), true);
   assert.equal(isStandaloneMode({ matchMedia: () => ({ matches: false }) }), false);
 
-  assert.equal(isSwSupportedOrigin({ protocol: 'https:', hostname: '3d-brain.pages.dev' }), true);
+  assert.equal(isSwSupportedOrigin({ protocol: 'https:', hostname: 'cerelocus.pages.dev' }), true);
   assert.equal(isSwSupportedOrigin({ protocol: 'http:', hostname: '127.0.0.1' }), true);
   assert.equal(isSwSupportedOrigin({ protocol: 'file:', hostname: '' }), false);
 
@@ -193,7 +194,7 @@ test('PWA helpers detect standalone mode, SW origin eligibility, and handle befo
     fileDropOverlay: { hidden: true, setAttribute() {} },
   };
   const fakeWindow = {
-    location: { protocol: 'https:', hostname: '3d-brain.pages.dev' },
+    location: { protocol: 'https:', hostname: 'cerelocus.pages.dev' },
     matchMedia: () => ({ matches: false }),
     navigator: {
       serviceWorker: {
@@ -322,7 +323,7 @@ test('PWA manifest uses standalone display without window-controls-overlay so ti
 test('download requests bypass the service worker even on direct navigation', async () => {
   const source = await readFile(resolve('public/sw.js'), 'utf8');
   const listeners = new Map();
-  const origin = 'https://3d-brain.pages.dev';
+  const origin = 'https://cerelocus.pages.dev';
   const self = {
     location: { origin },
     addEventListener: (event, handler) => listeners.set(event, handler),
@@ -338,7 +339,7 @@ test('download requests bypass the service worker even on direct navigation', as
   }
 });
 
-const atlasUrl = 'https://3d-brain.pages.dev/atlases/brodmann/atlas.json';
+const atlasUrl = 'https://cerelocus.pages.dev/atlases/brodmann/atlas.json';
 const currentDataCache = '3d-brain-data-v2';
 
 function basicResponse(body) {

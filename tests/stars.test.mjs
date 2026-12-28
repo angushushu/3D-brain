@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleStarsRequest } from '../functions/api/stars.js';
 
+const starsEndpoint = 'https://cerelocus.pages.dev/api/stars';
+
 function createMemoryKV(initial = null) {
   let value = initial;
   return {
@@ -17,12 +19,12 @@ test('handleStarsRequest supports KV GET, repeat POST increments, detailed priva
   const now2 = new Date('2026-11-28T04:05:12Z');
   const env = { VISITS_KV: kv, STAR_SALT: 'test-salt' };
 
-  const res0 = await handleStarsRequest(new Request('https://3d-brain.pages.dev/api/stars'), env, fetch, now1);
+  const res0 = await handleStarsRequest(new Request(starsEndpoint), env, fetch, now1);
   assert.equal(res0.status, 200);
   assert.deepEqual(await res0.json(), { ok: true, count: 0, uniqueCount: 0, incremented: false, alreadyStarred: false });
 
   // Device A first star
-  const reqA = new Request('https://3d-brain.pages.dev/api/stars', {
+  const reqA = new Request(starsEndpoint, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.10', 'user-agent': 'Mozilla/5.0' },
     body: JSON.stringify({ clientId: 'device_alpha_0001' }),
@@ -33,7 +35,7 @@ test('handleStarsRequest supports KV GET, repeat POST increments, detailed priva
   assert.doesNotMatch(bodyA, /203\.0\.113\.10|events|device_alpha_0001/);
 
   // Device A clicks again -> repeat star counts too, uniqueCount stays 1
-  const reqA2 = new Request('https://3d-brain.pages.dev/api/stars', {
+  const reqA2 = new Request(starsEndpoint, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.10', 'user-agent': 'Mozilla/5.0' },
     body: JSON.stringify({ clientId: 'device_alpha_0001', repeat: true }),
@@ -42,7 +44,7 @@ test('handleStarsRequest supports KV GET, repeat POST increments, detailed priva
   assert.deepEqual(await resA2.json(), { ok: true, count: 2, uniqueCount: 1, incremented: true, alreadyStarred: true });
 
   // Device B on the SAME Wi-Fi IP -> count 3, uniqueCount 2
-  const reqB = new Request('https://3d-brain.pages.dev/api/stars', {
+  const reqB = new Request(starsEndpoint, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.10', 'user-agent': 'Mozilla/5.0' },
     body: JSON.stringify({ clientId: 'device_bravo_0002' }),
@@ -69,7 +71,7 @@ test('handleStarsRequest enforces per-IP hourly burst cap (60) and ignores crawl
   const env = { VISITS_KV: kv, STAR_SALT: 'test-salt' };
 
   // Crawler POST does not increment
-  const botRes = await handleStarsRequest(new Request('https://3d-brain.pages.dev/api/stars', {
+  const botRes = await handleStarsRequest(new Request(starsEndpoint, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'user-agent': 'Googlebot/2.1' },
     body: JSON.stringify({ clientId: 'bot_client_123456' }),
@@ -77,7 +79,7 @@ test('handleStarsRequest enforces per-IP hourly burst cap (60) and ignores crawl
   assert.deepEqual(await botRes.json(), { ok: true, count: 0, uniqueCount: 0, incremented: false, alreadyStarred: false });
 
   for (let i = 1; i <= 61; i++) {
-    const res = await handleStarsRequest(new Request('https://3d-brain.pages.dev/api/stars', {
+    const res = await handleStarsRequest(new Request(starsEndpoint, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'cf-connecting-ip': '198.51.100.7', 'user-agent': 'Mozilla/5.0' },
       body: JSON.stringify({ clientId: `lab_pc_client_${String(i).padStart(4, '0')}` }),
@@ -119,7 +121,7 @@ test('handleStarsRequest falls back to private closed GitHub stats issue with de
     FEEDBACK_GITHUB_TOKEN: 'mock-token',
     FEEDBACK_GITHUB_REPO: 'owner/private-repo',
   };
-  const postRes = await handleStarsRequest(new Request('https://3d-brain.pages.dev/api/stars', {
+  const postRes = await handleStarsRequest(new Request(starsEndpoint, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.55', 'user-agent': 'Mozilla/5.0' },
     body: JSON.stringify({ clientId: 'gh_fallback_client_1' }),
@@ -132,6 +134,6 @@ test('handleStarsRequest falls back to private closed GitHub stats issue with de
   assert.match(issueBody, /`203\.0\.113\.55`/);
   assert.match(issueBody, /首次点星/);
 
-  const getRes = await handleStarsRequest(new Request('https://3d-brain.pages.dev/api/stars'), env, fakeFetch);
+  const getRes = await handleStarsRequest(new Request(starsEndpoint), env, fakeFetch);
   assert.deepEqual(await getRes.json(), { ok: true, count: 1, uniqueCount: 1, incremented: false, alreadyStarred: false });
 });

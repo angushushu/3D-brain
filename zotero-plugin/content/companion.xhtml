@@ -537,7 +537,7 @@
       const args = (window.arguments && window.arguments[0]) || {};
       const Zotero = args.Zotero || (window.opener && window.opener.Zotero);
       const BrainQuery = args.BrainQuery;
-      const PLUGIN_VERSION = args.pluginVersion || '1.1.6';
+      const PLUGIN_VERSION = args.pluginVersion || '1.1.7';
       const getPreferredHumanAtlas = typeof args.getPreferredHumanAtlas === 'function'
         ? args.getPreferredHumanAtlas
         : () => 'anatomical-mni152';
@@ -819,7 +819,7 @@
 
       function navigateBrowser(url) {
         if (!browserEl) return;
-        const allowedPrefix = 'https://sonia1maslova.github.io/3D-brain/';
+        const allowedPrefix = 'https://cerelocus.pages.dev/';
         const rawUrl = String(url || '');
         const candidatePath = rawUrl.startsWith(allowedPrefix)
           ? rawUrl.slice(allowedPrefix.length)
@@ -832,14 +832,14 @@
               : Services.scriptSecurityManager.getSystemPrincipal();
             if (typeof browserEl.fixupAndLoadURIString === 'function') {
               browserEl.fixupAndLoadURIString(
-                `https://sonia1maslova.github.io/3D-brain/${safePath}`,
+                `https://cerelocus.pages.dev/${safePath}`,
                 { triggeringPrincipal: principal },
               );
               return;
             }
             if (typeof browserEl.loadURI === 'function' && Services.io) {
               browserEl.loadURI(
-                Services.io.newURI(`https://sonia1maslova.github.io/3D-brain/${safePath}`),
+                Services.io.newURI(`https://cerelocus.pages.dev/${safePath}`),
                 { triggeringPrincipal: principal },
               );
               return;
@@ -848,7 +848,7 @@
         } catch (err) {
           Zotero?.debug?.('CereLocus navigate fallback: ' + err);
         }
-        browserEl.setAttribute('src', `https://sonia1maslova.github.io/3D-brain/${safePath}`);
+        browserEl.setAttribute('src', `https://cerelocus.pages.dev/${safePath}`);
       }
 
       function handleBridgeStateFromUrl(spec) {

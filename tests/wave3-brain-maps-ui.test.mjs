@@ -55,12 +55,12 @@ test('deep-link parses and serializes map parameter alongside legacy lenses', ()
   assert.equal(badMap.mapId, null);
 
   const shareUrl = buildShareUrl({
-    locationHref: 'https://3d-brain.pages.dev/',
+    locationHref: 'https://cerelocus.pages.dev/',
     lens: 'maps',
     mapId: 'enigma_scz:ct',
     lang: 'en',
   });
-  assert.equal(shareUrl, 'https://3d-brain.pages.dev/?lens=maps&map=enigma_scz%3Act&lang=en');
+  assert.equal(shareUrl, 'https://cerelocus.pages.dev/?lens=maps&map=enigma_scz%3Act&lang=en');
 });
 
 test('brain map spec parser, serializer and legacy lens routing cover all 8 domains', () => {

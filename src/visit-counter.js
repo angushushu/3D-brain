@@ -2,7 +2,7 @@ import { isGitHubPages } from './hosting.js';
 import { isStandaloneMode } from './pwa.js';
 
 export const VISITS_API_ENDPOINT = '/api/visits';
-export const REMOTE_VISITS_API_ENDPOINT = 'https://3d-brain.pages.dev/api/visits';
+export const REMOTE_VISITS_API_ENDPOINT = 'https://cerelocus.pages.dev/api/visits';
 const OFFICIAL_GH_PAGES_HOST = 'sonia1maslova.github.io';
 const SEEN_DAY_KEY = '3d-brain-seen-day-v1';
 const SESSION_KEY = '3d-brain-visit-day-v1';

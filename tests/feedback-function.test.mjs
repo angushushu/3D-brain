@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { handleFeedbackRequest } from '../functions/api/feedback.js';
 
 function makeReq(body, { method = 'POST', contentType = 'application/json' } = {}) {
-  return new Request('https://3d-brain.pages.dev/api/feedback', {
+  return new Request('https://cerelocus.pages.dev/api/feedback', {
     method,
     headers: contentType ? { 'content-type': contentType } : {},
     body: method === 'POST' ? (typeof body === 'string' ? body : JSON.stringify(body)) : undefined,

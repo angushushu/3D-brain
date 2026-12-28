@@ -86,11 +86,16 @@ test('visits worker increments and reads counts via KV without leaking server me
   const kv = makeKV({ total: 10, days: { '2026-11-27': 3 } });
   const now = new Date('2026-11-27T06:00:00Z'); // 14:00 Beijing
 
-  const res1 = await handleVisitsRequest(new Request('https://3d-brain.pages.dev/api/visits', { method: 'GET' }), { VISITS_KV: kv }, undefined, now);
+  const res1 = await handleVisitsRequest(
+    new Request('https://cerelocus.pages.dev/api/visits', { method: 'GET' }),
+    { VISITS_KV: kv },
+    undefined,
+    now,
+  );
   assert.equal(res1.status, 200);
   assert.deepEqual(await res1.json(), { ok: true, total: 10, today: 3 });
 
-  const res2 = await handleVisitsRequest(new Request('https://3d-brain.pages.dev/api/visits', {
+  const res2 = await handleVisitsRequest(new Request('https://cerelocus.pages.dev/api/visits', {
     method: 'POST',
     headers: { 'User-Agent': 'Mozilla/5.0 Chrome/130' },
   }), { VISITS_KV: kv }, undefined, now);
@@ -100,7 +105,7 @@ test('visits worker increments and reads counts via KV without leaking server me
   assert.deepEqual(JSON.parse(body2), { ok: true, total: 11, today: 4 });
 
   // Search crawler POST does not inflate visit count
-  const resBot = await handleVisitsRequest(new Request('https://3d-brain.pages.dev/api/visits', {
+  const resBot = await handleVisitsRequest(new Request('https://cerelocus.pages.dev/api/visits', {
     method: 'POST',
     headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)' },
   }), { VISITS_KV: kv }, undefined, now);
@@ -126,7 +131,10 @@ test('visits worker falls back to private closed GitHub stats issue when KV is n
   };
 
   const res = await handleVisitsRequest(
-    new Request('https://3d-brain.pages.dev/api/visits', { method: 'POST', headers: { 'User-Agent': 'Mozilla/5.0' } }),
+    new Request('https://cerelocus.pages.dev/api/visits', {
+      method: 'POST',
+      headers: { 'User-Agent': 'Mozilla/5.0' },
+    }),
     { FEEDBACK_GITHUB_TOKEN: 'mock-token', FEEDBACK_GITHUB_REPO: 'owner/private-repo' },
     fakeFetch,
     now
@@ -182,7 +190,7 @@ test('official GitHub Pages Zotero embed reports anonymous daily visit and activ
   });
   await c1.ready;
   assert.equal(requests.length, 1);
-  assert.equal(requests[0].url, 'https://3d-brain.pages.dev/api/visits');
+  assert.equal(requests[0].url, 'https://cerelocus.pages.dev/api/visits');
   assert.equal(requests[0].init.mode, 'cors');
   assert.equal(requests[0].init.headers['Content-Type'], 'text/plain;charset=UTF-8');
   assert.deepEqual(requests[0].body, { source: 'zotero', returning: false, lookup: true });
@@ -222,13 +230,18 @@ test('visits worker enforces CORS and deduplicates channel visits and Zotero loo
     return handleVisitsRequest(new Request(url, options), env, undefined, now);
   }
 
-  // Allowlisted OPTIONS preflight
-  const preflightOk = await request(endpoint, {
-    method: 'OPTIONS',
-    headers: { Origin: 'https://sonia1maslova.github.io' },
-  });
-  assert.equal(preflightOk.status, 204);
-  assert.equal(preflightOk.headers.get('access-control-allow-origin'), 'https://sonia1maslova.github.io');
+  for (const origin of [
+    'https://cerelocus.pages.dev',
+    'https://3d-brain.pages.dev',
+    'https://sonia1maslova.github.io',
+  ]) {
+    const preflight = await request(endpoint, {
+      method: 'OPTIONS',
+      headers: { Origin: origin },
+    });
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
+  }
 
   // Untrusted origin OPTIONS rejected
   const preflightBad = await request(endpoint, {
@@ -302,7 +315,7 @@ test('initVisitCounter hides public badge, tracks once per session via silent PO
     methods.push(opts.method);
     return { ok: true, json: async () => ({ ok: true, total: 100, today: 12 }) };
   };
-  const win = { location: new URL('https://3d-brain.pages.dev/') };
+  const win = { location: new URL('https://cerelocus.pages.dev/') };
   const fixedNow = () => new Date('2026-11-27T08:00:00Z');
 
   const first = initVisitCounter({ document: doc, window: win, fetchImpl: fakeFetch, storage, now: fixedNow });
@@ -465,7 +478,7 @@ test('visits worker resets global and per-source IP deduplication each Beijing d
 });
 
 test('visits worker excludes owner IPs configured in VISITS_EXCLUDE_IPS without writing', async () => {
-  assert.equal(extractClientIp(new Request('https://3d-brain.pages.dev/api/visits', {
+  assert.equal(extractClientIp(new Request('https://cerelocus.pages.dev/api/visits', {
     headers: { 'x-forwarded-for': ' 198.51.100.42 , 10.0.0.1 ' },
   })), '198.51.100.42');
   assert.equal(isExcludedIp('198.51.100.42', '198.51.100.42, 240e:471:'), true);
@@ -490,7 +503,7 @@ test('visits worker excludes owner IPs configured in VISITS_EXCLUDE_IPS without 
     throw new Error(`Unexpected call ${init.method} ${url}`);
   };
   const res = await handleVisitsRequest(
-    new Request('https://3d-brain.pages.dev/api/visits', {
+    new Request('https://cerelocus.pages.dev/api/visits', {
       method: 'POST',
       headers: {
         'User-Agent': 'Mozilla/5.0 Chrome/131',
@@ -535,7 +548,7 @@ test('initVisitCounter skips localhost, webdriver, ?notrack=1 opt-out, and dupli
   }).ready;
   await initVisitCounter({
     document: doc,
-    window: { location: new URL('https://3d-brain.pages.dev/'), navigator: { webdriver: true } },
+    window: { location: new URL('https://cerelocus.pages.dev/'), navigator: { webdriver: true } },
     fetchImpl,
   }).ready;
   assert.equal(calls, 0);
@@ -544,7 +557,7 @@ test('initVisitCounter skips localhost, webdriver, ?notrack=1 opt-out, and dupli
   const sharedLocal = makeStorage();
   await initVisitCounter({
     document: doc,
-    window: { location: new URL('https://3d-brain.pages.dev/?notrack=1') },
+    window: { location: new URL('https://cerelocus.pages.dev/?notrack=1') },
     localStorage: sharedLocal,
     storage: makeStorage(),
     fetchImpl,
@@ -552,7 +565,7 @@ test('initVisitCounter skips localhost, webdriver, ?notrack=1 opt-out, and dupli
   assert.equal(sharedLocal.getItem(VISIT_EXCLUDE_KEY), '1');
   await initVisitCounter({
     document: doc,
-    window: { location: new URL('https://3d-brain.pages.dev/') },
+    window: { location: new URL('https://cerelocus.pages.dev/') },
     localStorage: sharedLocal,
     storage: makeStorage(),
     fetchImpl,
@@ -563,7 +576,7 @@ test('initVisitCounter skips localhost, webdriver, ?notrack=1 opt-out, and dupli
   const fixedNow = () => new Date('2026-12-18T10:00:00Z');
   await initVisitCounter({
     document: doc,
-    window: { location: new URL('https://3d-brain.pages.dev/?notrack=0') },
+    window: { location: new URL('https://cerelocus.pages.dev/?notrack=0') },
     localStorage: sharedLocal,
     storage: makeStorage(),
     fetchImpl,
@@ -574,7 +587,7 @@ test('initVisitCounter skips localhost, webdriver, ?notrack=1 opt-out, and dupli
 
   await initVisitCounter({
     document: doc,
-    window: { location: new URL('https://3d-brain.pages.dev/') },
+    window: { location: new URL('https://cerelocus.pages.dev/') },
     localStorage: sharedLocal,
     storage: makeStorage(), // brand-new tab sessionStorage
     fetchImpl,

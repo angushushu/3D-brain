@@ -2,9 +2,9 @@
 
 # CereLocus 用户手册（原名 3D_brain）
 
-[打开应用](https://3d-brain.pages.dev/) ·
-[图谱核验](https://3d-brain.pages.dev/verify.html) ·
-[技术流程](https://3d-brain.pages.dev/pipeline.html)
+[打开应用](https://cerelocus.pages.dev/) ·
+[图谱核验](https://cerelocus.pages.dev/verify.html) ·
+[技术流程](https://cerelocus.pages.dev/pipeline.html)
 
 ## 认识界面
 
@@ -45,10 +45,10 @@
 ## 桌面应用、Zotero 和邮件更新
 
 - **下载 → 下载桌面客户端**。在支持的浏览器中安装网页应用（PWA）。先联网打开所需图谱，离线时即可使用已缓存的数据。
-- **下载 → 下载 Zotero 插件**。[Zotero 7–11 插件 v1.1.6](./zotero-plugin/README.zh-CN.md)可查询 PDF 中选中的内容，并保存带原页链接的笔记。安装渠道包括 Zotero Plugins Atlas 和 Zotero 中文插件商店。
+- **下载 → 下载 Zotero 插件**。[Zotero 7–11 插件 v1.1.7](./zotero-plugin/README.zh-CN.md)可查询 PDF 中选中的内容，并保存带原页链接的笔记。安装渠道包括 Zotero Plugins Atlas 和 Zotero 中文插件商店。
 - **下载 → 订阅更新与精选问答**。此入口可用时，可订阅新图谱消息和科研精选问答。每封更新邮件都可用于退订。
 
 ## 白质纤维与动物脑图谱
 
 - 在图谱选择器中选择 **HCP-1065**，可透过半透明脑外壳查看 46 束白质纤维流线。
-- 点击**动物脑**或打开[动物脑版](https://3d-brain.pages.dev/animal/)，可查看小鼠 Allen CCFv3（Bregma 坐标）和猕猴 NMT v2.1（EBZ 坐标）。
+- 点击**动物脑**或打开[动物脑版](https://cerelocus.pages.dev/animal/)，可查看小鼠 Allen CCFv3（Bregma 坐标）和猕猴 NMT v2.1（EBZ 坐标）。

@@ -82,14 +82,14 @@ test('animal deep-link aliases, ?coord= serialization, and shared-engine docs/an
   assert.deepEqual(parsed.coordinate, [-2.7, -2.6, -2.8]);
 
   const url = buildShareUrl({
-    locationHref: 'https://3d-brain.pages.dev/animal/',
+    locationHref: 'https://cerelocus.pages.dev/animal/',
     mode: 'volume',
     atlasId: 'mouse-ccfv3',
     coordinate: [-2.7, -2.6, -2.8],
     coordParam: 'coord',
     lang: 'zh',
   });
-  assert.equal(url, 'https://3d-brain.pages.dev/animal/?atlas=mouse-ccfv3&coord=-2.7,-2.6,-2.8');
+  assert.equal(url, 'https://cerelocus.pages.dev/animal/?atlas=mouse-ccfv3&coord=-2.7,-2.6,-2.8');
 
   // Verify docs/animal/index.html shares the exact same hashed JS & CSS bundle as docs/index.html
   const humanHtml = await readFile(resolve('docs/index.html'), 'utf8');

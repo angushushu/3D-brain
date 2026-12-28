@@ -174,7 +174,7 @@ try {
         <span class="tag">Yeo 7 / 17</span>
         <span class="tag">NeuroStore 解码</span>
       </div>
-      <div class="url">3d-brain.pages.dev</div>
+      <div class="url">cerelocus.pages.dev</div>
     </div>
     <div class="right">
       <div class="brain-wrap"><img src="${brainDataUrl}" alt="3D brain exploded atlas render"></div>

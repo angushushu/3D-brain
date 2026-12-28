@@ -16,6 +16,7 @@ const SOURCE_KEYS = ['web', 'zotero', 'pwa'];
 const MAX_DAILY_IP_HASHES = 2500;
 const DEFAULT_VISITS_SALT = '3d-brain-visits-v1';
 const ALLOWED_CORS_ORIGINS = new Set([
+  'https://cerelocus.pages.dev',
   'https://sonia1maslova.github.io',
   'https://3d-brain.pages.dev',
 ]);

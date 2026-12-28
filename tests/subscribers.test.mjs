@@ -1495,6 +1495,9 @@ test('direct card clears the HUD and accepts taps in both languages with and wit
 });
 
 test('export CLI enforces HTTPS and follows local cursors without proxy routing', async t => {
+  const script = await readFile('scripts/export-subscribers.mjs', 'utf8');
+  const exportUrl = 'https://cerelocus.pages.dev/api/subscribe?export=csv';
+  assert.ok(script.includes(`const defaultUrl = '${exportUrl}'`));
   const directory = await mkdtemp(join(tmpdir(), 'mail-export-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const output = join(directory, 'list.csv');
@@ -1615,7 +1618,7 @@ test('both prompts defer for dialogs, translate feedback, capture Esc and reopen
       else delete globalThis[key];
     }
   });
-  install('location', new URL(origin));
+  install('location', new URL('https://cerelocus.pages.dev/'));
   install('fetch', async () => Response.json({ ok: true, subscribed: true }));
   for (const id of ['subscribePromptBar', 'studioSubscribeBar']) {
     const items = new Map();

@@ -37,7 +37,7 @@ test('createSurfaceAssetStore lazily fetches, SHA-256 verifies, caches, and reje
   };
   const store = createSurfaceAssetStore(
     { manifest, baseUrl: './surface/', files: null },
-    { fetcher, location: new URL('https://3d-brain.pages.dev/') }
+    { fetcher, location: new URL('https://cerelocus.pages.dev/') }
   );
 
   // Zero fetches until requested
@@ -58,7 +58,7 @@ test('createSurfaceAssetStore lazily fetches, SHA-256 verifies, caches, and reje
   const tamperedStore = createSurfaceAssetStore(
     { manifest, baseUrl: './surface/', files: null },
     {
-      location: new URL('https://3d-brain.pages.dev/'),
+      location: new URL('https://cerelocus.pages.dev/'),
       fetcher: async (url, init) => {
         tamperCalls.push(init?.cache);
         const filename = new URL(url).pathname.split('/').pop();

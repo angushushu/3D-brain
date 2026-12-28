@@ -68,6 +68,9 @@ test('the two sections link every volume to its panel and exclude tracts from sa
     assert.ok(report.includes('CereLocus · 四视角立体'));
   }
   assert.ok(page.includes('href="./icons/favicon-64.png?v=3"'));
+  assert.ok(page.includes('href="./pipeline.html"'));
+  assert.ok(offline.includes('href="https://cerelocus.pages.dev/"'));
+  assert.ok(offline.includes('href="https://cerelocus.pages.dev/pipeline.html"'));
   assert.ok(offline.includes('href="data:image/png;base64,'));
   assert.ok(page.includes('href="./downloads/3D_brain-verification-report.html"'));
   assert.ok(page.includes('href="./downloads/verify-sampling-manifest.json"'));

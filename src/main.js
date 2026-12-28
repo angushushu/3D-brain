@@ -3866,7 +3866,7 @@ async function openLocalFiles(rawFiles){
 }
 const zoteroMeta = typeof __ZOTERO_PLUGIN_META__ !== 'undefined'
   ? __ZOTERO_PLUGIN_META__
-  : { version: '1.1.6', minVersion: '7.0', maxVersion: '11.*' };
+  : { version: '1.1.7', minVersion: '7.0', maxVersion: '11.*' };
 
 function syncZoteroDownloadUi() {
   const versions = [zoteroMeta.minVersion, zoteroMeta.maxVersion];
@@ -3875,7 +3875,7 @@ function syncZoteroDownloadUi() {
   const filename = '3d-brain-zotero.xpi';
   for (const link of [$('downloadZoteroAction'), $('helpZoteroDownload')]) {
     if (location.protocol === 'file:') {
-      link.href = `https://3d-brain.pages.dev/downloads/${filename}`;
+      link.href = `https://cerelocus.pages.dev/downloads/${filename}`;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.removeAttribute('download');

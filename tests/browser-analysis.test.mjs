@@ -272,8 +272,8 @@ test('createBrowserAnalysisClient enables on http/https and disables on file://,
   assert.equal(createBrowserAnalysisClient({ workerSource: 'x', location: new URL('file:///D:/index.html'), WorkerCtor: function () {} }), null);
   const client = createBrowserAnalysisClient({
     workerSource: 'self.onmessage=()=>{};',
-    baseUrl: 'https://3d-brain.pages.dev/analysis/decoder/',
-    location: new URL('https://3d-brain.pages.dev/'),
+    baseUrl: 'https://cerelocus.pages.dev/analysis/decoder/',
+    location: new URL('https://cerelocus.pages.dev/'),
     WorkerCtor: function () { this.postMessage = () => {}; this.terminate = () => {}; },
     URLApi: { createObjectURL: () => 'blob:mock', revokeObjectURL: () => {} },
     BlobCtor: class { constructor(parts) { this.parts = parts; } },

@@ -16,7 +16,7 @@ permissions:
   deployments: write
 
 concurrency:
-  group: cloudflare-pages-3d-brain
+  group: cloudflare-pages-cerelocus
   cancel-in-progress: true
 
 jobs:
@@ -37,7 +37,22 @@ jobs:
             exit 1
           fi
 
-      - name: Deploy docs/ to Cloudflare Pages (3d-brain)
+      - name: Create the cerelocus project if needed
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create cerelocus --production-branch=main
+
+      - name: Deploy docs/ to Cloudflare Pages (cerelocus)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy docs --project-name=cerelocus --branch=main
+
+      - name: Deploy docs/ to the legacy mirror (3d-brain)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

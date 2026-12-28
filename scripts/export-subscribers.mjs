@@ -4,7 +4,7 @@ import { request } from 'node:http';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const defaultUrl = 'https://3d-brain.pages.dev/api/subscribe?export=csv';
+const defaultUrl = 'https://cerelocus.pages.dev/api/subscribe?export=csv';
 const date = new Date().toISOString().slice(0, 10);
 const token = process.env.SUBSCRIBERS_ADMIN_TOKEN;
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy

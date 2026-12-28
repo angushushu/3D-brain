@@ -158,10 +158,11 @@ function decodeAndVerifyQrV3M(qr) {
 
 test('encodeQrV3M produces valid ISO/IEC 18004 V3-M QR codes with zero RS syndrome errors', () => {
   assert.equal(QR_V3_SIZE, 29);
+  assert.equal(CANONICAL_SITE_URL, 'https://cerelocus.pages.dev/');
   const mainQr = encodeQrV3M(CANONICAL_SITE_URL);
   assert.equal(decodeAndVerifyQrV3M(mainQr), CANONICAL_SITE_URL);
 
-  const animalUrl = 'https://3d-brain.pages.dev/animal/';
+  const animalUrl = 'https://cerelocus.pages.dev/animal/';
   const animalQr = encodeQrV3M(animalUrl);
   assert.equal(decodeAndVerifyQrV3M(animalQr), animalUrl);
 });
@@ -191,7 +192,7 @@ test('initVisitCounter continues silent background POST even when bottom-left ba
   const storage = { getItem: k => store.get(k) || null, setItem: (k, v) => store.set(k, v) };
   const counter = initVisitCounter({
     document: { getElementById: () => null },
-    window: { location: new URL('https://3d-brain.pages.dev/') },
+    window: { location: new URL('https://cerelocus.pages.dev/') },
     storage,
     localStorage: storage,
     now: () => new Date('2026-12-19T08:00:00Z'),

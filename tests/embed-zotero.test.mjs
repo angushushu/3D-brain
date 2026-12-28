@@ -357,10 +357,14 @@ test('PDF artifacts, abbreviations and area lists preserve the selected region n
 
 test('Zotero URL builder and Note HTML generator support animal edition, rich region/Yeo7 metadata, and PDF back-links', () => {
   const embedUrl = BrainQuery.buildAppUrl({ atlasId: 'aal3', coordinate: [-42, 18, 24], lang: 'en', embed: true });
-  assert.equal(embedUrl, 'https://sonia1maslova.github.io/3D-brain/?embed=1&atlas=aal3&mni=-42,18,24&lang=en');
+  assert.equal(embedUrl, 'https://cerelocus.pages.dev/?embed=1&atlas=aal3&mni=-42,18,24&lang=en');
 
   const animalUrl = BrainQuery.buildAppUrl({ atlasId: 'mouse-ccfv3', coordinate: [-1.5, -2, -1.8], embed: 'companion', host: 'zotero' });
-  assert.equal(animalUrl, 'https://sonia1maslova.github.io/3D-brain/animal/?embed=companion&host=zotero&atlas=mouse-ccfv3&coord=-1.5,-2,-1.8');
+  assert.equal(
+    animalUrl,
+    'https://cerelocus.pages.dev/animal/?embed=companion&host=zotero' +
+      '&atlas=mouse-ccfv3&coord=-1.5,-2,-1.8',
+  );
 
   const hash = BrainQuery.buildAppUrl({ atlasId: 'aal3', coordinate: [12, -52, 26], asHash: true });
   assert.equal(hash, '#atlas=aal3&mni=12,-52,26');
@@ -380,7 +384,7 @@ test('Zotero URL builder and Note HTML generator support animal edition, rich re
   assert.match(noteHtml, /zotero:\/\/open-pdf\/library\/items\/ABCD1234\?page=5/);
   assert.match(noteHtml, /Table 2 &lt;peak&gt;/);
   assert.match(noteHtml, /在 CereLocus 中查看/);
-  assert.match(noteHtml, /https:\/\/sonia1maslova\.github\.io\/3D-brain\/\?atlas=aal3&amp;mni=-42,18,24/);
+  assert.match(noteHtml, /https:\/\/cerelocus\.pages\.dev\/\?atlas=aal3&amp;mni=-42,18,24/);
 });
 
 test('brain-query.js binds onto mutable scope even when globalThis is frozen (Zotero 8–10)', () => {
@@ -539,7 +543,7 @@ test('companion queues pre-load commands without reload thrashing, sends #b=cmd 
   assert.equal(closedCount, 1);
 });
 
-test('Zotero XPI v1.1.6 has valid updates, Gecko 140 fixes and no .jsm imports', async () => {
+test('Zotero XPI v1.1.7 has valid updates, Gecko 140 fixes and no .jsm imports', async () => {
   const publishedXpi = await readFile(resolve('docs/downloads/3d-brain-zotero.xpi'));
   const entries = unzipSync(publishedXpi);
   const names = Object.keys(entries);
@@ -564,29 +568,33 @@ test('Zotero XPI v1.1.6 has valid updates, Gecko 140 fixes and no .jsm imports',
   assert.ok(BrainQuery.ATLAS_OPTIONS.some(a => a.id === 'macaque-nmt2'));
 
   const manifest = JSON.parse(new TextDecoder().decode(entries['manifest.json']));
-  assert.equal(manifest.version, '1.1.6');
+  assert.equal(manifest.version, '1.1.7');
   assert.equal(manifest.name, 'CereLocus for Zotero');
   assert.equal(manifest.author, 'CereLocus');
   const icon = await readFile(resolve('public/icons/icon-192.png'));
   for (const size of [48, 96]) {
     assert.deepEqual(Buffer.from(entries[`icons/icon-${size}.png`]), icon);
   }
-  assert.equal(manifest.homepage_url, 'https://sonia1maslova.github.io/3D-brain/');
+  assert.equal(manifest.homepage_url, 'https://cerelocus.pages.dev/');
   assert.deepEqual(Buffer.from(entries.LICENSE), await readFile(resolve('LICENSE')));
   for (const [filename, bytes] of Object.entries(entries)) {
     const contents = new TextDecoder().decode(bytes);
     const withoutAddonId = contents.replaceAll('3d-brain@3d-brain.pages.dev', '');
-    assert.doesNotMatch(withoutAddonId, /pages\.dev/i, filename);
+    assert.doesNotMatch(contents, /sonia1maslova\.github\.io/i, filename);
+    assert.doesNotMatch(withoutAddonId, /3d-brain\.pages\.dev/i, filename);
   }
   assert.equal(manifest.applications.zotero.id, '3d-brain@3d-brain.pages.dev');
-  assert.equal(manifest.applications.zotero.update_url, 'https://sonia1maslova.github.io/3D-brain/downloads/zotero-updates.json');
+  assert.equal(
+    manifest.applications.zotero.update_url,
+    'https://cerelocus.pages.dev/downloads/zotero-updates.json',
+  );
   assert.equal(manifest.applications.zotero.strict_min_version, '7.0');
   assert.equal(manifest.applications.zotero.strict_max_version, '11.*');
 
   const feed = JSON.parse(await readFile(resolve('docs/downloads/zotero-updates.json'), 'utf8'));
   const [update] = feed.addons[manifest.applications.zotero.id].updates;
   assert.equal(update.version, manifest.version);
-  const expectedUrl = 'https://sonia1maslova.github.io/3D-brain/downloads/3d-brain-zotero.xpi?v=1.1.6';
+  const expectedUrl = 'https://cerelocus.pages.dev/downloads/3d-brain-zotero.xpi?v=1.1.7';
   assert.equal(update.update_link, expectedUrl);
   assert.deepEqual(update.applications.zotero, { strict_min_version: '7.0', strict_max_version: '11.*' });
   assert.equal(update.update_hash, 'sha256:' + createHash('sha256').update(publishedXpi).digest('hex'));
@@ -617,7 +625,10 @@ test('Zotero XPI v1.1.6 has valid updates, Gecko 140 fixes and no .jsm imports',
   assert.match(bootstrap, /isDeadWrapper/);
   assert.match(bootstrap, /renderAnnotationPopup/);
   assert.match(bootstrap, /renderContextMenu/);
-  assert.match(bootstrap, /fixupAndLoadURIString\(`https:\/\/sonia1maslova\.github\.io\/3D-brain\/\$\{safePath\}`/);
+  assert.match(
+    bootstrap,
+    /fixupAndLoadURIString\(`https:\/\/cerelocus\.pages\.dev\/\$\{safePath\}`/,
+  );
   assert.match(bootstrap, /createNullPrincipal/);
 
   const defaultPrefs = new TextDecoder().decode(entries['defaults/preferences/prefs.js']);
@@ -641,11 +652,15 @@ test('Zotero XPI v1.1.6 has valid updates, Gecko 140 fixes and no .jsm imports',
   assert.match(companion, /id="atlasPickerBtn"/);
   assert.match(companion, /id="minimizeBtn"/);
   assert.match(companion, /window\.minimize\(\)/);
-  assert.match(companion, /fixupAndLoadURIString\(\s*`https:\/\/sonia1maslova\.github\.io\/3D-brain\/\$\{safePath\}`/);
+  assert.match(
+    companion,
+    /fixupAndLoadURIString\(\s*`https:\/\/cerelocus\.pages\.dev\/\$\{safePath\}`/,
+  );
+  assert.match(companion, /createNullPrincipal/);
   assert.match(companion, /NOTIFY_LOCATION/);
 });
 
-test('Zotero navigateXulBrowser restricts navigation to the CereLocus GitHub Pages origin', async () => {
+test('Zotero navigateXulBrowser restricts navigation to the CereLocus origin', async () => {
   const bootstrapSource = await readFile(resolve('zotero-plugin/bootstrap.js'), 'utf8');
   const loadedUrls = [];
   const sandbox = {
@@ -663,29 +678,31 @@ test('Zotero navigateXulBrowser restricts navigation to the CereLocus GitHub Pag
   };
   vm.runInNewContext(`${bootstrapSource}\nthis.ThreeDBrainPlugin = ThreeDBrainPlugin;`, sandbox);
   const browser = {
-    fixupAndLoadURIString(url) {
-      loadedUrls.push(url);
+    fixupAndLoadURIString(url, { triggeringPrincipal }) {
+      loadedUrls.push({ url, principal: triggeringPrincipal.kind });
     },
     setAttribute(attr, value) {
       if (attr === 'src') loadedUrls.push(value);
     },
   };
 
-  sandbox.ThreeDBrainPlugin.navigateXulBrowser(
-    browser,
-    'https://sonia1maslova.github.io/3D-brain/animal/?atlas=mouse-ccfv3#zotero-cmd=1',
-  );
-  sandbox.ThreeDBrainPlugin.navigateXulBrowser(browser, 'https://evil.example/phish');
-  sandbox.ThreeDBrainPlugin.navigateXulBrowser(
-    browser,
-    'https://sonia1maslova.github.io/3D-brain///evil.example',
-  );
-  sandbox.ThreeDBrainPlugin.navigateXulBrowser(browser, 'javascript:alert(1)');
-
-  assert.deepEqual(loadedUrls, [
-    'https://sonia1maslova.github.io/3D-brain/animal/?atlas=mouse-ccfv3#zotero-cmd=1',
+  const home = 'https://cerelocus.pages.dev/';
+  const animal = home + 'animal/?atlas=mouse-ccfv3#zotero-cmd=1';
+  const rejected = [
+    'https://evil.example/phish',
+    'https://cerelocus.pages.dev.evil.example/',
+    'https://3d-brain.pages.dev/animal/',
     'https://sonia1maslova.github.io/3D-brain/',
-    'https://sonia1maslova.github.io/3D-brain/',
-    'https://sonia1maslova.github.io/3D-brain/',
-  ]);
+    home + '//evil.example',
+    home + 'animal/\r\nredirect',
+    home + 'animal/\0redirect',
+    'javascript:alert(1)',
+  ];
+  for (const url of [animal, ...rejected]) {
+    sandbox.ThreeDBrainPlugin.navigateXulBrowser(browser, url);
+    assert.deepEqual(loadedUrls.shift(), {
+      url: url === animal ? animal : home,
+      principal: 'null-principal',
+    }, url);
+  }
 });

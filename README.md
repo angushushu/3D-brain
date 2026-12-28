@@ -6,10 +6,10 @@ Explore brain regions in 3D, look up an MNI152 coordinate across atlases, and se
 cognitive concepts the literature associates with a region. Each 3D selection links to axial,
 coronal, and sagittal slices in your browser.
 
-[Live Web App](https://3d-brain.pages.dev/) ·
-[Atlas Verification](https://3d-brain.pages.dev/verify.html) ·
-[Technical Pipeline](https://3d-brain.pages.dev/pipeline.html) ·
-[CereLocus for Zotero v1.1.6](./zotero-plugin/README.md) ·
+[Live Web App](https://cerelocus.pages.dev/) ·
+[Atlas Verification](https://cerelocus.pages.dev/verify.html) ·
+[Technical Pipeline](https://cerelocus.pages.dev/pipeline.html) ·
+[CereLocus for Zotero v1.1.7](./zotero-plugin/README.md) ·
 [User Guide](./USER_GUIDE.md) ·
 [MIT License](./LICENSE)
 
@@ -24,8 +24,8 @@ coronal, and sagittal slices in your browser.
   across 17,977 studies in the NeuroStore 2026-11 snapshot.
 
 Trace 46 HCP-1065 white-matter bundles, or open the
-[mouse and macaque edition](https://3d-brain.pages.dev/animal/) for species-specific coordinates.
-The [v1.1.6 companion for Zotero 7–11](./zotero-plugin/README.md) opens a coordinate or region
+[mouse and macaque edition](https://cerelocus.pages.dev/animal/) for species-specific coordinates.
+The [v1.1.7 companion for Zotero 7–11](./zotero-plugin/README.md) opens a coordinate or region
 selected in a PDF and saves a note with a link back to the page.
 
 | Exploded AAL3 regions | Working-memory literature associations |
@@ -50,7 +50,7 @@ With Node.js 22 or later installed, run `npm ci` once. Then use the command you 
 
 The CereLocus source code uses the [MIT License](./LICENSE). Bundled atlases and NeuroStore
 2026-11 data retain their upstream terms. See the [third-party notices](./docs/THIRD_PARTY_LICENSES.txt).
-The [atlas verification page](https://3d-brain.pages.dev/verify.html) lists original data sources
+The [atlas verification page](https://cerelocus.pages.dev/verify.html) lists original data sources
 and compares rendered regions with MRIcroGL. The
-[technical pipeline](https://3d-brain.pages.dev/pipeline.html) describes the coordinate transforms
+[technical pipeline](https://cerelocus.pages.dev/pipeline.html) describes the coordinate transforms
 and literature analysis.
