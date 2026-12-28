@@ -2,55 +2,107 @@
 
 # CereLocus (formerly 3D_brain)
 
-Explore brain regions in 3D, look up an MNI152 coordinate across atlases, and see which
-cognitive concepts the literature associates with a region. Each 3D selection links to axial,
-coronal, and sagittal slices in your browser.
+An interactive 3D brain atlas, MNI152 coordinate probe, and multimodal cortical brain-maps
+workbench running directly in your browser. Inspect anatomical boundaries, link 3D selections to
+MNI152 T1w axial, coronal, and sagittal slices, decode coordinates against neuroimaging literature,
+and compose publication-ready figures locally without uploading your data.
 
 [Live Web App](https://cerelocus.pages.dev/) ·
+[CereLocus Studio](https://cerelocus.pages.dev/studio/) ·
+[Animal Edition](https://cerelocus.pages.dev/animal/) ·
 [Atlas Verification](https://cerelocus.pages.dev/verify.html) ·
 [Technical Pipeline](https://cerelocus.pages.dev/pipeline.html) ·
 [CereLocus for Zotero v1.1.7](./zotero-plugin/README.md) ·
 [User Guide](./USER_GUIDE.md) ·
 [MIT License](./LICENSE)
 
-![A selected region and its three anatomical slices](./assets/screenshots/01-main-atlas-slices.png)
+![CereLocus main workbench showing Left Middle Frontal Gyrus, modular region card, and MNI152 T1w slices](./assets/screenshots/01-main-atlas-slices.png)
 
-## Core features
+## Three entry points
 
-- **Region** — Select a structure by name or on the brain, then inspect its boundaries.
-- **Yeo 7 and 17 networks** — Compare how much of a region overlaps each functional network.
-- **MNI152 probe** — Enter a coordinate in millimeters to compare atlas labels at the same point.
-- **Literature decoding** — Explore associations between brain regions and 41 cognitive concepts
-  across 17,977 studies in the NeuroStore 2026-11 snapshot.
+- **Regions** — Browse 9 human MNI152 gray-matter atlases (Harvard–Oxford, AAL3, Brainnetome 246,
+  Glasser 360, Brodmann, Schaefer 100 & 200, Desikan–Killiany, and Destrieux 2009), **HCP-1065**
+  white-matter streamlines (46 bundles inside a smooth gyral glass brain), and **fs_LR 32k /
+  fsaverage5** surface templates. Each selection opens a modular 5-drawer card (cognitive functions,
+  8 functional network schemes, connected white-matter tracts, cross-atlas lookup, and multimodal
+  cortical profile) synchronized with MNI152 T1w three-plane slices.
+- **Coordinates** — Enter an MNI152 coordinate or upload a batch coordinate table. Select any
+  **X / Y / Z axis** to lock single-axis dragging and automatically align the camera to the optimal
+  orthogonal view, then inspect sphere-based functional network overlap, **NeuroStore 2026-11**
+  cognitive decoding (17,977 studies, 41 concepts), and simultaneous 10-atlas lookup.
+- **Brain Maps** — Explore **8 neuroscience domains and 60 datasets** on fsLR 32k pial, inflated,
+  and butterfly flatmap surfaces (plus 43 subcortical and cerebellar structures where available):
+  - **Functional networks (9)**: Yeo 7/17, DU15NET, CAB-NP 12, Kong 17, Gordon 17, Shen 8,
+    Shirer 13, and **NeuroMark 2.2** (105 overlapping ICA components across 14 subdomains).
+  - **Cognition (2)**: **NeuroStore 2026-11** (41 vertex-wise continuous 6 mm sphere-kernel maps)
+    and Neurosynth PC1.
+  - **Receptors & synaptic density (20)**: 19 PET/SPECT receptor and transporter maps (5-HT2a, D2,
+    DAT, GABAA, MOR, CB1, VAChT, and more) plus SV2A.
+  - **Metabolism (4), electrophysiology (7), & organization (8)**: ASL CBF, CMRGlu, CMRO2, CBV;
+    MEG delta–gamma2 power and intrinsic timescale; T1w/T2w myelin, cortical thickness, S–A axis,
+    and functional/evolutionary/developmental gradients.
+  - **Gene expression (1) & clinical disorders (9)**: **Allen Human Brain Atlas** (15,633
+    searchable genes) and **ENIGMA** region-level cortical disorder maps.
 
-Trace 46 HCP-1065 white-matter bundles, or open the
-[mouse and macaque edition](https://cerelocus.pages.dev/animal/) for species-specific coordinates.
-The [v1.1.7 companion for Zotero 7–11](./zotero-plugin/README.md) opens a coordinate or region
-selected in a PDF and saves a note with a link back to the page.
+## Scientific workflow extensions
 
-| Exploded AAL3 regions | Working-memory literature associations |
+- **[CereLocus Studio](https://cerelocus.pages.dev/studio/)** — Browser-based figure studio for 3D
+  multi-view cortical maps, flatmaps, MNI152 T1w multi-slices, and 2D/3D glass-brain connectomes.
+  Import CSV/TSV, NIfTI, or `.node`/`.edge` files, apply dual significance encoding, and export
+  editable vector SVG or 300/600 DPI PNGs.
+- **[Animal Edition](https://cerelocus.pages.dev/animal/)** — Mouse **Allen CCFv3** (Bregma) and
+  macaque **NMT v2.1** (EBZ) stereotaxic 3D atlases with synchronized three-plane slices.
+- **[CereLocus for Zotero v1.1.7](./zotero-plugin/README.md)** — Companion plugin for Zotero 7–11
+  that locates selected region names or coordinates in a PDF and saves notes linked back to the
+  source page.
+- **Local analysis & offline PWA** — Import custom NIfTI, GIfTI, or CIFTI datasets entirely inside
+  your browser without uploading files, or install CereLocus as an offline-capable desktop app.
+
+## Feature gallery
+
+| Continuous working-memory brain map (fsLR 32k inflated) | 5-HT2a PET receptor butterfly flatmap |
 | --- | --- |
-| ![Separated AAL3 brain regions][exploded] | ![Working-memory heatmap and ranked regions][heatmap] |
+| ![Vertex-wise continuous working-memory map on inflated cortex][heatmap] | ![5-HT2a serotonin receptor density on cortical butterfly flatmap][flatmap] |
 
-[exploded]: ./assets/screenshots/02-exploded-view.png
+| 3D MNI152 coordinate probe with X-axis lock | HCP-1065 white-matter streamlines (46 bundles) |
+| --- | --- |
+| ![3D coordinate probe with cobalt X-axis lock and sphere decoding][probe] | ![46 HCP-1065 white-matter tracts in smooth gyral glass brain][tracts] |
+
+| CereLocus Studio publication figure composer | Animal edition (Mouse Allen CCFv3) |
+| --- | --- |
+| ![CereLocus Studio multi-view cortical figure layout][studio] | ![Mouse Allen CCFv3 hippocampus lookup and slices][animal] |
+
+| Exploded AAL3 anatomical view | Atlas provenance & MRIcroGL verification |
+| --- | --- |
+| ![Exploded AAL3 brain regions][exploded] | ![CereLocus vs MRIcroGL four-view comparison][verify] |
+
 [heatmap]: ./assets/screenshots/04-functional-heatmap.png
+[flatmap]: ./assets/screenshots/07-brain-maps-flatmap.png
+[probe]: ./assets/screenshots/08-coordinate-probe-3d.png
+[tracts]: ./assets/screenshots/03-hcp1065-white-matter.png
+[studio]: ./assets/screenshots/09-studio-figures.png
+[animal]: ./assets/screenshots/05-animal-brain.png
+[exploded]: ./assets/screenshots/02-exploded-view.png
+[verify]: ./assets/screenshots/06-verify-comparison.png
 
 ## Quick start
 
-With Node.js 22 or later installed, run `npm ci` once. Then use the command you need.
+With Node.js 22 or later installed, run `npm ci` once, then use the command you need.
 
 | Command | Result |
 | --- | --- |
 | `npm start` | Start the local server at `http://127.0.0.1:4173`. |
-| `npm run build` | Build the website and offline edition. |
-| `npm test` | Run the test suite. |
-| `npm run build:zotero` | Package the Zotero plugin and generate its update feed. |
+| `npm run build` | Build the website, Studio, and offline edition. |
+| `npm test` | Run the automated test suite. |
+| `npm run build:zotero` | Package the Zotero plugin (`.xpi`) and refresh its update feed. |
 
 ## Data provenance and license
 
-The CereLocus source code uses the [MIT License](./LICENSE). Bundled atlases and NeuroStore
-2026-11 data retain their upstream terms. See the [third-party notices](./docs/THIRD_PARTY_LICENSES.txt).
-The [atlas verification page](https://cerelocus.pages.dev/verify.html) lists original data sources
-and compares rendered regions with MRIcroGL. The
-[technical pipeline](https://cerelocus.pages.dev/pipeline.html) describes the coordinate transforms
-and literature analysis.
+The CereLocus source code uses the [MIT License](./LICENSE). Bundled atlases, NeuroStore 2026-11
+decoding data, neuromaps references, NeuroMark 2.2, AHBA, and ENIGMA summaries retain their
+upstream licenses — see [THIRD_PARTY_LICENSES.txt](./docs/THIRD_PARTY_LICENSES.txt) and
+[brain-maps/LICENSES.txt](./docs/brain-maps/LICENSES.txt). The
+[atlas verification page](https://cerelocus.pages.dev/verify.html) lists upstream sources with
+SHA-256 digests and compares rendered regions against MRIcroGL; the
+[technical pipeline](https://cerelocus.pages.dev/pipeline.html) documents coordinate transforms
+and statistical methodology.

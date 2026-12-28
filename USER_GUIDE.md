@@ -2,53 +2,115 @@
 
 # CereLocus User Guide (formerly 3D_brain)
 
-[Open the app](https://cerelocus.pages.dev/) ·
-[Atlas verification](https://cerelocus.pages.dev/verify.html) ·
-[Technical pipeline](https://cerelocus.pages.dev/pipeline.html)
+[Open CereLocus](https://cerelocus.pages.dev/) ·
+[CereLocus Studio](https://cerelocus.pages.dev/studio/) ·
+[Atlas Verification](https://cerelocus.pages.dev/verify.html) ·
+[Technical Pipeline](https://cerelocus.pages.dev/pipeline.html)
 
 ## Find your way around
 
-On the 3D canvas, drag with the left mouse button to rotate, scroll to zoom, and drag with the right mouse button to pan. Hover over a region to preview it. Click to pin its floating card.
+On the 3D canvas, drag with the left mouse button to rotate, scroll to zoom, and drag with the
+right mouse button to pan. Hover over a region to preview it, or click to pin its card on the left.
 
-| Top bar | Controls |
+| Area | Controls |
 | --- | --- |
-| Left | **Volume** shows atlas regions built from voxels, the small cells in a 3D image. **Surface** shows regions on the cortex. Use the atlas selector to switch datasets and **Atlas Regions** to browse the current atlas. |
-| Center | Open **Global Brain Search** or press `/` (also `Ctrl+K` or `Cmd+K`). Search by name, abbreviation, or MNI152 coordinate. |
-| Right | **Reset camera view**, the sound toggle, **Download**, the language button (**EN** or **中文**), **Display**, **Export**, **Import** (or **Import Labels** in Surface mode), **Animals**, **Feedback**, and **Help**. On narrow screens, some controls move into **More actions** (⋯). |
+| Top bar | Left: **CereLocus** brand badge. Center: **Global Brain Search** (`/`, `Ctrl+K`, or `Cmd+K`) for region names, abbreviations, or MNI152 coordinates. Right: **Reset View**, **Download** (desktop PWA, Zotero plugin v1.1.7, email updates), **Language (`EN / 中文`)**, **Display Settings**, **Export**, and **More (`⋯`)** (Import, Animal Edition, CereLocus Studio, Sound, Help, Feedback). |
+| Top-center stage pill | Context-aware 3D view controls: **Solid / Translucent / Subcortex** in Regions mode; **Glass brain / Fibers only** for HCP-1065 tracts; **Solid / Translucent \| X / Y / Z axis** in Coordinates mode; and **Solid / Translucent / Subcortex \| Pial / Inflated / Flat** in Brain Maps mode. |
+| Bottom 3-lens dock | Switch between the three primary workflows: **Regions** (with an integrated upward atlas switcher), **Coordinates**, and **Brain Maps**. |
+| Right slice drawer | Synchronized axial, coronal, and sagittal voxel slices with an **MNI152 T1w underlay** toggle. Open or close via **Display Settings → Common Views → 3-Plane Voxel Slices** or the **×** button. |
 
-Click **EN** or **中文** to switch the interface language. Use **Help → Atlas Info & Sources** for details about the current atlas, or **Help → Atlas Sources & Render Comparison** to open the verification page.
+## Explore with the three bottom entry points
 
-### Open and close the slice drawer
+### 1. Regions
 
-With a voxel atlas in **Volume** mode, turn on **Display → Common Views → 3-Plane Voxel Slices**. The right drawer shows axial, coronal, and sagittal slices under **Voxel Slices**. Slice colors follow the 3D view. Turn the same switch off or click **×** on the drawer to close it. When a function heatmap is active, use the drawer tabs to switch between slices and **Ranked Regions**.
+- Click the atlas chip inside the **Regions** dock pill to switch among 9 human MNI152 gray-matter
+  atlases, **HCP-1065** white-matter streamlines (46 tracts), and **fs_LR 32k / fsaverage5**
+  surface templates, or open the **Atlas Directory** to browse by hemisphere and lobe.
+- Click a region in 3D or via search to pin its **modular region card** on the left. Toggle any of
+  the 5 thematic drawers via **Manage Sections**:
+  - **Cognitive Functions** (NeuroStore 2026-11 double-FDR associations with example studies),
+  - **Functional Network Coverage** (switchable across 8 schemes: Yeo 7/17, DU15NET, CAB-NP 12,
+    Kong 17, Gordon 17, Shen 8, Shirer 13),
+  - **Connected White-Matter Tracts** (HCP-1065 streamlines intersecting the region),
+  - **Cross-Atlas Lookup** (labels at the same MNI152 point across 10 human atlases), and
+  - **Multimodal Cortical Profile** (top receptor, cortical axis, and metabolism percentiles with
+    one-click jump to the corresponding full-brain map).
+- Card actions support **Multi-select**, **Dim Others** (focus reveal), **Bilateral** (add the
+  contralateral homolog), **Copy Link**, and **Full Data**. Press `Esc` or click **×** to clear.
 
-## Explore with the four buttons at the bottom
+### 2. Coordinates
 
-1. **Regions.** Pick a region in 3D or use search. Choose **Expand** on the floating card to see more details. **Full Data** opens detailed measurements and available literature evidence. Enable **Multi-select** to add regions. Use **×** on the card or `Esc` to clear the pinned selection. Choose **Copy Link** when available to copy a direct link to the region or coordinate.
-2. **Networks.** Choose **Yeo 7** or **Yeo 17** and select a network. The color shows the share of each region's voxels that overlap that network.
-3. **Coordinate.** Click the brain or a slice to place a pin, or enter an MNI152 coordinate in millimeters, such as `-42, 18, 24`. Open **Cross-Atlas Lookup** in the card to compare labels at the same point. Nearby candidates appear separately. Any functional results apply to the region that contains the point.
-4. **Functions.** Pick a Cognitive Atlas concept, such as working memory. The app opens **Ranked Regions** on the right and colors the brain by association strength. The NeuroStore 2026-11 snapshot covers 41 concepts across 17,977 studies. Open a region to see its supporting papers.
+- Switch to **Coordinates**, click anywhere on the 3D brain or slices, enter an MNI152 coordinate
+  in millimeters (e.g., `-42, 18, 28`), or open **Batch Coordinate Table** to inspect multiple
+  foci together.
+- **Explicit 3D axis locking**: Click the **X / Y / Z** beam in 3D or the corresponding button in
+  the top-center stage pill. Selecting an axis smoothly aligns the camera to the optimal orthogonal
+  view (coronal for X, sagittal for Y, anterior/posterior horizontal for Z) so dragging adjusts
+  only that axis. Click the selected axis or empty canvas to unlock; press `Esc` to cancel an
+  active drag or release the lock.
+- Adjust the probe sphere radius (**4 / 6 / 8 / 10 mm**) to inspect sphere-level functional network
+  composition, **NeuroStore 2026-11** cognitive decoding (17,977 studies, 41 concepts), nearby
+  candidates, and 10-atlas cross-lookup.
+
+### 3. Brain Maps
+
+- Switch to **Brain Maps** to browse **8 neuroscience domains and 60 datasets** on fsLR 32k
+  surfaces (with 43 subcortical/cerebellar structures where supported):
+  1. **Functional Networks (9)** — 8 network parcellations plus **NeuroMark 2.2** (105 ICA
+     components across 14 subdomains).
+  2. **Cognition (2)** — **NeuroStore 2026-11** (41 vertex-wise continuous 6 mm sphere-kernel maps)
+     and Neurosynth PC1.
+  3. **Receptors & Synaptic Density (20)** — 19 PET/SPECT neurotransmitter receptor/transporter
+     maps plus SV2A.
+  4. **Energy Metabolism (4)** — ASL CBF, CMRGlu, CMRO2, CBV.
+  5. **Electrophysiology (7)** — MEG power bands (delta–gamma2) and intrinsic timescale.
+  6. **Microstructure & Organization (8)** — Myelin, thickness, S–A axis, functional gradients 1–2,
+     gene PC1, and evolutionary/developmental expansion.
+  7. **Gene Expression (1)** — **Allen Human Brain Atlas** (15,633 searchable genes).
+  8. **Clinical Disorders (9)** — **ENIGMA** region-level cortical disorder maps.
+- Use the top-center stage pill to switch cortical geometry (**Pial / Inflated / Flat**) and depth
+  visibility (**Solid / Translucent / Subcortex**). For network parcellations, use the bottom
+  network strip to isolate individual networks.
 
 ## Adjust the 3D view
 
-- **Display → Common Views**. Use the **Exploded View** slider (0–100%) to spread volume regions apart. Use **Translucent Shell** and **Shell Opacity** to reveal deep regions, or use **Hemispheres** to show one side or split both sides.
-- **Display → Canvas & Color**. Choose a light, dark, or custom background, an accent color, and a region color style.
-- **Display → Opacity, Clip & Isolation**. Adjust overall opacity, clip the view along the left–right axis, or isolate the selected region.
-- **Display → Mesh & Smoothing**. Change voxel smoothing, surface smoothing, or mesh simplification where available. These controls change the displayed mesh. The app uses the original atlas for slice labels and volume measurements.
+- **Display Settings → Common Views** — Toggle **3-Plane Voxel Slices**, slide **Exploded View**
+  (0–100%), adjust **Translucent Shell** style/opacity, or split/isolate **Hemispheres**.
+- **Display Settings → Canvas & Color** — Switch light, dark, or custom backgrounds, accent colors,
+  and region color palettes.
+- **Display Settings → Opacity, Clip & Isolation** — Adjust overall opacity, left–right clipping,
+  or isolate selected regions.
+- **Display Settings → Mesh & Smoothing** — Tune voxel/surface smoothing or mesh simplification
+  for rendering only (slice labels and volume measurements always use the original atlas).
+
+## CereLocus Studio (publication figures)
+
+Open **[CereLocus Studio](https://cerelocus.pages.dev/studio/)** from **More (`⋯`)** or directly
+by URL to compose journal-ready figures in four layouts: **3D Cortical Multi-View**, **Cortical
+Flatmap**, **MNI152 T1w Multi-Slices**, and **2D/3D Glass-Brain Connectomes**. Import CSV/TSV
+tables, NIfTI volumes, or `.node`/`.edge` matrices, apply dual significance encoding
+(opacity + contour), verify colorblind safety, and export editable **Vector SVG** or
+**300 / 600 DPI PNG**.
 
 ## Import, export, and verify files
 
-- **Import.** Open a NIfTI label atlas (`.nii` or `.nii.gz`) with an optional name table, an aligned external surface, or a saved `.brainatlas.zip` analysis bundle. In **Surface** mode, use **Import Labels** for GIfTI or CIFTI labels. Choose MNI152 only if the atlas is already aligned to that space. The browser computes supported analyses locally, without uploading files.
-- **Export.** Save a selected model (`.obj`), screenshot (`.png`), or name table (`.csv`). Atlas and analysis bundle options depend on the active dataset.
-- **Verify.** Open **Help → Atlas Info & Sources** for source links and available SHA-256 checks. Use the verification page to compare atlas renders with MRIcroGL.
+- **Import** — Load local NIfTI label atlases (`.nii` / `.nii.gz`) with optional name tables,
+  GIfTI/CIFTI surface labels, or saved `.brainatlas.zip` bundles. All supported processing runs
+  locally in your browser without uploading files.
+- **Export** — Save selected meshes (`.obj`), high-resolution screenshots (`.png`), or region
+  tables (`.csv`).
+- **Verify** — Open **More (`⋯`) → Help → Atlas Info & Sources** or the
+  [verification page](https://cerelocus.pages.dev/verify.html) for upstream links, SHA-256
+  checksums, and side-by-side MRIcroGL comparisons.
 
-## Desktop app, Zotero, and email updates
+## Desktop app, Zotero, white matter, and animal atlases
 
-- **Download → Desktop Client.** Install the web app (PWA) in a supported browser. Open the atlases you need while online so cached data are available offline.
-- **Download → Zotero Plugin.** Use [v1.1.7 for Zotero 7–11](./zotero-plugin/README.md) to look up PDF selections and save notes linked to the PDF page. Installation options include Zotero Plugins Atlas and the Zotero Chinese Plugin Store.
-- **Download → Email updates & selected Q&A.** Where available, subscribe for new-atlas announcements and selected research Q&A. You can unsubscribe from any update email.
-
-## White matter and animal atlases
-
-- Choose **HCP-1065** in the atlas selector to view 46 white-matter streamline bundles inside a translucent brain outline.
-- Open **Animals** or the [animal edition](https://cerelocus.pages.dev/animal/) for mouse Allen CCFv3 (Bregma coordinates) and macaque NMT v2.1 (EBZ coordinates).
+- **Download → Desktop Client (PWA)** — Install CereLocus from a supported browser and open needed
+  atlases once while online to cache them for offline use.
+- **Download → Zotero Plugin** — Install [CereLocus for Zotero v1.1.7](./zotero-plugin/README.md)
+  (Zotero 7–11) to look up selected region names or coordinates directly from PDFs and save linked
+  notes.
+- **White matter & animal atlases** — Choose **HCP-1065** in the Regions atlas picker for 46
+  white-matter streamline bundles inside a smooth gyral glass brain, or open the
+  [Animal Edition](https://cerelocus.pages.dev/animal/) for mouse **Allen CCFv3** (Bregma) and
+  macaque **NMT v2.1** (EBZ).

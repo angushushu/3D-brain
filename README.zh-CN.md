@@ -2,11 +2,11 @@
 
 # CereLocus（原名 3D_brain）
 
-在浏览器中探索三维脑区，查询同一个 MNI152 坐标在不同图谱中的归属，
-并查看文献中与脑区相关的认知概念。
-每个三维选区都与轴向、冠状和矢状切片联动。
+在浏览器本地运行的三维脑图谱、MNI152 坐标探针与多模态全脑图工作台。无需安装、文件零上传，即可在三维视图中查看脑区边界与 MNI152 T1w 三向切片联动、进行文献功能解码，并借助 **CereLocus Studio** 直接排版导出科研级矢量脑图。
 
 [在线应用](https://cerelocus.pages.dev/) ·
+[CereLocus Studio 出图](https://cerelocus.pages.dev/studio/) ·
+[动物脑版](https://cerelocus.pages.dev/animal/) ·
 [图谱核验](https://cerelocus.pages.dev/verify.html) ·
 [技术流程](https://cerelocus.pages.dev/pipeline.html) ·
 [CereLocus for Zotero v1.1.7](./zotero-plugin/README.zh-CN.md) ·
@@ -14,43 +14,64 @@
 [MIT 协议](./LICENSE) ·
 [第三方许可说明](./docs/THIRD_PARTY_LICENSES.txt)
 
-![选中的脑区及其三个方向的解剖切片](./assets/screenshots/01-main-atlas-slices.png)
+![CereLocus 主界面：选中左侧额中回、五抽屉模块化脑区卡片与 MNI152 T1w 三向体素切片](./assets/screenshots/01-main-atlas-slices.png)
 
-## 核心功能
+## 三大核心入口
 
-- **脑区**。按名称查找或在三维大脑中选中脑区，查看其边界。
-- **Yeo 7 和 Yeo 17 网络**。比较同一脑区与各功能网络的空间重叠比例。
-- **MNI152 坐标探针**。输入以毫米为单位的坐标，比较不同图谱在同一点的标签。
-- **文献功能解码**。基于 NeuroStore 2026-11 快照中的 17,977 篇研究，
-  探索脑区与 41 个认知概念的关联。
+- **脑区（Regions）** — 内置 9 套人脑 MNI152 灰质图谱（Harvard–Oxford、AAL3、Brainnetome 246、Glasser 360、Brodmann、Schaefer 100 / 200、Desikan–Killiany、Destrieux 2009）、**HCP-1065** 白质纤维流线（46 束，配平滑脑回玻璃脑外壳）以及 **fs_LR 32k / fsaverage5** 皮层表面模板。点击脑区弹出五抽屉模块化卡片（认知功能、8 套功能网络覆盖、关联白质纤维、同点图谱对照、多模态脑区剖面），并与 MNI152 T1w 三向切片实时联动。
+- **坐标（Coordinates）** — 输入单个 MNI152 坐标或导入批量坐标表，点击 **X / Y / Z 轴**显式锁定单轴拖动并自动平滑切换至最佳正交视角；实时计算球内功能网络归属、**NeuroStore 2026-11** 文献功能解码（17,977 篇研究、41 项认知概念）以及 10 套人脑图谱同点对照。
+- **脑图（Brain Maps）** — 收录 **8 大神经科学领域、60 套脑图**，支持 fsLR 32k **折叠 / 膨胀 / 蝴蝶平摊**皮层视图及 43 个皮层下/小脑核团透视：
+  - **功能网络（9）**：Yeo 7 / 17、DU15NET、CAB-NP 12、Kong 17、Gordon 17、Shen 8、Shirer 13 与 **NeuroMark 2.2**（14 个子域 105 个可重叠 ICA 成分）。
+  - **认知功能（2）**：**NeuroStore 2026-11**（41 项逐顶点连续 6 mm 球核皮层激活图）与 Neurosynth PC1。
+  - **神经递质受体与突触密度（20）**：19 种 PET/SPECT 受体与转运体图谱（5-HT2a、D2、DAT、GABAA、MOR、CB1、VAChT 等）及 SV2A。
+  - **能量代谢（4）、电生理（7）与微结构梯度（8）**：ASL CBF、CMRGlu、CMRO2、CBV；MEG delta–gamma2 频段功率与内禀时间尺度；T1w/T2w 髓鞘、皮层厚度、S–A 轴及功能/进化/发育梯度。
+  - **基因表达（1）与临床疾病（9）**：**Allen 人脑图谱（AHBA）** 15,633 个可检索基因，以及 **ENIGMA** 脑区级皮层临床图谱。
 
-查看 HCP-1065 的 46 束白质纤维流线，或打开[小鼠与猕猴版](https://cerelocus.pages.dev/animal/)，
-使用相应物种的坐标。
-[Zotero 7–11 伴侣插件 v1.1.7](./zotero-plugin/README.zh-CN.md)可以查找 PDF 中选中的坐标或脑区，
-并在笔记中保存返回原页的链接。
+## 科研工作流扩展
 
-| AAL3 脑区拆解视图 | 工作记忆的文献关联 |
+- **[CereLocus Studio](https://cerelocus.pages.dev/studio/)** — 纯浏览器科研脑图出版工作台，覆盖 3D 多视角皮层图、皮层展开图、MNI152 T1w 多片层与 2D/3D 玻璃脑连接组；支持 CSV/TSV、NIfTI、`.node`/`.edge` 导入、显著性双编码，以及可编辑矢量 SVG 与 300/600 DPI PNG 导出。
+- **[动物脑版](https://cerelocus.pages.dev/animal/)** — 内置小鼠 **Allen CCFv3**（Bregma 立体定位坐标）与猕猴 **NMT v2.1**（EBZ 坐标）三维图谱及三向切片。
+- **[CereLocus for Zotero v1.1.7](./zotero-plugin/README.zh-CN.md)** — Zotero 7–11 伴侣插件，在 PDF 中划选脑区名或坐标即可在侧栏三维定位，并将结果连同原页回链写入 Zotero 笔记。
+- **本地分析与离线客户端** — 支持本地导入自定义 NIfTI、GIfTI、CIFTI 文件并在浏览器端完成计算（零上传）；可一键安装为支持离线使用的桌面 PWA 应用。
+
+## 界面与功能一览
+
+| 逐顶点连续工作记忆脑图（fsLR 32k 膨胀表面） | 5-HT2a 血清素受体 PET 蝴蝶平摊视图 |
 | --- | --- |
-| ![彼此分开的 AAL3 脑区][exploded] | ![工作记忆热图及脑区排名][heatmap] |
+| ![膨胀皮层上的工作记忆逐顶点连续热图][heatmap] | ![5-HT2a 受体密度皮层蝴蝶平摊图][flatmap] |
 
-[exploded]: ./assets/screenshots/02-exploded-view.png
+| 三维 MNI152 坐标探针与 X 轴显式锁定 | HCP-1065 白质纤维流线（46 束 + 平滑玻璃脑） |
+| --- | --- |
+| ![选中 X 轴自动正交对齐的三维坐标探针与球内解码][probe] | ![平滑脑回玻璃脑内的 HCP-1065 46 束白质纤维][tracts] |
+
+| CereLocus Studio 多视角科研出图工作台 | 动物脑版（小鼠 Allen CCFv3 立体定位） |
+| --- | --- |
+| ![CereLocus Studio 多视角皮层图与双编码图例][studio] | ![小鼠 Allen CCFv3 海马 CA3 定位与三向切片][animal] |
+
+| AAL3 脑区拆解视图 | 图谱来源与 MRIcroGL 四视角对照 |
+| --- | --- |
+| ![AAL3 脑区拆解视图][exploded] | ![CereLocus 与 MRIcroGL 渲染实拍对照][verify] |
+
 [heatmap]: ./assets/screenshots/04-functional-heatmap.png
+[flatmap]: ./assets/screenshots/07-brain-maps-flatmap.png
+[probe]: ./assets/screenshots/08-coordinate-probe-3d.png
+[tracts]: ./assets/screenshots/03-hcp1065-white-matter.png
+[studio]: ./assets/screenshots/09-studio-figures.png
+[animal]: ./assets/screenshots/05-animal-brain.png
+[exploded]: ./assets/screenshots/02-exploded-view.png
+[verify]: ./assets/screenshots/06-verify-comparison.png
 
 ## 快速开始
 
-安装 Node.js 22 或更高版本后，先运行一次 `npm ci`，再按需运行以下命令。
+安装 Node.js 22 或更高版本后，先运行一次 `npm ci`，再按需执行以下命令。
 
 | 命令 | 用途 |
 | --- | --- |
 | `npm start` | 在 `http://127.0.0.1:4173` 启动本地服务器。 |
-| `npm run build` | 构建网站和离线版。 |
-| `npm test` | 运行测试。 |
-| `npm run build:zotero` | 打包 Zotero 插件并生成更新源。 |
+| `npm run build` | 构建主站、Studio 与离线单文件版。 |
+| `npm test` | 运行全量自动化测试。 |
+| `npm run build:zotero` | 打包 Zotero 插件（`.xpi`）并刷新更新源。 |
 
 ## 数据来源与许可
 
-CereLocus 源代码采用 [MIT 协议](./LICENSE)。随附图谱和 NeuroStore 2026-11 数据
-保留原始来源的使用条款，详见[第三方许可说明](./docs/THIRD_PARTY_LICENSES.txt)。
-[图谱核验页](https://cerelocus.pages.dev/verify.html)列出原始数据来源，
-并比较本工具与 MRIcroGL 的脑区渲染结果。
-[技术流程](https://cerelocus.pages.dev/pipeline.html)介绍坐标变换和文献分析方法。
+CereLocus 源代码采用 [MIT 协议](./LICENSE)。内置图谱、NeuroStore 2026-11、neuromaps、NeuroMark 2.2、AHBA 与 ENIGMA 汇总数据均保留原始来源条款，详见 [第三方许可说明](./docs/THIRD_PARTY_LICENSES.txt) 与 [脑图许可清单](./docs/brain-maps/LICENSES.txt)。[图谱核验页](https://cerelocus.pages.dev/verify.html) 提供各图谱原始来源、SHA-256 校验值与 MRIcroGL 渲染对照；[技术流程](https://cerelocus.pages.dev/pipeline.html) 详述坐标变换与统计校正方法。
